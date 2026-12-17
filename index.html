@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>宇大附中 入試直前 4教科弱点突破ドリル</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.22);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .app-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge-days {
+    background: #f59e0b;
+    color: #1e293b;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-queue {
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: none;
+  }
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-hdr {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-hdr.ai-ready {
+    background: #10b981;
+    border-color: #34d399;
+    color: #064e3b;
+  }
+  /* 4-Subject Top Tabs */
+  .subj-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .subj-btn {
+    padding: 7px 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .subj-btn.active {
+    background: #ffffff;
+    color: #1e3a8a;
+    border-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  /* Dashboard & Filters */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .filter-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .tab-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .mode-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  select.q-select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #fff;
+    max-width: 100%;
+  }
+  /* Main Question Card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+    margin-bottom: 14px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .tag-cat { background: #dbeafe; color: #1e40af; }
+  .tag-src { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .tag-sim { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .tag-lv  { background: #dcfce7; color: #166534; }
+  .tag-retry { background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; }
+  .q-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px 0;
+    color: #0f172a;
+  }
+  .q-body {
+    font-size: 1rem;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+  }
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    margin: 10px 0 14px 0;
+  }
+  .diagram-box img {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .diagram-cap {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  /* Sub-questions */
+  .sub-q {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sub-prompt {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+  }
+  .type-hint {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+  .opt-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opt-btn {
+    min-width: 58px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.12s;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+  .opt-btn.correct-ans {
+    border-color: var(--ok);
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .opt-btn.wrong-ans {
+    border-color: var(--danger);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+  .order-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #1d4ed8;
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  /* Text Input + Voice Mic Row */
+  .input-with-mic {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .text-input {
+    flex: 1;
+    padding: 11px 12px;
+    font-size: 1.02rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+  }
+  .text-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .btn-mic {
+    flex: 0 0 48px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .btn-mic.listening {
+    background: #fee2e2;
+    border-color: #dc2626;
+    animation: pulseMic 1s infinite;
+  }
+  @keyframes pulseMic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  /* Kanji Stylus Grid Boxes */
+  .kanji-grid-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .kanji-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #94a3b8;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .kanji-cell-hdr {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  canvas.kanji-pad {
+    width: 190px;
+    height: 190px;
+    border: 2px solid #334155;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%),
+      linear-gradient(to bottom, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%);
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .kanji-cell-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .kanji-eval-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+  }
+  /* Stylus Scratchpad Canvas */
+  .canvas-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .canvas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .tool-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .tool-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tool-btn.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+  .tool-btn.pen-lock-on {
+    background: #0f766e;
+    color: #fff;
+    border-color: #0f766e;
+  }
+  .color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #94a3b8;
+    cursor: pointer;
+  }
+  .color-dot.active { box-shadow: 0 0 0 3px #1d4ed8; }
+  .canvas-wrap {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    position: relative;
+  }
+  canvas#scratchpad {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  /* Action Bar */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .btn-main {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 18px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-check { background: var(--primary); color: #fff; }
+  .btn-ai    { background: linear-gradient(135deg, #0f766e, #059669); color: #fff; }
+  /* Explanation & AI Feedback */
+  .exp-panel {
+    display: none;
+    background: var(--card);
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .exp-panel.show { display: block; }
+  .result-banner {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .res-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .res-ng { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+  .res-text { background: var(--primary-light); color: #1e3a8a; border: 1px solid #93c5fd; }
+  .self-grade-box {
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .self-grade-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .sg-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .sg-btn.active-ok { background: #dcfce7; border-color: #15803d; color: #14532d; }
+  .sg-btn.active-ng { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .ans-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 0 8px 8px 0;
+  }
+  .rubric-list {
+    margin: 8px 0 0 0;
+    padding: 8px 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+  .rubric-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    color: #78350f;
+  }
+  .exp-sec {
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+    font-size: 0.96rem;
+    white-space: pre-wrap;
+    line-height: 1.75;
+  }
+  .exp-trap { background: #fef2f2; border: 1px solid #fecaca; }
+  .exp-prin { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .exp-iron { background: #fffbeb; border: 1px solid #fde68a; font-weight: 700; }
+  .exp-rel  { background: var(--purple-bg); border: 1px solid #ddd6fe; }
+  .exp-sec-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+  /* AI Tutor Chat */
+  .ai-box {
+    background: #f0fdfa;
+    border: 1.5px solid #5eead4;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .ai-resp {
+    background: #fff;
+    border: 1px solid #ccfbf1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    white-space: pre-wrap;
+    margin-bottom: 10px;
+  }
+  .chat-log {
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chat-msg {
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    white-space: pre-wrap;
+    max-width: 92%;
+  }
+  .chat-user { background: #dbeafe; color: #1e3a8a; align-self: flex-end; font-weight: 700; }
+  .chat-bot  { background: #ffffff; border: 1px solid #99f6e4; align-self: flex-start; }
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .chat-textarea {
+    flex: 1;
+    min-height: 42px;
+    max-height: 48vh;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #94a3b8;
+    font-size: 0.95rem;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: none;
+    overflow-y: auto;
+  }
+  .chat-textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+  }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    background: #fff;
+    border: 1px solid #5eead4;
+    color: #0f766e;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  /* Bottom 4-Button Mastery & Retry Bar */
+  .bottom-mastery-box {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .mastery-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .m-btn {
+    padding: 11px 6px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .m-btn:active { transform: scale(0.98); }
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+  }
+  .chart-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .mastery-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .subj-btn { font-size: 0.8rem; padding: 6px 2px; }
+  }
+</style>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iOTYiIGZpbGw9InVybCgjYmcpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIyMTAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjExMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmYmJmMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWuh+Wkp+mZhDwvdGV4dD4KICA8dGV4dCB4PSIyNTYiIHk9IjM0MCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iODgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj405pWZ56eRPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iNDI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5M2M1ZmQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFpeippuebtOWJjeODieODquODqzwvdGV4dD4KPC9zdmc+">
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="app-title">
+      <span>🎓 宇大附中 4教科弱点突破ドリル</span>
+      <span class="badge-days" id="daysLeftBadge">1/9本番まで</span>
+      <span class="badge-queue" id="retryQueueBadge">🔁 復習キュー 0問</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-hdr" onclick="openAnalytics()">📊 学習記録・グラフ</button>
+      <button class="btn-hdr" id="aiStatusBtn" onclick="openSettings()">⚙️ AI先生設定</button>
+    </div>
+  </div>
+  <!-- 4-Subject Switcher -->
+  <div class="subj-bar" id="subjTabs">
+    <button class="subj-btn active" data-subj="japanese" onclick="switchSubject('japanese')">📖 国語</button>
+    <button class="subj-btn" data-subj="math" onclick="switchSubject('math')">📐 算数</button>
+    <button class="subj-btn" data-subj="science" onclick="switchSubject('science')">🔬 理科</button>
+    <button class="subj-btn" data-subj="social" onclick="switchSubject('social')">🌏 社会</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Progress Stats -->
+  <div class="stats-bar">
+    <div class="stat-box"><div class="stat-num" id="statHighFreq">0</div><div class="stat-lbl">要復習（高頻度）</div></div>
+    <div class="stat-box"><div class="stat-num" id="statPerfect">0</div><div class="stat-lbl">完璧マーク済み</div></div>
+    <div class="stat-box"><div class="stat-num" id="statTodayDone">0</div><div class="stat-lbl">今日の演習数</div></div>
+    <div class="stat-box"><div class="stat-num" id="statTodayTime">0分</div><div class="stat-lbl">今日の勉強時間</div></div>
+  </div>
+
+  <!-- Sub-category & Mode Filter -->
+  <div class="filter-panel">
+    <div class="tab-row" id="catTabs"></div>
+    <div class="mode-row">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <select id="modeSelect" class="q-select" onchange="applyFilters()">
+          <option value="freq">🔥 頻度優先モード（苦手・未習＋3問後再出題）</option>
+          <option value="main">🎯 模試・基本問題のみ</option>
+          <option value="sim">🔄 類題アタックのみ</option>
+          <option value="all">📚 全問題（順番通り）</option>
+        </select>
+        <select id="qJumpSelect" class="q-select" onchange="jumpToIndex(this.value)"></select>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="tool-btn" onclick="prevQ()">◀ 前へ</button>
+        <button class="tool-btn" onclick="nextQ()">次へ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Area -->
+  <div id="questionArea"></div>
+
+  <!-- Stylus Scratchpad Canvas -->
+  <div class="canvas-card">
+    <div class="canvas-toolbar">
+      <div class="tool-group">
+        <span style="font-weight:800; font-size:0.84rem;">✏️ 計算・作図メモ</span>
+        <button class="tool-btn pen-lock-on" id="penLockBtn" onclick="togglePenLock()">🖊️ ペン専用ON (指スクロール)</button>
+        <button class="tool-btn" id="traceImgBtn" onclick="copyDiagramToCanvas()" style="display:none;">📋 図を転写</button>
+      </div>
+      <div class="tool-group">
+        <div class="color-dot active" style="background:#0f172a;" onclick="setPenColor('#0f172a', this)"></div>
+        <div class="color-dot" style="background:#dc2626;" onclick="setPenColor('#dc2626', this)"></div>
+        <div class="color-dot" style="background:#1d4ed8;" onclick="setPenColor('#1d4ed8', this)"></div>
+        <button class="tool-btn" id="eraserBtn" onclick="toggleEraser()">消しゴム</button>
+        <button class="tool-btn" onclick="undoCanvas()">1手戻す</button>
+        <button class="tool-btn" onclick="extendCanvas()">＋下に広げる</button>
+        <button class="tool-btn" onclick="shrinkCanvas()">−上に戻す</button>
+        <button class="tool-btn" onclick="clearCanvas()">全消去</button>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="scratchpad" width="880" height="280"></canvas>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-row">
+    <button class="btn-main btn-check" onclick="gradeAnswer()">✅ 答え合わせ＆解説を見る</button>
+    <button class="btn-main btn-ai" onclick="askAiGrade()">🤖 AI先生に採点・ノート添削してもらう</button>
+  </div>
+
+  <!-- Explanation & AI Tutor Panel -->
+  <div class="exp-panel" id="expPanel">
+    <div id="resultBanner"></div>
+    <div id="selfGradeArea"></div>
+    <div id="modelAnswersArea"></div>
+
+    <!-- Explanation Diagram -->
+    <div id="expDiagramArea"></div>
+
+    <div id="pairSwitchArea" style="margin-bottom:12px;"></div>
+
+    <!-- 4-Pillar Rich Explanation -->
+    <div class="exp-sec exp-trap">
+      <span class="exp-sec-title">⚠️ 罠のネタばらし（なぜ間違えやすい？出題者のねらい）</span>
+      <div id="expTrapText"></div>
+    </div>
+    <div class="exp-sec exp-prin">
+      <span class="exp-sec-title">💡 なるほど原理＆解き方ルート</span>
+      <div id="expPrinText"></div>
+    </div>
+    <div class="exp-sec exp-iron">
+      <span class="exp-sec-title">🛡️ 類題突破の鉄則（初見問題で使う武器）</span>
+      <div id="expIronText"></div>
+    </div>
+    <div class="exp-sec exp-rel">
+      <span class="exp-sec-title">📚 関連知識・全体で覚えるセット整理</span>
+      <div id="expRelText"></div>
+    </div>
+
+    <!-- AI Sensei Feedback & Context-Aware Wall-Bouncing Chat -->
+    <div class="ai-box">
+      <div style="font-weight:800; color:#0f766e; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+        <span id="aiTutorTitle">🧑‍🏫 AI先生（採点フィードバック＆壁打ち質問）</span>
+        <button class="tool-btn" onclick="askAiGrade()">🔄 もう一度AI添削</button>
+      </div>
+      <div id="aiGradeOutput" class="ai-resp" style="display:none;"></div>
+      <div class="quick-chips">
+        <button class="chip" onclick="sendQuickChat('この問題の理屈を、もっと身近なたとえ話でわかりやすく教えて！')">💡 身近なたとえ話で教えて</button>
+        <button class="chip" onclick="sendQuickChat('他の選択肢や似た言葉との違いを、1つずつ整理して教えて！')">🔍 似たもの・選択肢の違い</button>
+        <button class="chip" onclick="sendQuickChat('この鉄則を使うミニ確認クイズを1問だけ出して！')">🎯 ミニ確認クイズを出して</button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" class="chat-textarea" rows="1" placeholder="わからない所をそのまま質問しよう（Shift+Enterで改行・右の🎤で音声入力）" oninput="autoResizeTextarea(this)" onkeydown="handleChatKey(event)"></textarea>
+        <button type="button" class="btn-mic" id="chatMicBtn" title="音声で質問入力" onclick="toggleVoiceInput('chatInput', 'chatMicBtn', true)">🎤</button>
+        <button class="btn-hdr" style="background:#0f766e; padding:10px 14px; height:42px;" onclick="sendChat()">送信</button>
+      </div>
+    </div>
+
+    <!-- Bottom 4-Button Mastery & Retry Bar -->
+    <div class="bottom-mastery-box">
+      <div style="font-weight:800; font-size:0.92rem;">🎯 手応えを選んで次へ（押すと一番上へ戻ります）</div>
+      <div class="mastery-grid-4">
+        <button class="m-btn" style="border-color:#94a3b8; color:#1e293b; background:#f8fafc;" onclick="retryCurrentQuestion()">🔁 もう1回挑戦<br><small>今の問題をすぐ解き直す</small></button>
+        <button class="m-btn" style="border-color:#fca5a5; color:#b91c1c;" onclick="recordMastery('high')">❌ まだ不安<br><small>3問後に再出題＋高頻度</small></button>
+        <button class="m-btn" style="border-color:#93c5fd; color:#1d4ed8;" onclick="recordMastery('mid')">△ ほぼOK<br><small>中頻度でときどき出題</small></button>
+        <button class="m-btn" style="border-color:#86efac; color:#15803d;" onclick="recordMastery('low')">◎ 完璧！<br><small>低頻度（定着済み）</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Analytics & Graphs Modal -->
+<div class="modal-bg" id="analyticsModal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0;">📊 学習量＆正答率ダッシュボード</h3>
+      <button class="tool-btn" onclick="closeAnalytics()">✕ 閉じる</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <select id="chartSubjFilter" class="q-select" onchange="renderAnalyticsCharts()">
+        <option value="ALL">全教科合計</option>
+        <option value="japanese">📖 国語のみ</option>
+        <option value="math">📐 算数のみ</option>
+        <option value="science">🔬 理科のみ</option>
+        <option value="social">🌏 社会のみ</option>
+      </select>
+      <span id="analyticsSummaryText" style="font-size:0.86rem; font-weight:700; color:var(--primary); align-self:center;"></span>
+    </div>
+    <div class="chart-wrap">
+      <div style="font-weight:800; font-size:0.88rem; margin-bottom:6px;">📈 日別 学習量（棒：解いた問題数 ／ 折れ線：勉強時間[分]）</div>
+      <canvas id="volumeChart" width="700" height="240" style="width:100%; height:auto; background:#fff; border-radius:6px;"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div style="font-weight:800; font-size:0.88rem; margin-bottom:6px;">🎯 日別 正答率の推移（％）</div>
+      <canvas id="accuracyChart" width="700" height="210" style="width:100%; height:auto; background:#fff; border-radius:6px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal-card" style="max-width:500px;">
+    <h3 style="margin-top:0;">⚙️ AI先生（Gemini API）設定</h3>
+    <p style="font-size:0.86rem; color:var(--muted);">
+      Google AI Studioで発行したAPIキーを貼り付けると、記述問題の採点添削・手書きメモ添削・問題文脈つきのAI壁打ちチャットが使えます。<br>
+      ※通常の選択問題や漢字の書き順・画数判定はAPIキー不要（ローカル自動判定）で動作します。
+    </p>
+    <label style="font-weight:800; font-size:0.85rem;">Gemini API キー</label>
+    <input type="password" id="apiKeyInput" class="text-input" placeholder="AIzaSy..." style="width:100%; margin:4px 0 12px 0;">
+    <label style="font-weight:800; font-size:0.85rem;">使用モデル</label>
+    <select id="modelSelect" class="q-select" style="width:100%; margin:4px 0 14px 0;">
+      <option value="gemini-2.5-flash">gemini-2.5-flash（高速・おすすめ）</option>
+      <option value="gemini-2.5-pro">gemini-2.5-pro（じっくり高精度解説）</option>
+    </select>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-bottom:14px;">
+      <button class="tool-btn" onclick="closeSettings()">閉じる</button>
+      <button class="btn-hdr" style="background:var(--primary); padding:8px 16px;" onclick="saveSettings()">保存する</button>
+    </div>
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
+    <div style="font-weight:800; font-size:0.9rem; color:#0f172a; margin-bottom:6px;">💾 成績・API設定のバックアップ／復元（JSONファイル）</div>
+    <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px 0;">
+      キャッシュクリアや機種変更に備えて、学習記録・定着度・Gemini APIキーを1つのJSONファイルに保存／復元できます。
+    </p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="tool-btn" style="background:#eff6ff; border-color:#93c5fd; color:#1e3a8a;" onclick="exportBackupJson()">⬇️ バックアップを保存 (.json)</button>
+      <label class="tool-btn" style="background:#f0fdf4; border-color:#86efac; color:#14532d; cursor:pointer;">
+        ⬆️ バックアップから復元 (.json)
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(this)">
+      </label>
+      <span id="backupStatusMsg" style="font-size:0.8rem; font-weight:700; color:#0f766e;"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Load Data & Image & Stroke Cartridges -->
+<script src="kanji_strokes.js" onerror="console.log('Optional kanji strokes')"></script>
+<script src="img_japanese.js"></script>
+<script src="img_math.js"></script>
+<script src="img_science.js"></script>
+<script src="img_social.js"></script>
+
+<script src="data_japanese.js"></script>
+<script src="data_japanese_drill.js" onerror="console.log('Optional drill cartridge')"></script>
+<script src="data_japanese_kanji_ext.js" onerror="console.log('Optional kanji ext')"></script>
+<script src="data_japanese_vocab_ext.js" onerror="console.log('Optional vocab ext')"></script>
+<script src="data_math.js"></script>
+<script src="data_science.js"></script>
+<script src="data_extra1.js" onerror="console.log('Optional science extra')"></script>
+<script src="data_social.js"></script>
+
+<script>
+// ==========================================
+// 1. Data Consolidation across 4 Subjects
+// ==========================================
+const SUBJECT_CONFIG = {
+  japanese: {
+    label: "国語",
+    teacher: "国語の先生",
+    subCats: [
+      { key: "ALL", label: "すべて" },
+      { key: "漢字の書き", label: "漢字の書き" },
+      { key: "漢字の読み", label: "漢字の読み" },
+      { key: "ことわざ・慣用句", label: "ことわざ・慣用句" },
+      { key: "四字熟語・熟語", label: "四字熟語・熟語" },
+      { key: "文法・敬語", label: "文法・敬語" },
+      { key: "読解", label: "読解" }
+    ]
+  },
+  math: {
+    label: "算数",
+    teacher: "算数の先生",
+    subCats: [
+      { key: "ALL", label: "すべて" },
+      { key: "計算・規則性", label: "計算・規則性" },
+      { key: "平面図形", label: "平面図形" },
+      { key: "立体・水量", label: "立体・水量" },
+      { key: "速さ・文章題", label: "速さ・文章題" },
+      { key: "割合・比", label: "割合・比" },
+      { key: "整数・資料", label: "整数・資料" }
+    ]
+  },
+  science: {
+    label: "理科",
+    teacher: "理科の先生",
+    subCats: [
+      { key: "ALL", label: "すべて" },
+      { key: "物理", label: "① 物理" },
+      { key: "化学", label: "② 化学" },
+      { key: "地学", label: "③ 地学" },
+      { key: "生物", label: "④ 生物" },
+      { key: "地層特化", label: "⑤ 地層特化" }
+    ]
+  },
+  social: {
+    label: "社会",
+    teacher: "社会の先生",
+    subCats: [
+      { key: "ALL", label: "すべて" },
+      { key: "地理", label: "① 地理" },
+      { key: "歴史", label: "② 歴史" },
+      { key: "公民", label: "③ 公民" }
+    ]
+  }
+};
+
+function normalizeQuestion(q, subject) {
+  let subCat = q.subCategory || q.category || "";
+  if (subject === "japanese" && !q.subCategory) {
+    if (subCat.includes("四字熟語") || subCat.includes("熟語")) subCat = "四字熟語・熟語";
+    else if (subCat.includes("敬語") || subCat.includes("主語") || subCat.includes("助詞") || subCat.includes("漢数字")) subCat = "文法・敬語";
+    else if (subCat.includes("読み")) subCat = "漢字の読み";
+    else if (subCat.includes("漢字")) subCat = "漢字の書き";
+    else if (subCat.includes("読解")) subCat = "読解";
+  } else if (subject === "math" && !q.subCategory) {
+    if (subCat.includes("立体") || subCat.includes("体積")) subCat = "立体・水量";
+    else if (subCat.includes("図形")) subCat = "平面図形";
+    else if (subCat.includes("速さ")) subCat = "速さ・文章題";
+    else if (subCat.includes("割合") || subCat.includes("比") || subCat.includes("比例")) subCat = "割合・比";
+    else if (subCat.includes("整数") || subCat.includes("平均") || subCat.includes("がい数")) subCat = "整数・資料";
+    else subCat = "計算・規則性";
+  }
+  return { ...q, subject, subCat };
+}
+
+const DATA_BY_SUBJECT = {
+  japanese: [
+    ...(window.JAPANESE_QUESTIONS || []),
+    ...(window.JAPANESE_DRILL_QUESTIONS || []),
+    ...(window.JAPANESE_KANJI_EXT_QUESTIONS || []),
+    ...(window.JAPANESE_VOCAB_EXT_QUESTIONS || [])
+  ].map(q => normalizeQuestion(q, "japanese")),
+  math: (window.MATH_QUESTIONS || []).map(q => normalizeQuestion(q, "math")),
+  science: [
+    ...(window.SCIENCE_QUESTIONS || []),
+    ...(window.SCIENCE_EXTRA || [])
+  ].map(q => normalizeQuestion(q, "science")),
+  social: (window.SOCIAL_QUESTIONS || []).map(q => normalizeQuestion(q, "social"))
+};
+
+const ALL_IMAGES = {
+  ...(window.JAPANESE_IMAGES || {}),
+  ...(window.MATH_IMAGES || {}),
+  ...(window.SCIENCE_IMAGES || {}),
+  ...(window.SOCIAL_IMAGES || {})
+};
+
+// ==========================================
+// 2. IndexedDB (Frequency Mastery + Daily Study Logs + Sketches)
+// ==========================================
+const DB_NAME = "UdaiFuzoku4SubjDB";
+const DB_VER = 1;
+let db = null;
+let progressMap = {};
+let dailyLogs = {};
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function initDB() {
+  return new Promise((resolve) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains("progress")) d.createObjectStore("progress", { keyPath: "id" });
+      if (!d.objectStoreNames.contains("sketches")) d.createObjectStore("sketches", { keyPath: "id" });
+      if (!d.objectStoreNames.contains("dailyLogs")) d.createObjectStore("dailyLogs", { keyPath: "date" });
+    };
+    req.onsuccess = (e) => {
+      db = e.target.result;
+      const tx = db.transaction(["progress", "dailyLogs"], "readonly");
+      tx.objectStore("progress").getAll().onsuccess = (ev) => {
+        (ev.target.result || []).forEach(item => { progressMap[item.id] = item; });
+      };
+      tx.objectStore("dailyLogs").getAll().onsuccess = (ev) => {
+        (ev.target.result || []).forEach(item => { dailyLogs[item.date] = item; });
+      };
+      tx.oncomplete = () => resolve();
+    };
+    req.onerror = () => resolve();
+  });
+}
+
+function saveProgressItem(item) {
+  progressMap[item.id] = item;
+  if (!db) return;
+  const tx = db.transaction("progress", "readwrite");
+  tx.objectStore("progress").put(item);
+}
+
+function logStudySession(subject, isCorrect, elapsedSec) {
+  const date = getTodayStr();
+  if (!dailyLogs[date]) {
+    dailyLogs[date] = {
+      date,
+      totalCount: 0,
+      correctCount: 0,
+      seconds: 0,
+      bySubj: {
+        japanese: { count: 0, correct: 0, sec: 0 },
+        math: { count: 0, correct: 0, sec: 0 },
+        science: { count: 0, correct: 0, sec: 0 },
+        social: { count: 0, correct: 0, sec: 0 }
+      }
+    };
+  }
+  const rec = dailyLogs[date];
+  const clampedSec = Math.min(Math.max(2, Math.round(elapsedSec)), 600);
+  rec.totalCount += 1;
+  if (isCorrect) rec.correctCount += 1;
+  rec.seconds += clampedSec;
+
+  if (!rec.bySubj[subject]) rec.bySubj[subject] = { count: 0, correct: 0, sec: 0 };
+  rec.bySubj[subject].count += 1;
+  if (isCorrect) rec.bySubj[subject].correct += 1;
+  rec.bySubj[subject].sec += clampedSec;
+
+  if (db) {
+    const tx = db.transaction("dailyLogs", "readwrite");
+    tx.objectStore("dailyLogs").put(rec);
+  }
+  updateStats();
+}
+
+function saveSketch(id, dataUrl, height) {
+  if (!db) return;
+  const tx = db.transaction("sketches", "readwrite");
+  tx.objectStore("sketches").put({ id, dataUrl, height });
+}
+
+function loadSketch(id) {
+  return new Promise((resolve) => {
+    if (!db) return resolve(null);
+    const tx = db.transaction("sketches", "readonly");
+    const req = tx.objectStore("sketches").get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+// ==========================================
+// 3. App State & Navigation + Immediate Retry Queue
+// ==========================================
+let currentSubject = "japanese";
+let activeSubCat = "ALL";
+let filteredList = [];
+let currentIdx = 0;
+let userSelections = {};
+let kanjiPadControllers = {};
+let chatHistory = [];
+let questionStartTime = Date.now();
+let currentGradedCorrect = false;
+let hasLoggedCurrentAttempt = false;
+let sessionRetryQueueIds = new Set(); // tracks IDs scheduled for immediate re-drill
+
+(function updateCountdown() {
+  const target = new Date("2027-01-09T09:00:00+09:00");
+  const now = new Date();
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  const badge = document.getElementById("daysLeftBadge");
+  if (diff > 0) badge.textContent = `1/9本番まであと${diff}日`;
+  else if (diff === 0) badge.textContent = "今日が本番！";
+  else badge.textContent = "直前総仕上げ";
+})();
+
+function switchSubject(subj) {
+  currentSubject = subj;
+  activeSubCat = "ALL";
+  sessionRetryQueueIds.clear();
+  document.querySelectorAll("#subjTabs .subj-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.subj === subj);
+  });
+  renderSubCatTabs();
+  applyFilters();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderSubCatTabs() {
+  const cfg = SUBJECT_CONFIG[currentSubject];
+  const wrap = document.getElementById("catTabs");
+  wrap.innerHTML = cfg.subCats.map(c =>
+    `<button class="tab-btn ${c.key === activeSubCat ? "active" : ""}" data-cat="${c.key}" onclick="selectSubCat('${c.key}')">${c.label}</button>`
+  ).join("");
+}
+
+function selectSubCat(catKey) {
+  activeSubCat = catKey;
+  sessionRetryQueueIds.clear();
+  document.querySelectorAll("#catTabs .tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.cat === catKey);
+  });
+  applyFilters();
+}
+
+function updateStats() {
+  const list = DATA_BY_SUBJECT[currentSubject] || [];
+  const highFreqCount = list.filter(q => {
+    const p = progressMap[q.id];
+    return p && p.freq === "high";
+  }).length;
+  const perfectCount = list.filter(q => {
+    const p = progressMap[q.id];
+    return p && p.freq === "low";
+  }).length;
+
+  const todayRec = dailyLogs[getTodayStr()];
+  const todayDone = todayRec ? todayRec.totalCount : 0;
+  const todayMin = todayRec ? Math.round(todayRec.seconds / 60) : 0;
+
+  document.getElementById("statHighFreq").textContent = highFreqCount;
+  document.getElementById("statPerfect").textContent = perfectCount;
+  document.getElementById("statTodayDone").textContent = todayDone;
+  document.getElementById("statTodayTime").textContent = `${todayMin}分`;
+
+  const qBadge = document.getElementById("retryQueueBadge");
+  if (sessionRetryQueueIds.size > 0) {
+    qBadge.style.display = "inline-block";
+    qBadge.textContent = `🔁 復習キュー ${sessionRetryQueueIds.size}問`;
+  } else {
+    qBadge.style.display = "none";
+  }
+
+  const hasKey = !!(localStorage.getItem("gemini_api_key") || "").trim();
+  const btn = document.getElementById("aiStatusBtn");
+  if (hasKey) {
+    btn.textContent = "🟢 AI先生ON";
+    btn.classList.add("ai-ready");
+  } else {
+    btn.textContent = "⚙️ AI先生設定";
+    btn.classList.remove("ai-ready");
+  }
+}
+
+function getFreqWeight(q) {
+  const p = progressMap[q.id];
+  if (!p) return 10;
+  if (p.freq === "high") return 20;
+  if (p.freq === "mid") return 5;
+  return 1;
+}
+
+function rebuildJumpSelect() {
+  const sel = document.getElementById("qJumpSelect");
+  sel.innerHTML = filteredList.map((q, idx) => {
+    const p = progressMap[q.id];
+    const badge = q._isRequeue ? "🔁再戦" : (!p ? "未" : (p.freq === "high" ? "❌不安" : (p.freq === "mid" ? "△ほぼ" : "◎完璧")));
+    const prefix = q.isSimilar ? "[類]" : "[本]";
+    return `<option value="${idx}">${idx + 1}/${filteredList.length} ${prefix}${q.title} (${badge})</option>`;
+  }).join("");
+  if (filteredList.length > 0 && currentIdx < filteredList.length) {
+    sel.value = String(currentIdx);
+  }
+}
+
+function applyFilters(preserveId = null) {
+  const mode = document.getElementById("modeSelect").value;
+  const baseList = DATA_BY_SUBJECT[currentSubject] || [];
+  sessionRetryQueueIds.clear();
+
+  let list = baseList.filter(q => {
+    if (activeSubCat !== "ALL" && q.subCat !== activeSubCat && q.category !== activeSubCat) return false;
+    if (mode === "main" && q.isSimilar) return false;
+    if (mode === "sim" && !q.isSimilar) return false;
+    return true;
+  });
+
+  if (mode === "freq") {
+    list = [...list].sort((a, b) => {
+      const wa = getFreqWeight(a) + Math.random() * 3;
+      const wb = getFreqWeight(b) + Math.random() * 3;
+      return wb - wa;
+    });
+  }
+
+  filteredList = list.map(q => ({ ...q, _isRequeue: false }));
+  if (preserveId) {
+    const found = filteredList.findIndex(q => q.id === preserveId);
+    currentIdx = found >= 0 ? found : 0;
+  } else {
+    currentIdx = 0;
+  }
+  rebuildJumpSelect();
+  renderQuestion();
+  updateStats();
+}
+
+function jumpToIndex(idx) {
+  currentIdx = parseInt(idx, 10) || 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function prevQ() {
+  if (filteredList.length === 0) return;
+  currentIdx = (currentIdx - 1 + filteredList.length) % filteredList.length;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function nextQ() {
+  if (filteredList.length === 0) return;
+  currentIdx = (currentIdx + 1) % filteredList.length;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function jumpToQuestionById(targetId) {
+  for (const subj of Object.keys(DATA_BY_SUBJECT)) {
+    const found = DATA_BY_SUBJECT[subj].find(q => q.id === targetId);
+    if (found) {
+      currentSubject = subj;
+      activeSubCat = "ALL";
+      document.querySelectorAll("#subjTabs .subj-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.subj === subj);
+      });
+      renderSubCatTabs();
+      document.getElementById("modeSelect").value = "all";
+      applyFilters(targetId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ==========================================
+// 4. Render Question + Kanji Stylus Pads + Voice Input
+// ==========================================
+async function renderQuestion() {
+  const area = document.getElementById("questionArea");
+  const expPanel = document.getElementById("expPanel");
+  expPanel.classList.remove("show");
+  document.getElementById("aiGradeOutput").style.display = "none";
+  document.getElementById("aiGradeOutput").textContent = "";
+  document.getElementById("chatLog").innerHTML = "";
+  document.getElementById("expDiagramArea").innerHTML = "";
+  document.getElementById("selfGradeArea").innerHTML = "";
+  chatHistory = [];
+  userSelections = {};
+  kanjiPadControllers = {};
+  questionStartTime = Date.now();
+  hasLoggedCurrentAttempt = false;
+
+  if (filteredList.length === 0) {
+    area.innerHTML = `<div class="q-card">該当する問題がありません。別のサブカテゴリーや出題モードを選んでください。</div>`;
+    return;
+  }
+
+  rebuildJumpSelect();
+  const q = filteredList[currentIdx];
+  if (q._isRequeue) {
+    sessionRetryQueueIds.delete(q.id);
+    updateStats();
+  }
+
+  const p = progressMap[q.id];
+  const freqLabel = !p ? "初挑戦" : (p.freq === "high" ? "❌ まだ不安" : (p.freq === "mid" ? "△ ほぼOK" : "◎ 完璧"));
+
+  const problemImgKey = q.problemImgId || null;
+  const hasProbImg = problemImgKey && ALL_IMAGES[problemImgKey];
+  document.getElementById("traceImgBtn").style.display = hasProbImg ? "inline-block" : "none";
+
+  let subHtml = "";
+  q.subQuestions.forEach((sq, sIdx) => {
+    let hintLabel = "";
+    let inputHtml = "";
+    if (sq.type === "single") {
+      hintLabel = "1つタップ";
+      userSelections[sIdx] = "";
+      inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="selectSingle(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        `</div>`;
+    } else if (sq.type === "multi") {
+      hintLabel = "複数タップ可";
+      userSelections[sIdx] = [];
+      inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="toggleMulti(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        `</div>`;
+    } else if (sq.type === "order") {
+      hintLabel = "順にタップ";
+      userSelections[sIdx] = [];
+      inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="tapOrder(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        `</div><div style="margin-top:6px;"><button type="button" class="tool-btn" onclick="resetOrder(${sIdx})">↺ 順番をリセット</button></div>`;
+    } else if (sq.type === "kanji_write") {
+      const chars = sq.targetChars || Array.from(sq.answer || "");
+      hintLabel = `Sペン手書き（${chars.length}文字・書き順判定つき）`;
+      userSelections[sIdx] = chars.map(() => []);
+      inputHtml = `<div class="kanji-grid-wrap" id="kanji_wrap_${sIdx}">` +
+        chars.map((ch, cIdx) => `
+          <div class="kanji-cell" id="kcell_${sIdx}_${cIdx}">
+            <div class="kanji-cell-hdr">
+              <span>${cIdx + 1}文字目</span>
+              <span id="kstroke_cnt_${sIdx}_${cIdx}">0画</span>
+            </div>
+            <canvas class="kanji-pad" id="kpad_${sIdx}_${cIdx}" width="220" height="220"></canvas>
+            <div class="kanji-cell-btns">
+              <button type="button" class="tool-btn" onclick="undoKanjiPad(${sIdx}, ${cIdx})">1画戻す</button>
+              <button type="button" class="tool-btn" onclick="clearKanjiPad(${sIdx}, ${cIdx})">消す</button>
+            </div>
+            <div id="keval_${sIdx}_${cIdx}" style="width:190px;"></div>
+          </div>
+        `).join("") +
+        `</div>`;
+    } else {
+      hintLabel = "入力 または 🎤音声";
+      userSelections[sIdx] = "";
+      inputHtml = `
+        <div class="input-with-mic">
+          <input type="text" class="text-input" id="txt_${sIdx}" placeholder="入力するか、右の🎤ボタンで話して入力" oninput="userSelections[${sIdx}] = this.value">
+          <button type="button" class="btn-mic" id="mic_${sIdx}" title="音声で入力" onclick="toggleVoiceInput('txt_${sIdx}', 'mic_${sIdx}', false, ${sIdx})">🎤</button>
+        </div>
+      `;
+    }
+
+    subHtml += `
+      <div class="sub-q" id="subq_${sIdx}">
+        <div class="sub-prompt">${sq.label ? escapeHtml(sq.label) + " " : ""}${escapeHtml(sq.prompt)}<span class="type-hint">${hintLabel}</span></div>
+        ${inputHtml}
+      </div>
+    `;
+  });
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="tag tag-cat">${escapeHtml(q.subCat || q.category)}</span>
+        <span class="tag tag-src">${escapeHtml(q.source)}</span>
+        ${q.isSimilar ? '<span class="tag tag-sim">🔄 類題アタック</span>' : '<span class="tag tag-src" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🎯 本問</span>'}
+        <span class="tag tag-lv">${freqLabel}</span>
+        ${q._isRequeue ? '<span class="tag tag-retry">🔁 苦手リベンジ出題中</span>' : ''}
+      </div>
+      <div class="q-title">${escapeHtml(q.title)}</div>
+      <div class="q-body">${escapeHtml(q.body)}</div>
+      ${hasProbImg ? `<div class="diagram-box"><img id="currentDiagramImg" src="${ALL_IMAGES[problemImgKey]}" alt="問題図"><div class="diagram-cap">${escapeHtml(q.problemImgCaption || q.imgCaption || "")}</div></div>` : ""}
+      ${subHtml}
+    </div>
+  `;
+
+  q.subQuestions.forEach((sq, sIdx) => {
+    if (sq.type === "kanji_write") {
+      const chars = sq.targetChars || Array.from(sq.answer || "");
+      kanjiPadControllers[sIdx] = chars.map((ch, cIdx) => initKanjiPad(sIdx, cIdx, ch));
+    }
+  });
+
+  const saved = await loadSketch(q.id);
+  resetCanvasState(saved ? saved.height : 280, saved ? saved.dataUrl : null);
+}
+
+// ==========================================
+// 5. Kanji Stylus Pad Controller
+// ==========================================
+function initKanjiPad(sIdx, cIdx, targetChar) {
+  const pad = document.getElementById(`kpad_${sIdx}_${cIdx}`);
+  const pctx = pad.getContext("2d");
+  const strokes = [];
+  let drawing = false;
+  let curPts = [];
+
+  function redraw() {
+    pctx.clearRect(0, 0, pad.width, pad.height);
+    pctx.lineCap = "round";
+    pctx.lineJoin = "round";
+    pctx.strokeStyle = "#0f172a";
+    strokes.forEach(st => {
+      if (st.points.length < 2) return;
+      pctx.beginPath();
+      pctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) {
+        pctx.lineWidth = st.points[i].w || 4.2;
+        pctx.lineTo(st.points[i].x, st.points[i].y);
+      }
+      pctx.stroke();
+    });
+    const cntEl = document.getElementById(`kstroke_cnt_${sIdx}_${cIdx}`);
+    if (cntEl) cntEl.textContent = `${strokes.length}画`;
+  }
+
+  function coords(e) {
+    const r = pad.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (pad.width / r.width),
+      y: (e.clientY - r.top) * (pad.height / r.height),
+      w: 3.2 + (e.pressure && e.pressure > 0 ? e.pressure * 3.0 : 1.5)
+    };
+  }
+
+  pad.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    pad.setPointerCapture(e.pointerId);
+    drawing = true;
+    curPts = [coords(e)];
+  });
+
+  pad.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    e.preventDefault();
+    const pt = coords(e);
+    const prev = curPts[curPts.length - 1];
+    curPts.push(pt);
+    pctx.lineCap = "round";
+    pctx.lineJoin = "round";
+    pctx.strokeStyle = "#0f172a";
+    pctx.lineWidth = pt.w;
+    pctx.beginPath();
+    pctx.moveTo(prev.x, prev.y);
+    pctx.lineTo(pt.x, pt.y);
+    pctx.stroke();
+  });
+
+  function finish() {
+    if (!drawing) return;
+    drawing = false;
+    if (curPts.length >= 2) {
+      strokes.push({ points: curPts, canvasW: pad.width, canvasH: pad.height });
+      userSelections[sIdx][cIdx] = strokes;
+    }
+    redraw();
+  }
+  pad.addEventListener("pointerup", finish);
+  pad.addEventListener("pointercancel", finish);
+
+  return {
+    targetChar,
+    strokes,
+    undo() {
+      strokes.pop();
+      redraw();
+    },
+    clear() {
+      strokes.length = 0;
+      redraw();
+      const evEl = document.getElementById(`keval_${sIdx}_${cIdx}`);
+      if (evEl) evEl.innerHTML = "";
+    },
+    getDataUrl() {
+      const tmp = document.createElement("canvas");
+      tmp.width = pad.width;
+      tmp.height = pad.height;
+      const tctx = tmp.getContext("2d");
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, tmp.width, tmp.height);
+      tctx.drawImage(pad, 0, 0);
+      return tmp.toDataURL("image/jpeg", 0.85);
+    }
+  };
+}
+
+function undoKanjiPad(sIdx, cIdx) {
+  if (kanjiPadControllers[sIdx] && kanjiPadControllers[sIdx][cIdx]) {
+    kanjiPadControllers[sIdx][cIdx].undo();
+  }
+}
+
+function clearKanjiPad(sIdx, cIdx) {
+  if (kanjiPadControllers[sIdx] && kanjiPadControllers[sIdx][cIdx]) {
+    kanjiPadControllers[sIdx][cIdx].clear();
+  }
+}
+
+// ==========================================
+// 6. Voice Recognition (Web Speech API)
+// ==========================================
+let activeRecognition = null;
+let activeMicBtnId = null;
+
+function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx = null) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert("このブラウザは音声認識に対応していません（Chrome / Edge / Android標準ブラウザで利用できます）。");
+    return;
+  }
+
+  if (activeRecognition) {
+    activeRecognition.stop();
+    if (activeMicBtnId === micBtnId) {
+      activeRecognition = null;
+      activeMicBtnId = null;
+      return;
+    }
+  }
+
+  const btn = document.getElementById(micBtnId);
+  const inputEl = document.getElementById(targetInputId);
+  const rec = new SpeechRec();
+  rec.lang = "ja-JP";
+  rec.interimResults = true;
+  rec.continuous = false;
+
+  const baseText = isAppendMode ? (inputEl.value ? inputEl.value + " " : "") : "";
+
+  rec.onstart = () => {
+    activeRecognition = rec;
+    activeMicBtnId = micBtnId;
+    btn.classList.add("listening");
+  };
+
+  rec.onresult = (event) => {
+    let transcript = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    inputEl.value = baseText + transcript;
+    if (subIdx !== null) {
+      userSelections[subIdx] = inputEl.value;
+    }
+    if (inputEl.tagName === "TEXTAREA") {
+      autoResizeTextarea(inputEl);
+    }
+  };
+
+  rec.onerror = () => {
+    btn.classList.remove("listening");
+    activeRecognition = null;
+    activeMicBtnId = null;
+  };
+
+  rec.onend = () => {
+    btn.classList.remove("listening");
+    activeRecognition = null;
+    activeMicBtnId = null;
+  };
+
+  rec.start();
+}
+
+function autoResizeTextarea(el) {
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, window.innerHeight * 0.48) + "px";
+}
+
+function handleChatKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendChat();
+  }
+}
+
+// ==========================================
+// 7. Selection Handlers & Grading
+// ==========================================
+function selectSingle(sIdx, opt) {
+  userSelections[sIdx] = opt;
+  const wrap = document.getElementById(`opts_${sIdx}`);
+  wrap.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.opt === opt);
+  });
+}
+
+function toggleMulti(sIdx, opt) {
+  const arr = userSelections[sIdx] || [];
+  const i = arr.indexOf(opt);
+  if (i >= 0) arr.splice(i, 1);
+  else arr.push(opt);
+  userSelections[sIdx] = arr;
+  const wrap = document.getElementById(`opts_${sIdx}`);
+  wrap.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.classList.toggle("selected", arr.includes(btn.dataset.opt));
+  });
+}
+
+function tapOrder(sIdx, opt) {
+  const arr = userSelections[sIdx] || [];
+  const i = arr.indexOf(opt);
+  if (i >= 0) arr.splice(i, 1);
+  else arr.push(opt);
+  userSelections[sIdx] = arr;
+  renderOrderBadges(sIdx);
+}
+
+function resetOrder(sIdx) {
+  userSelections[sIdx] = [];
+  renderOrderBadges(sIdx);
+}
+
+function renderOrderBadges(sIdx) {
+  const arr = userSelections[sIdx] || [];
+  const wrap = document.getElementById(`opts_${sIdx}`);
+  wrap.querySelectorAll(".opt-btn").forEach(btn => {
+    const oldBadge = btn.querySelector(".order-badge");
+    if (oldBadge) oldBadge.remove();
+    const pos = arr.indexOf(btn.dataset.opt);
+    btn.classList.toggle("selected", pos >= 0);
+    if (pos >= 0) {
+      const b = document.createElement("span");
+      b.className = "order-badge";
+      b.textContent = String(pos + 1);
+      btn.appendChild(b);
+    }
+  });
+}
+
+function setSelfGrade(isOk) {
+  currentGradedCorrect = isOk;
+  const okBtn = document.getElementById("sgOkBtn");
+  const ngBtn = document.getElementById("sgNgBtn");
+  if (okBtn && ngBtn) {
+    okBtn.classList.toggle("active-ok", isOk);
+    ngBtn.classList.toggle("active-ng", !isOk);
+  }
+}
+
+function gradeAnswer() {
+  if (filteredList.length === 0) return;
+  const q = filteredList[currentIdx];
+  let autoTotal = 0;
+  let autoCorrect = 0;
+  let hasFreeText = false;
+  let modelHtml = "";
+
+  q.subQuestions.forEach((sq, sIdx) => {
+    const uVal = userSelections[sIdx];
+    let statusBadge = "";
+
+    if (sq.type === "single") {
+      autoTotal++;
+      const ok = (uVal === sq.answer);
+      if (ok) autoCorrect++;
+      statusBadge = ok
+        ? '<span style="color:var(--ok);font-weight:800;">⭕ 正解！</span>'
+        : `<span style="color:var(--danger);font-weight:800;">❌ 不正解（あなたの解答: ${escapeHtml(uVal || "未選択")}）</span>`;
+      const wrap = document.getElementById(`opts_${sIdx}`);
+      wrap.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.classList.remove("correct-ans", "wrong-ans");
+        if (btn.dataset.opt === sq.answer) btn.classList.add("correct-ans");
+        else if (btn.dataset.opt === uVal && !ok) btn.classList.add("wrong-ans");
+      });
+    } else if (sq.type === "multi") {
+      autoTotal++;
+      const uSorted = [...(uVal || [])].sort();
+      const aSorted = [...(sq.answer || [])].sort();
+      const ok = uSorted.length === aSorted.length && uSorted.every((v, i) => v === aSorted[i]);
+      if (ok) autoCorrect++;
+      statusBadge = ok
+        ? '<span style="color:var(--ok);font-weight:800;">⭕ 完全正解！</span>'
+        : `<span style="color:var(--danger);font-weight:800;">❌ 不正解（あなたの解答: ${escapeHtml((uVal || []).join("、") || "未選択")}）</span>`;
+      const wrap = document.getElementById(`opts_${sIdx}`);
+      wrap.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.classList.remove("correct-ans", "wrong-ans");
+        const isAns = aSorted.includes(btn.dataset.opt);
+        const isSel = uSorted.includes(btn.dataset.opt);
+        if (isAns) btn.classList.add("correct-ans");
+        else if (isSel && !isAns) btn.classList.add("wrong-ans");
+      });
+    } else if (sq.type === "order") {
+      autoTotal++;
+      const uArr = uVal || [];
+      const aArr = sq.answer || [];
+      const ok = uArr.length === aArr.length && uArr.every((v, i) => v === aArr[i]);
+      if (ok) autoCorrect++;
+      statusBadge = ok
+        ? '<span style="color:var(--ok);font-weight:800;">⭕ 順序バッチリ正解！</span>'
+        : `<span style="color:var(--danger);font-weight:800;">❌ 順序ちがい（あなたの解答: ${escapeHtml(uArr.join("→") || "未選択")}）</span>`;
+    } else if (sq.type === "kanji_write") {
+      const ctrls = kanjiPadControllers[sIdx] || [];
+      let allCharsOk = true;
+      ctrls.forEach((ctrl, cIdx) => {
+        autoTotal++;
+        const res = window.evaluateKanjiStrokes
+          ? window.evaluateKanjiStrokes(ctrl.targetChar, ctrl.strokes)
+          : { ok: ctrl.strokes.length > 0, messages: ["手書き完了"] };
+        if (res.ok) autoCorrect++;
+        else allCharsOk = false;
+
+        const evEl = document.getElementById(`keval_${sIdx}_${cIdx}`);
+        const guideUrl = window.renderKanjiGuideSvg ? window.renderKanjiGuideSvg(ctrl.targetChar) : "";
+        if (evEl) {
+          evEl.innerHTML = `
+            <div class="kanji-eval-box" style="${res.ok ? "background:#f0fdf4;border-color:#86efac;color:#14532d;" : ""}">
+              ${res.messages.map(m => `<div>${escapeHtml(m)}</div>`).join("")}
+              ${guideUrl ? `<div style="margin-top:6px;text-align:center;"><div style="font-size:0.72rem;color:#475569;">模範筆順ガイド（番号順）</div><img src="${guideUrl}" style="width:110px;height:110px;border-radius:6px;margin-top:2px;"></div>` : ""}
+            </div>
+          `;
+        }
+      });
+      statusBadge = allCharsOk
+        ? '<span style="color:var(--ok);font-weight:800;">⭕ 画数・書き順バッチリ！</span>'
+        : '<span style="color:var(--warn);font-weight:800;">⚠️ マス目の筆順ガイド番号と形を確認しよう！</span>';
+    } else {
+      hasFreeText = true;
+      statusBadge = `<span style="color:var(--primary);font-weight:800;">📝 入力確認（あなたの解答: ${escapeHtml(uVal || "未入力")}）</span>`;
+    }
+
+    const rubricHtml = (sq.rubric && sq.rubric.length)
+      ? `<div class="rubric-list"><div style="font-size:0.78rem;color:#92400e;margin-bottom:4px;">✅ 採点チェックポイント：</div>` +
+        sq.rubric.map(r => `<label class="rubric-item"><input type="checkbox"> <span>${escapeHtml(r)}</span></label>`).join("") +
+        `</div>`
+      : "";
+
+    modelHtml += `
+      <div class="ans-box">
+        <div><strong>${escapeHtml(sq.label)} 模範解答：</strong> <span style="font-size:1.05rem;font-weight:800;color:#1e3a8a;">${escapeHtml(sq.answerDisplay)}</span> &nbsp; ${statusBadge}</div>
+        ${rubricHtml}
+      </div>
+    `;
+  });
+
+  const banner = document.getElementById("resultBanner");
+  const sgArea = document.getElementById("selfGradeArea");
+  if (autoTotal > 0 && !hasFreeText) {
+    sgArea.innerHTML = "";
+    currentGradedCorrect = (autoCorrect === autoTotal);
+    if (currentGradedCorrect) {
+      banner.className = "result-banner res-ok";
+      banner.textContent = `🎉 全問正解！（${autoCorrect} / ${autoTotal}）解説で「なぜそうなるか」と関連知識も吸収しよう！`;
+    } else {
+      banner.className = "result-banner res-ng";
+      banner.textContent = `💪 おしい！（${autoCorrect} / ${autoTotal} 正解）下の「罠のネタばらし」と「鉄則」をマスターしよう！`;
+    }
+  } else {
+    // Simple exact-match auto pre-check for short answers
+    let defaultOk = false;
+    if (q.subQuestions.length === 1 && q.subQuestions[0].type === "text") {
+      const uNorm = String(userSelections[0] || "").replace(/\s+/g, "").trim();
+      const aNorm = String(q.subQuestions[0].answer || "").replace(/\s+/g, "").trim();
+      if (uNorm && uNorm === aNorm) defaultOk = true;
+    }
+    currentGradedCorrect = defaultOk;
+    banner.className = "result-banner res-text";
+    banner.textContent = `📖 模範解答と採点ポイントを確認しよう！（記述の添削は「🤖 AI先生」も使えます）`;
+    sgArea.innerHTML = `
+      <div class="self-grade-box">
+        <span style="font-weight:800; font-size:0.88rem; color:#1e3a8a;">📝 自己採点（グラフ正答率に反映）：</span>
+        <div class="self-grade-btns">
+          <button type="button" id="sgOkBtn" class="sg-btn ${defaultOk ? "active-ok" : ""}" onclick="setSelfGrade(true)">⭕ 合っていた</button>
+          <button type="button" id="sgNgBtn" class="sg-btn ${!defaultOk ? "active-ng" : ""}" onclick="setSelfGrade(false)">❌ 間違えた</button>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("modelAnswersArea").innerHTML = modelHtml;
+
+  const expDiagArea = document.getElementById("expDiagramArea");
+  if (q.imgId && ALL_IMAGES[q.imgId]) {
+    expDiagArea.innerHTML = `
+      <div class="diagram-box" style="border-color:#93c5fd; background:#f8fafc;">
+        <div style="font-size:0.78rem; font-weight:800; color:#1e3a8a; margin-bottom:4px;">📊 まとめ図解・ビジュアル整理</div>
+        <img src="${ALL_IMAGES[q.imgId]}" alt="解説図版">
+        <div class="diagram-cap">${escapeHtml(q.imgCaption || "")}</div>
+      </div>
+    `;
+  } else {
+    expDiagArea.innerHTML = "";
+  }
+
+  document.getElementById("expTrapText").textContent = q.explanation.trap || "";
+  document.getElementById("expPrinText").textContent = q.explanation.principle || "";
+  document.getElementById("expIronText").textContent = q.explanation.ironRule || "";
+  document.getElementById("expRelText").textContent =
+    q.explanation.related ||
+    "この単元の基本原理と、似たパターンの問題をセットで整理しておこう。わからない用語があれば下のAI先生に「関連する基本知識をまとめて！」と聞いてみよう。";
+
+  const pairArea = document.getElementById("pairSwitchArea");
+  if (q.pairId) {
+    const label = q.isSimilar ? "🔙 元の本問にもどる" : "🔄 この鉄則を使う「類題アタック」に挑戦する！";
+    pairArea.innerHTML = `<button class="btn-main" style="width:100%;background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;padding:11px;" onclick="jumpToQuestionById('${q.pairId}')">${label}</button>`;
+  } else {
+    pairArea.innerHTML = "";
+  }
+
+  const tName = SUBJECT_CONFIG[currentSubject].teacher;
+  document.getElementById("aiTutorTitle").textContent = `🧑‍🏫 AI${tName}（採点フィードバック＆壁打ち質問）`;
+
+  const expPanel = document.getElementById("expPanel");
+  expPanel.classList.add("show");
+  expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ==========================================
+// 8. Bottom 4-Button Actions (Retry + Frequency Mastery + 3-Step Re-queue)
+// ==========================================
+function retryCurrentQuestion() {
+  if (filteredList.length === 0) return;
+  const q = filteredList[currentIdx];
+  if (!hasLoggedCurrentAttempt) {
+    const elapsed = (Date.now() - questionStartTime) / 1000;
+    logStudySession(q.subject, currentGradedCorrect, elapsed);
+    hasLoggedCurrentAttempt = true;
+  }
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function recordMastery(freqLevel) {
+  if (filteredList.length === 0) return;
+  const q = filteredList[currentIdx];
+  const prev = progressMap[q.id] || { id: q.id, subject: q.subject, freq: "unseen", attempts: 0, correctCount: 0 };
+
+  const isOk = (freqLevel === "low") ? true : (freqLevel === "high" ? false : currentGradedCorrect);
+
+  if (!hasLoggedCurrentAttempt) {
+    const elapsed = (Date.now() - questionStartTime) / 1000;
+    logStudySession(q.subject, isOk, elapsed);
+    hasLoggedCurrentAttempt = true;
+  }
+
+  saveProgressItem({
+    id: q.id,
+    subject: q.subject,
+    freq: freqLevel,
+    attempts: (prev.attempts || 0) + 1,
+    correctCount: (prev.correctCount || 0) + (isOk ? 1 : 0),
+    updatedAt: Date.now()
+  });
+
+  // In 'freq' mode, if marked 'high' (❌まだ不安), re-insert 3 questions later for same-session retention
+  const mode = document.getElementById("modeSelect").value;
+  if (mode === "freq" && freqLevel === "high" && filteredList.length > 1) {
+    const insertPos = Math.min(currentIdx + 4, filteredList.length);
+    filteredList.splice(insertPos, 0, { ...q, _isRequeue: true });
+    sessionRetryQueueIds.add(q.id);
+  }
+
+  updateStats();
+  nextQ();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==========================================
+// 9. Stylus Scratchpad Canvas (Extend + Shrink + Undo)
+// ==========================================
+const canvas = document.getElementById("scratchpad");
+const ctx = canvas.getContext("2d");
+let isDrawing = false;
+let penOnlyMode = true;
+let isEraser = false;
+let penColor = "#0f172a";
+let undoStack = [];
+let hasInk = false;
+
+function pushUndo() {
+  if (undoStack.length > 15) undoStack.shift();
+  undoStack.push({ url: canvas.toDataURL("image/png"), h: canvas.height });
+}
+
+function resetCanvasState(height = 280, restoreDataUrl = null) {
+  canvas.height = height || 280;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  undoStack = [];
+  hasInk = false;
+  if (restoreDataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0);
+      hasInk = true;
+    };
+    img.src = restoreDataUrl;
+  }
+}
+
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  if (penOnlyMode && e.pointerType === "touch") return;
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  pushUndo();
+  isDrawing = true;
+  hasInk = true;
+  const pt = getCanvasCoords(e);
+  ctx.beginPath();
+  ctx.moveTo(pt.x, pt.y);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!isDrawing) return;
+  if (penOnlyMode && e.pointerType === "touch") return;
+  e.preventDefault();
+  const pt = getCanvasCoords(e);
+  if (isEraser) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 22;
+  } else {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = penColor;
+    const pressure = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
+    ctx.lineWidth = 1.8 + pressure * 2.2;
+  }
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineTo(pt.x, pt.y);
+  ctx.stroke();
+});
+
+function endStroke() {
+  if (!isDrawing) return;
+  isDrawing = false;
+  ctx.globalCompositeOperation = "source-over";
+  if (filteredList[currentIdx]) {
+    saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
+  }
+}
+canvas.addEventListener("pointerup", endStroke);
+canvas.addEventListener("pointercancel", endStroke);
+
+function togglePenLock() {
+  penOnlyMode = !penOnlyMode;
+  const btn = document.getElementById("penLockBtn");
+  if (penOnlyMode) {
+    btn.textContent = "🖊️ ペン専用ON (指スクロール)";
+    btn.classList.add("pen-lock-on");
+    canvas.style.touchAction = "pan-y";
+  } else {
+    btn.textContent = "👆 指・ペン両方描画ON";
+    btn.classList.remove("pen-lock-on");
+    canvas.style.touchAction = "none";
+  }
+}
+canvas.style.touchAction = "pan-y";
+
+function setPenColor(col, el) {
+  isEraser = false;
+  penColor = col;
+  document.getElementById("eraserBtn").classList.remove("active");
+  document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function toggleEraser() {
+  isEraser = !isEraser;
+  document.getElementById("eraserBtn").classList.toggle("active", isEraser);
+}
+
+function undoCanvas() {
+  if (undoStack.length === 0) return;
+  const prev = undoStack.pop();
+  const img = new Image();
+  img.onload = () => {
+    canvas.height = prev.h;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    if (filteredList[currentIdx]) {
+      saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
+    }
+  };
+  img.src = prev.url;
+}
+
+function extendCanvas() {
+  pushUndo();
+  const snapshot = canvas.toDataURL("image/png");
+  canvas.height = canvas.height + 220;
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0);
+    if (filteredList[currentIdx]) {
+      saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
+    }
+  };
+  img.src = snapshot;
+}
+
+function shrinkCanvas() {
+  if (canvas.height <= 280) return;
+  pushUndo();
+  const snapshot = canvas.toDataURL("image/png");
+  canvas.height = Math.max(280, canvas.height - 220);
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0);
+    if (filteredList[currentIdx]) {
+      saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
+    }
+  };
+  img.src = snapshot;
+}
+
+function clearCanvas() {
+  pushUndo();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasInk = false;
+  if (filteredList[currentIdx]) {
+    saveSketch(filteredList[currentIdx].id, null, canvas.height);
+  }
+}
+
+function copyDiagramToCanvas() {
+  const diagImg = document.getElementById("currentDiagramImg");
+  if (!diagImg) return;
+  pushUndo();
+  const scale = Math.min(460 / diagImg.naturalWidth, 240 / diagImg.naturalHeight, 1.2);
+  const dw = diagImg.naturalWidth * scale;
+  const dh = diagImg.naturalHeight * scale;
+  if (canvas.height < dh + 40) {
+    canvas.height = Math.ceil(dh + 60);
+  }
+  ctx.globalAlpha = 0.85;
+  ctx.drawImage(diagImg, 20, 16, dw, dh);
+  ctx.globalAlpha = 1.0;
+  hasInk = true;
+  if (filteredList[currentIdx]) {
+    saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
+  }
+}
+
+// ==========================================
+// 10. Learning Analytics Charts
+// ==========================================
+function openAnalytics() {
+  document.getElementById("analyticsModal").classList.add("show");
+  renderAnalyticsCharts();
+}
+function closeAnalytics() {
+  document.getElementById("analyticsModal").classList.remove("show");
+}
+
+function getLastNDays(n = 14) {
+  const arr = [];
+  const now = new Date();
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    arr.push({ key: `${y}-${m}-${day}`, label: `${Number(m)}/${Number(day)}` });
+  }
+  return arr;
+}
+
+function renderAnalyticsCharts() {
+  const subj = document.getElementById("chartSubjFilter").value;
+  const days = getLastNDays(14);
+
+  let totalQ = 0, totalCorrect = 0, totalSec = 0;
+  const series = days.map(d => {
+    const rec = dailyLogs[d.key];
+    if (!rec) return { label: d.label, count: 0, min: 0, acc: null };
+    if (subj === "ALL") {
+      totalQ += rec.totalCount;
+      totalCorrect += rec.correctCount;
+      totalSec += rec.seconds;
+      return {
+        label: d.label,
+        count: rec.totalCount,
+        min: Math.round((rec.seconds / 60) * 10) / 10,
+        acc: rec.totalCount > 0 ? Math.round((rec.correctCount / rec.totalCount) * 100) : null
+      };
+    } else {
+      const s = rec.bySubj?.[subj] || { count: 0, correct: 0, sec: 0 };
+      totalQ += s.count;
+      totalCorrect += s.correct;
+      totalSec += s.sec;
+      return {
+        label: d.label,
+        count: s.count,
+        min: Math.round((s.sec / 60) * 10) / 10,
+        acc: s.count > 0 ? Math.round((s.correct / s.count) * 100) : null
+      };
+    }
+  });
+
+  const avgAcc = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) : 0;
+  document.getElementById("analyticsSummaryText").textContent =
+    `直近14日合計：${totalQ}問 ／ ${Math.round(totalSec / 60)}分 ／ 平均正答率 ${avgAcc}%`;
+
+  drawDualVolumeChart(series);
+  drawAccuracyChart(series);
+}
+
+function drawDualVolumeChart(series) {
+  const c = document.getElementById("volumeChart");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+
+  const padL = 48, padR = 48, padT = 26, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxCount = Math.max(10, ...series.map(s => s.count));
+  const maxMin = Math.max(10, ...series.map(s => s.min));
+
+  g.strokeStyle = "#e2e8f0";
+  g.lineWidth = 1;
+  g.font = "11px sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (plotH * i) / 4;
+    g.beginPath();
+    g.moveTo(padL, y);
+    g.lineTo(W - padR, y);
+    g.stroke();
+
+    g.fillStyle = "#1d4ed8";
+    g.textAlign = "right";
+    g.fillText(`${Math.round(maxCount * (1 - i / 4))}問`, padL - 6, y + 4);
+
+    g.fillStyle = "#d97706";
+    g.textAlign = "left";
+    g.fillText(`${Math.round(maxMin * (1 - i / 4))}分`, W - padR + 6, y + 4);
+  }
+
+  const stepX = plotW / series.length;
+  const barW = stepX * 0.52;
+  series.forEach((s, idx) => {
+    const cx = padL + stepX * idx + stepX / 2;
+    const bh = (s.count / maxCount) * plotH;
+    g.fillStyle = "rgba(59, 130, 246, 0.72)";
+    g.fillRect(cx - barW / 2, padT + plotH - bh, barW, bh);
+
+    g.fillStyle = "#334155";
+    g.textAlign = "center";
+    g.fillText(s.label, cx, H - 12);
+  });
+
+  g.strokeStyle = "#f59e0b";
+  g.lineWidth = 2.5;
+  g.beginPath();
+  series.forEach((s, idx) => {
+    const cx = padL + stepX * idx + stepX / 2;
+    const cy = padT + plotH - (s.min / maxMin) * plotH;
+    if (idx === 0) g.moveTo(cx, cy);
+    else g.lineTo(cx, cy);
+  });
+  g.stroke();
+
+  series.forEach((s, idx) => {
+    const cx = padL + stepX * idx + stepX / 2;
+    const cy = padT + plotH - (s.min / maxMin) * plotH;
+    g.fillStyle = "#d97706";
+    g.beginPath();
+    g.arc(cx, cy, 4, 0, Math.PI * 2);
+    g.fill();
+  });
+
+  g.fillStyle = "#1d4ed8";
+  g.textAlign = "left";
+  g.fillText("■ 問題数（左軸）", padL, 15);
+  g.fillStyle = "#d97706";
+  g.fillText("● 勉強時間[分]（右軸）", padL + 115, 15);
+}
+
+function drawAccuracyChart(series) {
+  const c = document.getElementById("accuracyChart");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+
+  const padL = 48, padR = 24, padT = 20, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  g.strokeStyle = "#e2e8f0";
+  g.lineWidth = 1;
+  g.font = "11px sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (plotH * i) / 4;
+    g.beginPath();
+    g.moveTo(padL, y);
+    g.lineTo(W - padR, y);
+    g.stroke();
+    g.fillStyle = "#15803d";
+    g.textAlign = "right";
+    g.fillText(`${100 - i * 25}%`, padL - 6, y + 4);
+  }
+
+  const stepX = plotW / series.length;
+  g.strokeStyle = "#16a34a";
+  g.lineWidth = 2.5;
+  g.beginPath();
+  let started = false;
+  series.forEach((s, idx) => {
+    const cx = padL + stepX * idx + stepX / 2;
+    g.fillStyle = "#334155";
+    g.textAlign = "center";
+    g.fillText(s.label, cx, H - 12);
+
+    if (s.acc !== null) {
+      const cy = padT + plotH - (s.acc / 100) * plotH;
+      if (!started) { g.moveTo(cx, cy); started = true; }
+      else g.lineTo(cx, cy);
+    }
+  });
+  g.stroke();
+
+  series.forEach((s, idx) => {
+    if (s.acc === null) return;
+    const cx = padL + stepX * idx + stepX / 2;
+    const cy = padT + plotH - (s.acc / 100) * plotH;
+    g.fillStyle = "#15803d";
+    g.beginPath();
+    g.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    g.fill();
+    g.fillText(`${s.acc}%`, cx, cy - 8);
+  });
+}
+
+// ==========================================
+// 11. Gemini API Integration
+// ==========================================
+function openSettings() {
+  document.getElementById("apiKeyInput").value = localStorage.getItem("gemini_api_key") || "";
+  document.getElementById("modelSelect").value = localStorage.getItem("gemini_model") || "gemini-2.5-flash";
+  document.getElementById("settingsModal").classList.add("show");
+}
+function closeSettings() {
+  document.getElementById("settingsModal").classList.remove("show");
+}
+function saveSettings() {
+  localStorage.setItem("gemini_api_key", document.getElementById("apiKeyInput").value.trim());
+  localStorage.setItem("gemini_model", document.getElementById("modelSelect").value);
+  updateStats();
+  closeSettings();
+}
+
+function buildQuestionContextPrompt(q) {
+  const tName = SUBJECT_CONFIG[q.subject]?.teacher || "先生";
+  const subSummary = q.subQuestions.map((sq, idx) => {
+    const u = userSelections[idx];
+    const uStr = sq.type === "kanji_write"
+      ? `（手書き漢字マス目に入力済み：対象漢字「${sq.answer}」）`
+      : (Array.isArray(u) ? u.join(", ") : (u || "未入力"));
+    return `${sq.label} 設問: ${sq.prompt}\n   模範解答: ${sq.answerDisplay}\n   採点基準: ${(sq.rubric || []).join(" / ")}\n   生徒の解答: ${uStr}`;
+  }).join("\n");
+
+  return `あなたは宇都宮大学共同教育学部附属中学校（宇大附）の合格を目指す小学6年生を指導する、頼もしくて教え方がうまい${tName}です。
+現在生徒が解いている問題は以下の通りです。生徒が「なるほど！」と腹落ちして類題も解けるように指導してください。
+
+【教科・単元】${SUBJECT_CONFIG[q.subject]?.label} / ${q.subCat} / ${q.title}（出典: ${q.source}）
+【問題文】
+${q.body}
+
+【小問と生徒の解答】
+${subSummary}
+
+【解説のポイント】
+・罠: ${q.explanation.trap}
+・原理: ${q.explanation.principle}
+・鉄則: ${q.explanation.ironRule}
+・関連知識: ${q.explanation.related || ""}`;
+}
+
+async function callGemini(parts) {
+  const apiKey = (localStorage.getItem("gemini_api_key") || "").trim();
+  if (!apiKey) {
+    openSettings();
+    throw new Error("APIキーが未設定です。設定画面でGemini APIキーを入力してください。");
+  }
+  const model = localStorage.getItem("gemini_model") || "gemini-2.5-flash";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts }],
+      generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`API通信エラー (${res.status}): ${errText.slice(0, 180)}`);
+  }
+  const data = await res.json();
+  return data.candidates?.[0]?.content?.parts?.[0]?.text || "応答を取得できませんでした。";
+}
+
+function getWhiteBgCanvasBase64() {
+  const tmp = document.createElement("canvas");
+  tmp.width = canvas.width;
+  tmp.height = canvas.height;
+  const tctx = tmp.getContext("2d");
+  tctx.fillStyle = "#ffffff";
+  tctx.fillRect(0, 0, tmp.width, tmp.height);
+  tctx.drawImage(canvas, 0, 0);
+  return tmp.toDataURL("image/jpeg", 0.78).split(",")[1];
+}
+
+async function askAiGrade() {
+  if (filteredList.length === 0) return;
+  gradeAnswer();
+  const q = filteredList[currentIdx];
+  const out = document.getElementById("aiGradeOutput");
+  out.style.display = "block";
+  out.textContent = "🧑‍🏫 AI先生があなたの答えと手書きノートをチェックしています...";
+
+  try {
+    const context = buildQuestionContextPrompt(q);
+    const prompt = `${context}
+
+【先生への依頼】
+1. 生徒の解答を採点基準に沿ってやさしく・具体的に採点してください（記述問題なら「どこが書けていて、どのキーワードを足せば満点になるか」を明確に）。
+2. 添付画像（手書き漢字マス目や計算メモ）がある場合は、字形・とめはねはらい・書き順や途中式の考え方もほめたりアドバイスしたりしてください。
+3. 最後に、この問題の本質を1文で励ますようにまとめてください。`;
+
+    const parts = [{ text: prompt }];
+    Object.values(kanjiPadControllers).forEach(padList => {
+      padList.forEach(ctrl => {
+        if (ctrl.strokes.length > 0) {
+          parts.push({
+            inlineData: { mimeType: "image/jpeg", data: ctrl.getDataUrl().split(",")[1] }
+          });
+        }
+      });
+    });
+    if (hasInk) {
+      parts.push({
+        inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() }
+      });
+    }
+    const reply = await callGemini(parts);
+    out.textContent = reply;
+  } catch (err) {
+    out.textContent = "⚠️ " + err.message;
+  }
+}
+
+function sendQuickChat(text) {
+  const el = document.getElementById("chatInput");
+  el.value = text;
+  autoResizeTextarea(el);
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById("chatInput");
+  const msg = input.value.trim();
+  if (!msg || filteredList.length === 0) return;
+  input.value = "";
+  input.style.height = "42px";
+
+  const q = filteredList[currentIdx];
+  const log = document.getElementById("chatLog");
+  chatHistory.push({ role: "user", text: msg });
+  renderChatLog();
+
+  const thinkingDiv = document.createElement("div");
+  thinkingDiv.className = "chat-msg chat-bot";
+  thinkingDiv.textContent = "🧑‍🏫 考え中...";
+  log.appendChild(thinkingDiv);
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const context = buildQuestionContextPrompt(q);
+    const convText = chatHistory.map(m => `${m.role === "user" ? "生徒" : "先生"}: ${m.text}`).join("\n");
+    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n小学6年生に語りかける自然な口調で、わかりやすく回答してください。`;
+    const parts = [{ text: prompt }];
+    if (hasInk) {
+      parts.push({ inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() } });
+    }
+    const reply = await callGemini(parts);
+    chatHistory.push({ role: "model", text: reply });
+    renderChatLog();
+  } catch (err) {
+    chatHistory.pop();
+    renderChatLog();
+    const errDiv = document.createElement("div");
+    errDiv.className = "chat-msg chat-bot";
+    errDiv.style.borderColor = "#fca5a5";
+    errDiv.textContent = "⚠️ " + err.message;
+    log.appendChild(errDiv);
+    log.scrollTop = log.scrollHeight;
+  }
+}
+
+function renderChatLog() {
+  const log = document.getElementById("chatLog");
+  log.innerHTML = chatHistory.map(m =>
+    `<div class="chat-msg ${m.role === "user" ? "chat-user" : "chat-bot"}">${escapeHtml(m.text)}</div>`
+  ).join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+
+// ==========================================
+// 12. JSON Backup & Restore (Progress + DailyLogs + Gemini API Key)
+// ==========================================
+function exportBackupJson() {
+  const payload = {
+    app: "UdaiFuzoku4SubjDrill",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    apiKey: localStorage.getItem("gemini_api_key") || "",
+    model: localStorage.getItem("gemini_model") || "gemini-2.5-flash",
+    progressMap: progressMap,
+    dailyLogs: dailyLogs
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `udai_drill_backup_${getTodayStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  const st = document.getElementById("backupStatusMsg");
+  if (st) st.textContent = "✓ JSONファイルを保存しました";
+}
+
+function importBackupJson(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const data = JSON.parse(String(reader.result || "{}"));
+      if (typeof data.apiKey === "string") {
+        localStorage.setItem("gemini_api_key", data.apiKey.trim());
+        document.getElementById("apiKeyInput").value = data.apiKey.trim();
+      }
+      if (typeof data.model === "string") {
+        localStorage.setItem("gemini_model", data.model);
+        document.getElementById("modelSelect").value = data.model;
+      }
+      if (data.progressMap && typeof data.progressMap === "object") {
+        progressMap = data.progressMap;
+        if (db) {
+          const tx = db.transaction("progress", "readwrite");
+          tx.objectStore("progress").clear();
+          Object.values(progressMap).forEach(item => tx.objectStore("progress").put(item));
+        }
+      }
+      if (data.dailyLogs && typeof data.dailyLogs === "object") {
+        dailyLogs = data.dailyLogs;
+        if (db) {
+          const tx = db.transaction("dailyLogs", "readwrite");
+          tx.objectStore("dailyLogs").clear();
+          Object.values(dailyLogs).forEach(rec => tx.objectStore("dailyLogs").put(rec));
+        }
+      }
+      updateStats();
+      rebuildJumpSelect();
+      const st = document.getElementById("backupStatusMsg");
+      if (st) st.textContent = "✓ バックアップから復元しました！";
+    } catch (e) {
+      const st = document.getElementById("backupStatusMsg");
+      if (st) st.textContent = "⚠️ 読み込みに失敗しました（JSON形式を確認してください）";
+    } finally {
+      inputEl.value = "";
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+// Boot
+initDB().then(() => {
+  renderSubCatTabs();
+  applyFilters();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+});
+</script>
+</body>
+</html>
