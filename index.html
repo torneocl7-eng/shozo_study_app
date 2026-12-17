@@ -96,7 +96,6 @@
     border-color: #34d399;
     color: #064e3b;
   }
-  /* 4-Subject Top Tabs */
   .subj-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -125,7 +124,6 @@
     margin: 0 auto;
     padding: 12px;
   }
-  /* Dashboard & Filters */
   .stats-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -187,7 +185,6 @@
     background: #fff;
     max-width: 100%;
   }
-  /* Main Question Card */
   .q-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -243,7 +240,6 @@
     color: var(--muted);
     margin-top: 4px;
   }
-  /* Sub-questions */
   .sub-q {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -315,7 +311,6 @@
     justify-content: center;
     font-weight: 800;
   }
-  /* Text Input + Voice Mic Row */
   .input-with-mic {
     display: flex;
     gap: 8px;
@@ -335,11 +330,11 @@
     border-color: var(--primary);
   }
   .btn-mic {
-    flex: 0 0 48px;
+    flex: 0 0 46px;
     border: 2px solid #cbd5e1;
     border-radius: 10px;
-    background: #fff;
-    font-size: 1.25rem;
+    background: #f8fafc;
+    font-size: 1.15rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -351,12 +346,17 @@
     border-color: #dc2626;
     animation: pulseMic 1s infinite;
   }
+  .mic-status-msg {
+    font-size: 0.76rem;
+    color: var(--danger);
+    margin-top: 4px;
+    font-weight: 700;
+  }
   @keyframes pulseMic {
     0% { transform: scale(1); }
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
-  /* Kanji Stylus Grid Boxes */
   .kanji-grid-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -408,7 +408,6 @@
     border: 1px solid #fde68a;
     color: #78350f;
   }
-  /* Stylus Scratchpad Canvas */
   .canvas-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -474,7 +473,6 @@
       linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  /* Action Bar */
   .action-row {
     display: flex;
     flex-wrap: wrap;
@@ -494,7 +492,6 @@
   }
   .btn-check { background: var(--primary); color: #fff; }
   .btn-ai    { background: linear-gradient(135deg, #0f766e, #059669); color: #fff; }
-  /* Explanation & AI Feedback */
   .exp-panel {
     display: none;
     background: var(--card);
@@ -504,6 +501,7 @@
     margin-bottom: 16px;
   }
   .exp-panel.show { display: block; }
+  .exp-panel.ai-mode { border-color: #5eead4; }
   .result-banner {
     padding: 10px 14px;
     border-radius: 10px;
@@ -582,25 +580,41 @@
     margin-bottom: 6px;
     display: block;
   }
-  /* AI Tutor Chat */
   .ai-box {
     background: #f0fdfa;
     border: 1.5px solid #5eead4;
     border-radius: 12px;
     padding: 12px;
-    margin-top: 14px;
+    margin-top: 6px;
+  }
+  .ai-header-row {
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .ai-resp {
     background: #fff;
     border: 1px solid #ccfbf1;
     border-radius: 8px;
     padding: 10px 12px;
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     white-space: pre-wrap;
     margin-bottom: 10px;
+    line-height: 1.7;
+  }
+  .ai-speak-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
   }
   .chat-log {
-    max-height: 360px;
+    max-height: 380px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -654,7 +668,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-  /* Bottom 4-Button Mastery & Retry Bar */
   .bottom-mastery-box {
     background: #f1f5f9;
     border: 2px solid #cbd5e1;
@@ -680,7 +693,6 @@
     line-height: 1.35;
   }
   .m-btn:active { transform: scale(0.98); }
-  /* Modal */
   .modal-bg {
     display: none;
     position: fixed;
@@ -733,7 +745,6 @@
       <button class="btn-hdr" id="aiStatusBtn" onclick="openSettings()">⚙️ AI先生設定</button>
     </div>
   </div>
-  <!-- 4-Subject Switcher -->
   <div class="subj-bar" id="subjTabs">
     <button class="subj-btn active" data-subj="japanese" onclick="switchSubject('japanese')">📖 国語</button>
     <button class="subj-btn" data-subj="math" onclick="switchSubject('math')">📐 算数</button>
@@ -743,7 +754,6 @@
 </header>
 
 <div class="container">
-  <!-- Progress Stats -->
   <div class="stats-bar">
     <div class="stat-box"><div class="stat-num" id="statHighFreq">0</div><div class="stat-lbl">要復習（高頻度）</div></div>
     <div class="stat-box"><div class="stat-num" id="statPerfect">0</div><div class="stat-lbl">完璧マーク済み</div></div>
@@ -751,7 +761,6 @@
     <div class="stat-box"><div class="stat-num" id="statTodayTime">0分</div><div class="stat-lbl">今日の勉強時間</div></div>
   </div>
 
-  <!-- Sub-category & Mode Filter -->
   <div class="filter-panel">
     <div class="tab-row" id="catTabs"></div>
     <div class="mode-row">
@@ -771,10 +780,8 @@
     </div>
   </div>
 
-  <!-- Question Area -->
   <div id="questionArea"></div>
 
-  <!-- Stylus Scratchpad Canvas -->
   <div class="canvas-card">
     <div class="canvas-toolbar">
       <div class="tool-group">
@@ -798,48 +805,53 @@
     </div>
   </div>
 
-  <!-- Action Buttons -->
   <div class="action-row">
     <button class="btn-main btn-check" onclick="gradeAnswer()">✅ 答え合わせ＆解説を見る</button>
     <button class="btn-main btn-ai" onclick="askAiGrade()">🤖 AI先生に採点・ノート添削してもらう</button>
   </div>
 
-  <!-- Explanation & AI Tutor Panel -->
   <div class="exp-panel" id="expPanel">
-    <div id="resultBanner"></div>
-    <div id="selfGradeArea"></div>
-    <div id="modelAnswersArea"></div>
+    <!-- Preinstalled Answer & 4-Pillar Explanation Block (Blue Button Only) -->
+    <div id="preinstalledBlock">
+      <div id="resultBanner"></div>
+      <div id="selfGradeArea"></div>
+      <div id="modelAnswersArea"></div>
+      <div id="expDiagramArea"></div>
+      <div id="pairSwitchArea" style="margin-bottom:12px;"></div>
 
-    <!-- Explanation Diagram -->
-    <div id="expDiagramArea"></div>
-
-    <div id="pairSwitchArea" style="margin-bottom:12px;"></div>
-
-    <!-- 4-Pillar Rich Explanation -->
-    <div class="exp-sec exp-trap">
-      <span class="exp-sec-title">⚠️ 罠のネタばらし（なぜ間違えやすい？出題者のねらい）</span>
-      <div id="expTrapText"></div>
-    </div>
-    <div class="exp-sec exp-prin">
-      <span class="exp-sec-title">💡 なるほど原理＆解き方ルート</span>
-      <div id="expPrinText"></div>
-    </div>
-    <div class="exp-sec exp-iron">
-      <span class="exp-sec-title">🛡️ 類題突破の鉄則（初見問題で使う武器）</span>
-      <div id="expIronText"></div>
-    </div>
-    <div class="exp-sec exp-rel">
-      <span class="exp-sec-title">📚 関連知識・全体で覚えるセット整理</span>
-      <div id="expRelText"></div>
+      <div class="exp-sec exp-trap">
+        <span class="exp-sec-title">⚠️ 罠のネタばらし（なぜ間違えやすい？出題者のねらい）</span>
+        <div id="expTrapText"></div>
+      </div>
+      <div class="exp-sec exp-prin">
+        <span class="exp-sec-title">💡 なるほど原理＆解き方ルート</span>
+        <div id="expPrinText"></div>
+      </div>
+      <div class="exp-sec exp-iron">
+        <span class="exp-sec-title">🛡️ 類題突破の鉄則（初見問題で使う武器）</span>
+        <div id="expIronText"></div>
+      </div>
+      <div class="exp-sec exp-rel">
+        <span class="exp-sec-title">📚 関連知識・全体で覚えるセット整理</span>
+        <div id="expRelText"></div>
+      </div>
     </div>
 
-    <!-- AI Sensei Feedback & Context-Aware Wall-Bouncing Chat -->
-    <div class="ai-box">
-      <div style="font-weight:800; color:#0f766e; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-        <span id="aiTutorTitle">🧑‍🏫 AI先生（採点フィードバック＆壁打ち質問）</span>
-        <button class="tool-btn" onclick="askAiGrade()">🔄 もう一度AI添削</button>
+    <!-- AI Sensei Feedback & Wall-Bouncing Chat Block (Green Button Only) -->
+    <div id="aiBlock" class="ai-box" style="display:none;">
+      <div id="aiResultBanner"></div>
+      <div class="ai-header-row">
+        <span id="aiTutorTitle">🧑‍🏫 AI先生（採点＆壁打ちチャット）</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="tool-btn" id="autoSpeakBtn" onclick="toggleAutoSpeak()">🔇 自動読み上げOFF</button>
+          <button type="button" class="tool-btn" onclick="stopSpeaking()">■ 音声停止</button>
+          <button type="button" class="tool-btn" onclick="askAiGrade()">🔄 もう一度AI添削</button>
+        </div>
       </div>
       <div id="aiGradeOutput" class="ai-resp" style="display:none;"></div>
+      <div id="aiGradeSpeakBar" class="ai-speak-bar" style="display:none; margin-bottom:10px;">
+        <button type="button" class="tool-btn" onclick="speakText(lastAiGradeText)">🔊 添削結果を読み上げる</button>
+      </div>
       <div class="quick-chips">
         <button class="chip" onclick="sendQuickChat('この問題の理屈を、もっと身近なたとえ話でわかりやすく教えて！')">💡 身近なたとえ話で教えて</button>
         <button class="chip" onclick="sendQuickChat('他の選択肢や似た言葉との違いを、1つずつ整理して教えて！')">🔍 似たもの・選択肢の違い</button>
@@ -847,10 +859,11 @@
       </div>
       <div class="chat-log" id="chatLog"></div>
       <div class="chat-input-row">
-        <textarea id="chatInput" class="chat-textarea" rows="1" placeholder="わからない所をそのまま質問しよう（Shift+Enterで改行・右の🎤で音声入力）" oninput="autoResizeTextarea(this)" onkeydown="handleChatKey(event)"></textarea>
-        <button type="button" class="btn-mic" id="chatMicBtn" title="音声で質問入力" onclick="toggleVoiceInput('chatInput', 'chatMicBtn', true)">🎤</button>
+        <textarea id="chatInput" class="chat-textarea" rows="1" placeholder="わからない所を文字で入力（Shift+Enterで改行）" oninput="autoResizeTextarea(this)" onkeydown="handleChatKey(event)"></textarea>
+        <button type="button" class="btn-mic" id="chatMicBtn" title="音声で質問入力（補助）" onclick="toggleVoiceInput('chatInput', 'chatMicBtn', true)">🎤</button>
         <button class="btn-hdr" style="background:#0f766e; padding:10px 14px; height:42px;" onclick="sendChat()">送信</button>
       </div>
+      <div id="chatMicMsg" class="mic-status-msg"></div>
     </div>
 
     <!-- Bottom 4-Button Mastery & Retry Bar -->
@@ -899,8 +912,7 @@
   <div class="modal-card" style="max-width:500px;">
     <h3 style="margin-top:0;">⚙️ AI先生（Gemini API）設定</h3>
     <p style="font-size:0.86rem; color:var(--muted);">
-      Google AI Studioで発行したAPIキーを貼り付けると、記述問題の採点添削・手書きメモ添削・問題文脈つきのAI壁打ちチャットが使えます。<br>
-      ※通常の選択問題や漢字の書き順・画数判定はAPIキー不要（ローカル自動判定）で動作します。
+      Google AI Studioで発行したAPIキーを貼り付けると、AI先生の採点添削・手書きメモ判定・壁打ちチャット（文字＆音声）が使えます。
     </p>
     <label style="font-weight:800; font-size:0.85rem;">Gemini API キー</label>
     <input type="password" id="apiKeyInput" class="text-input" placeholder="AIzaSy..." style="width:100%; margin:4px 0 12px 0;">
@@ -1042,10 +1054,11 @@ const ALL_IMAGES = {
 };
 
 // ==========================================
-// 2. IndexedDB (Frequency Mastery + Daily Study Logs + Sketches)
+// 2. IndexedDB & Resume State
 // ==========================================
 const DB_NAME = "UdaiFuzoku4SubjDB";
 const DB_VER = 1;
+const RESUME_KEY = "udai_drill_resume_state_v1";
 let db = null;
 let progressMap = {};
 let dailyLogs = {};
@@ -1056,6 +1069,29 @@ function getTodayStr() {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
+}
+
+function saveResumeState() {
+  const q = filteredList[currentIdx];
+  if (!q) return;
+  const state = {
+    subject: currentSubject,
+    subCat: activeSubCat,
+    mode: document.getElementById("modeSelect").value,
+    questionId: q.id
+  };
+  try {
+    localStorage.setItem(RESUME_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function loadResumeState() {
+  try {
+    const raw = localStorage.getItem(RESUME_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
 }
 
 function initDB() {
@@ -1140,7 +1176,7 @@ function loadSketch(id) {
 }
 
 // ==========================================
-// 3. App State & Navigation + Immediate Retry Queue
+// 3. App State & Navigation + Retry Queue
 // ==========================================
 let currentSubject = "japanese";
 let activeSubCat = "ALL";
@@ -1152,7 +1188,9 @@ let chatHistory = [];
 let questionStartTime = Date.now();
 let currentGradedCorrect = false;
 let hasLoggedCurrentAttempt = false;
-let sessionRetryQueueIds = new Set(); // tracks IDs scheduled for immediate re-drill
+let sessionRetryQueueIds = new Set();
+let lastAiGradeText = "";
+let autoSpeakEnabled = localStorage.getItem("udai_auto_speak") === "1";
 
 (function updateCountdown() {
   const target = new Date("2027-01-09T09:00:00+09:00");
@@ -1229,6 +1267,12 @@ function updateStats() {
   } else {
     btn.textContent = "⚙️ AI先生設定";
     btn.classList.remove("ai-ready");
+  }
+
+  const speakBtn = document.getElementById("autoSpeakBtn");
+  if (speakBtn) {
+    speakBtn.textContent = autoSpeakEnabled ? "🔊 自動読み上げON" : "🔇 自動読み上げOFF";
+    speakBtn.classList.toggle("active", autoSpeakEnabled);
   }
 }
 
@@ -1332,20 +1376,27 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// 4. Render Question + Kanji Stylus Pads + Voice Input
+// 4. Render Question
 // ==========================================
 async function renderQuestion() {
+  stopSpeaking();
   const area = document.getElementById("questionArea");
   const expPanel = document.getElementById("expPanel");
-  expPanel.classList.remove("show");
+  expPanel.classList.remove("show", "ai-mode");
+  document.getElementById("preinstalledBlock").style.display = "none";
+  document.getElementById("aiBlock").style.display = "none";
   document.getElementById("aiGradeOutput").style.display = "none";
   document.getElementById("aiGradeOutput").textContent = "";
+  document.getElementById("aiGradeSpeakBar").style.display = "none";
+  document.getElementById("aiResultBanner").innerHTML = "";
   document.getElementById("chatLog").innerHTML = "";
+  document.getElementById("chatMicMsg").textContent = "";
   document.getElementById("expDiagramArea").innerHTML = "";
   document.getElementById("selfGradeArea").innerHTML = "";
   chatHistory = [];
   userSelections = {};
   kanjiPadControllers = {};
+  lastAiGradeText = "";
   questionStartTime = Date.now();
   hasLoggedCurrentAttempt = false;
 
@@ -1360,6 +1411,7 @@ async function renderQuestion() {
     sessionRetryQueueIds.delete(q.id);
     updateStats();
   }
+  saveResumeState();
 
   const p = progressMap[q.id];
   const freqLabel = !p ? "初挑戦" : (p.freq === "high" ? "❌ まだ不安" : (p.freq === "mid" ? "△ ほぼOK" : "◎ 完璧"));
@@ -1411,13 +1463,14 @@ async function renderQuestion() {
         `).join("") +
         `</div>`;
     } else {
-      hintLabel = "入力 または 🎤音声";
+      hintLabel = "文字入力（右🎤は補助）";
       userSelections[sIdx] = "";
       inputHtml = `
         <div class="input-with-mic">
-          <input type="text" class="text-input" id="txt_${sIdx}" placeholder="入力するか、右の🎤ボタンで話して入力" oninput="userSelections[${sIdx}] = this.value">
-          <button type="button" class="btn-mic" id="mic_${sIdx}" title="音声で入力" onclick="toggleVoiceInput('txt_${sIdx}', 'mic_${sIdx}', false, ${sIdx})">🎤</button>
+          <input type="text" class="text-input" id="txt_${sIdx}" placeholder="ここに文字で入力（下のメモ欄の手書きでもOK）" oninput="userSelections[${sIdx}] = this.value">
+          <button type="button" class="btn-mic" id="mic_${sIdx}" title="音声入力（補助）" onclick="toggleVoiceInput('txt_${sIdx}', 'mic_${sIdx}', false, ${sIdx}, 'mic_msg_${sIdx}')">🎤</button>
         </div>
+        <div id="mic_msg_${sIdx}" class="mic-status-msg"></div>
       `;
     }
 
@@ -1568,20 +1621,26 @@ function clearKanjiPad(sIdx, cIdx) {
 }
 
 // ==========================================
-// 6. Voice Recognition (Web Speech API)
+// 6. Voice Recognition (Input) & Speech Synthesis (Output)
 // ==========================================
 let activeRecognition = null;
 let activeMicBtnId = null;
 
-function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx = null) {
+function setMicMessage(msgElId, text) {
+  if (!msgElId) return;
+  const el = document.getElementById(msgElId);
+  if (el) el.textContent = text || "";
+}
+
+function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx = null, msgElId = "chatMicMsg") {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    alert("このブラウザは音声認識に対応していません（Chrome / Edge / Android標準ブラウザで利用できます）。");
+    setMicMessage(msgElId, "このブラウザは音声入力APIに非対応です。キーボードのマイク機能か文字入力を使ってください。");
     return;
   }
 
   if (activeRecognition) {
-    activeRecognition.stop();
+    try { activeRecognition.stop(); } catch (e) {}
     if (activeMicBtnId === micBtnId) {
       activeRecognition = null;
       activeMicBtnId = null;
@@ -1591,10 +1650,15 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
 
   const btn = document.getElementById(micBtnId);
   const inputEl = document.getElementById(targetInputId);
+  if (!inputEl || !btn) return;
+
+  setMicMessage(msgElId, "");
+
   const rec = new SpeechRec();
   rec.lang = "ja-JP";
-  rec.interimResults = true;
+  rec.interimResults = false;
   rec.continuous = false;
+  rec.maxAlternatives = 1;
 
   const baseText = isAppendMode ? (inputEl.value ? inputEl.value + " " : "") : "";
 
@@ -1602,26 +1666,35 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
     activeRecognition = rec;
     activeMicBtnId = micBtnId;
     btn.classList.add("listening");
+    setMicMessage(msgElId, "🎤 聞き取り中... 話してください");
   };
 
   rec.onresult = (event) => {
-    let transcript = "";
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      transcript += event.results[i][0].transcript;
+    let finalTranscript = "";
+    for (let i = 0; i < event.results.length; i++) {
+      finalTranscript += event.results[i][0].transcript;
     }
-    inputEl.value = baseText + transcript;
+    inputEl.value = baseText + finalTranscript;
     if (subIdx !== null) {
       userSelections[subIdx] = inputEl.value;
     }
     if (inputEl.tagName === "TEXTAREA") {
       autoResizeTextarea(inputEl);
     }
+    setMicMessage(msgElId, "");
   };
 
-  rec.onerror = () => {
+  rec.onerror = (ev) => {
     btn.classList.remove("listening");
     activeRecognition = null;
     activeMicBtnId = null;
+    const reasonMap = {
+      "not-allowed": "マイクの許可がありません（ブラウザのサイト設定でマイクを許可するか、文字入力を使ってください）。",
+      "service-not-allowed": "この環境（file:// 等）では音声入力が使えません。文字入力またはキーボードのマイクを使ってください。",
+      "no-speech": "音声が聞き取れませんでした。もう一度お試しください。",
+      "network": "通信エラーで音声認識できませんでした。"
+    };
+    setMicMessage(msgElId, reasonMap[ev.error] || `音声入力エラー(${ev.error})。文字入力をご利用ください。`);
   };
 
   rec.onend = () => {
@@ -1630,7 +1703,48 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
     activeMicBtnId = null;
   };
 
-  rec.start();
+  try {
+    rec.start();
+  } catch (err) {
+    setMicMessage(msgElId, "音声入力を開始できませんでした。文字入力をご利用ください。");
+  }
+}
+
+function toggleAutoSpeak() {
+  autoSpeakEnabled = !autoSpeakEnabled;
+  localStorage.setItem("udai_auto_speak", autoSpeakEnabled ? "1" : "0");
+  if (!autoSpeakEnabled) stopSpeaking();
+  updateStats();
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function speakText(rawText) {
+  if (!("speechSynthesis" in window)) {
+    alert("このブラウザは音声読み上げに対応していません。");
+    return;
+  }
+  const cleanText = String(rawText || "")
+    .replace(/\[AI_JUDGE:(CORRECT|WRONG)\]/g, "")
+    .replace(/[*#_`>]/g, "")
+    .trim();
+  if (!cleanText) return;
+
+  stopSpeaking();
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = "ja-JP";
+  utter.rate = 1.05;
+  utter.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  const jaVoice = voices.find(v => v.lang && v.lang.startsWith("ja"));
+  if (jaVoice) utter.voice = jaVoice;
+
+  window.speechSynthesis.speak(utter);
 }
 
 function autoResizeTextarea(el) {
@@ -1646,7 +1760,7 @@ function handleChatKey(e) {
 }
 
 // ==========================================
-// 7. Selection Handlers & Grading
+// 7. Selection Handlers & Preinstalled Grading (Blue Button Only)
 // ==========================================
 function selectSingle(sIdx, opt) {
   userSelections[sIdx] = opt;
@@ -1709,6 +1823,7 @@ function setSelfGrade(isOk) {
   }
 }
 
+// Blue button: preinstalled answer & 4-pillar explanation ONLY
 function gradeAnswer() {
   if (filteredList.length === 0) return;
   const q = filteredList[currentIdx];
@@ -1817,7 +1932,6 @@ function gradeAnswer() {
       banner.textContent = `💪 おしい！（${autoCorrect} / ${autoTotal} 正解）下の「罠のネタばらし」と「鉄則」をマスターしよう！`;
     }
   } else {
-    // Simple exact-match auto pre-check for short answers
     let defaultOk = false;
     if (q.subQuestions.length === 1 && q.subQuestions[0].type === "text") {
       const uNorm = String(userSelections[0] || "").replace(/\s+/g, "").trim();
@@ -1826,7 +1940,7 @@ function gradeAnswer() {
     }
     currentGradedCorrect = defaultOk;
     banner.className = "result-banner res-text";
-    banner.textContent = `📖 模範解答と採点ポイントを確認しよう！（記述の添削は「🤖 AI先生」も使えます）`;
+    banner.textContent = `📖 模範解答と採点ポイントを確認しよう！`;
     sgArea.innerHTML = `
       <div class="self-grade-box">
         <span style="font-weight:800; font-size:0.88rem; color:#1e3a8a;">📝 自己採点（グラフ正答率に反映）：</span>
@@ -1858,7 +1972,7 @@ function gradeAnswer() {
   document.getElementById("expIronText").textContent = q.explanation.ironRule || "";
   document.getElementById("expRelText").textContent =
     q.explanation.related ||
-    "この単元の基本原理と、似たパターンの問題をセットで整理しておこう。わからない用語があれば下のAI先生に「関連する基本知識をまとめて！」と聞いてみよう。";
+    "この単元の基本原理と、似たパターンの問題をセットで整理しておこう。";
 
   const pairArea = document.getElementById("pairSwitchArea");
   if (q.pairId) {
@@ -1868,16 +1982,17 @@ function gradeAnswer() {
     pairArea.innerHTML = "";
   }
 
-  const tName = SUBJECT_CONFIG[currentSubject].teacher;
-  document.getElementById("aiTutorTitle").textContent = `🧑‍🏫 AI${tName}（採点フィードバック＆壁打ち質問）`;
-
+  // Strictly show preinstalled ONLY, hide AI block
+  document.getElementById("preinstalledBlock").style.display = "block";
+  document.getElementById("aiBlock").style.display = "none";
   const expPanel = document.getElementById("expPanel");
+  expPanel.classList.remove("ai-mode");
   expPanel.classList.add("show");
   expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 // ==========================================
-// 8. Bottom 4-Button Actions (Retry + Frequency Mastery + 3-Step Re-queue)
+// 8. Bottom 4-Button Actions (Retry + Mastery)
 // ==========================================
 function retryCurrentQuestion() {
   if (filteredList.length === 0) return;
@@ -1913,7 +2028,6 @@ function recordMastery(freqLevel) {
     updatedAt: Date.now()
   });
 
-  // In 'freq' mode, if marked 'high' (❌まだ不安), re-insert 3 questions later for same-session retention
   const mode = document.getElementById("modeSelect").value;
   if (mode === "freq" && freqLevel === "high" && filteredList.length > 1) {
     const insertPos = Math.min(currentIdx + 4, filteredList.length);
@@ -1927,7 +2041,7 @@ function recordMastery(freqLevel) {
 }
 
 // ==========================================
-// 9. Stylus Scratchpad Canvas (Extend + Shrink + Undo)
+// 9. Stylus Scratchpad Canvas
 // ==========================================
 const canvas = document.getElementById("scratchpad");
 const ctx = canvas.getContext("2d");
@@ -2301,7 +2415,7 @@ function drawAccuracyChart(series) {
 }
 
 // ==========================================
-// 11. Gemini API Integration
+// 11. Gemini API Integration (Green Button Only + AI Judge Sync)
 // ==========================================
 function openSettings() {
   document.getElementById("apiKeyInput").value = localStorage.getItem("gemini_api_key") || "";
@@ -2324,8 +2438,8 @@ function buildQuestionContextPrompt(q) {
     const u = userSelections[idx];
     const uStr = sq.type === "kanji_write"
       ? `（手書き漢字マス目に入力済み：対象漢字「${sq.answer}」）`
-      : (Array.isArray(u) ? u.join(", ") : (u || "未入力"));
-    return `${sq.label} 設問: ${sq.prompt}\n   模範解答: ${sq.answerDisplay}\n   採点基準: ${(sq.rubric || []).join(" / ")}\n   生徒の解答: ${uStr}`;
+      : (Array.isArray(u) ? u.join(", ") : (u || "未入力（メモ欄の手書き画像を参照）"));
+    return `${sq.label} 設問: ${sq.prompt}\n   模範解答: ${sq.answerDisplay}\n   採点基準: ${(sq.rubric || []).join(" / ")}\n   生徒のテキスト/選択解答: ${uStr}`;
   }).join("\n");
 
   return `あなたは宇都宮大学共同教育学部附属中学校（宇大附）の合格を目指す小学6年生を指導する、頼もしくて教え方がうまい${tName}です。
@@ -2338,10 +2452,10 @@ ${q.body}
 【小問と生徒の解答】
 ${subSummary}
 
-【解説のポイント】
+【解説のポイント（AI自身の言葉で自然に回答の中に盛り込むこと）】
 ・罠: ${q.explanation.trap}
-・原理: ${q.explanation.principle}
-・鉄則: ${q.explanation.ironRule}
+・なるほど原理: ${q.explanation.principle}
+・類題突破の鉄則: ${q.explanation.ironRule}
 ・関連知識: ${q.explanation.related || ""}`;
 }
 
@@ -2381,22 +2495,45 @@ function getWhiteBgCanvasBase64() {
   return tmp.toDataURL("image/jpeg", 0.78).split(",")[1];
 }
 
+// Green button: AI Judge & Explanation ONLY (hides preinstalled block)
 async function askAiGrade() {
   if (filteredList.length === 0) return;
-  gradeAnswer();
   const q = filteredList[currentIdx];
+
+  // Show AI block ONLY
+  document.getElementById("preinstalledBlock").style.display = "none";
+  document.getElementById("aiBlock").style.display = "block";
+  const expPanel = document.getElementById("expPanel");
+  expPanel.classList.add("show", "ai-mode");
+
+  const tName = SUBJECT_CONFIG[currentSubject].teacher;
+  document.getElementById("aiTutorTitle").textContent = `🧑‍🏫 AI${tName}（採点＆壁打ちチャット）`;
+
+  const banner = document.getElementById("aiResultBanner");
+  banner.className = "result-banner res-text";
+  banner.textContent = "🧑‍🏫 AI先生があなたの答えとメモ欄を判定しています...";
+
   const out = document.getElementById("aiGradeOutput");
   out.style.display = "block";
-  out.textContent = "🧑‍🏫 AI先生があなたの答えと手書きノートをチェックしています...";
+  out.textContent = "考え中...";
+  document.getElementById("aiGradeSpeakBar").style.display = "none";
+
+  expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   try {
     const context = buildQuestionContextPrompt(q);
     const prompt = `${context}
 
-【先生への依頼】
-1. 生徒の解答を採点基準に沿ってやさしく・具体的に採点してください（記述問題なら「どこが書けていて、どのキーワードを足せば満点になるか」を明確に）。
-2. 添付画像（手書き漢字マス目や計算メモ）がある場合は、字形・とめはねはらい・書き順や途中式の考え方もほめたりアドバイスしたりしてください。
-3. 最後に、この問題の本質を1文で励ますようにまとめてください。`;
+【先生への重要な依頼】
+1. テキスト入力が空欄でも、添付画像（計算・作図メモや手書き漢字マス目）に答えが書かれていれば、その画像をしっかり読み取って正誤判定してください。
+2. 回答の構成は自然な語りかけで、次の内容を含めてわかりやすく説明してください：
+   - まず正誤の結論（どこが合っていて、どこが惜しいか／満点か）
+   - 「罠のネタばらし（なぜ間違えやすいか）」
+   - 「なるほど原理（考え方・解き方のルート）」
+   - 「関連知識・類題突破の鉄則」
+3. 回答の**一番最後の行**に、システム判定用のタグを1つだけ必ず付けてください（生徒へのメッセージには含めず、行末にそのまま置いてください）：
+   - 正解または十分合格レベルなら：[AI_JUDGE:CORRECT]
+   - 不正解または未到達なら：[AI_JUDGE:WRONG]`;
 
     const parts = [{ text: prompt }];
     Object.values(kanjiPadControllers).forEach(padList => {
@@ -2413,9 +2550,41 @@ async function askAiGrade() {
         inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() }
       });
     }
-    const reply = await callGemini(parts);
-    out.textContent = reply;
+
+    const rawReply = await callGemini(parts);
+    let judgeOk = false;
+    let judgeFound = false;
+    if (/\[AI_JUDGE:CORRECT\]/.test(rawReply)) {
+      judgeOk = true;
+      judgeFound = true;
+    } else if (/\[AI_JUDGE:WRONG\]/.test(rawReply)) {
+      judgeOk = false;
+      judgeFound = true;
+    }
+
+    const cleanReply = rawReply.replace(/\[AI_JUDGE:(CORRECT|WRONG)\]/g, "").trim();
+    lastAiGradeText = cleanReply;
+    out.textContent = cleanReply;
+    document.getElementById("aiGradeSpeakBar").style.display = "flex";
+
+    if (judgeFound) {
+      currentGradedCorrect = judgeOk;
+      if (judgeOk) {
+        banner.className = "result-banner res-ok";
+        banner.textContent = "🎉 AI判定：正解！（学習記録の正答率にも「正解」で反映されます）";
+      } else {
+        banner.className = "result-banner res-ng";
+        banner.textContent = "💪 AI判定：おしい！（下の解説を読んで、わからなければ壁打ちしよう）";
+      }
+    } else {
+      banner.className = "result-banner res-text";
+      banner.textContent = "🧑‍🏫 AI先生の採点・解説";
+    }
+
+    if (autoSpeakEnabled) speakText(cleanReply);
   } catch (err) {
+    banner.className = "result-banner res-ng";
+    banner.textContent = "⚠️ AI判定に失敗しました";
     out.textContent = "⚠️ " + err.message;
   }
 }
@@ -2448,7 +2617,7 @@ async function sendChat() {
   try {
     const context = buildQuestionContextPrompt(q);
     const convText = chatHistory.map(m => `${m.role === "user" ? "生徒" : "先生"}: ${m.text}`).join("\n");
-    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n小学6年生に語りかける自然な口調で、わかりやすく回答してください。`;
+    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n小学6年生に語りかける自然な口調で、わかりやすく回答してください。必要なら「なるほど」の理屈や関連知識も自然に交えてください。`;
     const parts = [{ text: prompt }];
     if (hasInk) {
       parts.push({ inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() } });
@@ -2456,6 +2625,7 @@ async function sendChat() {
     const reply = await callGemini(parts);
     chatHistory.push({ role: "model", text: reply });
     renderChatLog();
+    if (autoSpeakEnabled) speakText(reply);
   } catch (err) {
     chatHistory.pop();
     renderChatLog();
@@ -2470,15 +2640,29 @@ async function sendChat() {
 
 function renderChatLog() {
   const log = document.getElementById("chatLog");
-  log.innerHTML = chatHistory.map(m =>
-    `<div class="chat-msg ${m.role === "user" ? "chat-user" : "chat-bot"}">${escapeHtml(m.text)}</div>`
-  ).join("");
+  log.innerHTML = chatHistory.map((m, idx) => {
+    if (m.role === "user") {
+      return `<div class="chat-msg chat-user">${escapeHtml(m.text)}</div>`;
+    }
+    return `
+      <div class="chat-msg chat-bot">
+        <div>${escapeHtml(m.text)}</div>
+        <div class="ai-speak-bar">
+          <button type="button" class="tool-btn" style="font-size:0.74rem;padding:3px 8px;" onclick="speakChatIndex(${idx})">🔊 読み上げ</button>
+        </div>
+      </div>
+    `;
+  }).join("");
   log.scrollTop = log.scrollHeight;
 }
 
+function speakChatIndex(idx) {
+  const item = chatHistory[idx];
+  if (item && item.role === "model") speakText(item.text);
+}
 
 // ==========================================
-// 12. JSON Backup & Restore (Progress + DailyLogs + Gemini API Key)
+// 12. JSON Backup & Restore
 // ==========================================
 function exportBackupJson() {
   const payload = {
@@ -2548,10 +2732,24 @@ function importBackupJson(inputEl) {
   reader.readAsText(file, "utf-8");
 }
 
-// Boot
+// Boot with Resume State
 initDB().then(() => {
-  renderSubCatTabs();
-  applyFilters();
+  const resume = loadResumeState();
+  if (resume && DATA_BY_SUBJECT[resume.subject]) {
+    currentSubject = resume.subject;
+    activeSubCat = resume.subCat || "ALL";
+    document.querySelectorAll("#subjTabs .subj-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.subj === currentSubject);
+    });
+    if (resume.mode) {
+      document.getElementById("modeSelect").value = resume.mode;
+    }
+    renderSubCatTabs();
+    applyFilters(resume.questionId || null);
+  } else {
+    renderSubCatTabs();
+    applyFilters();
+  }
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
