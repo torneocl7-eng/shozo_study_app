@@ -98,6 +98,113 @@
     border-color: #34d399;
     color: #064e3b;
   }
+  .btn-hdr.btn-finish {
+    background: #f59e0b;
+    border-color: #fbbf24;
+    color: #1e293b;
+  }
+  .summary-section {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .summary-sec-title {
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .summary-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .summary-kpi {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .summary-kpi-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .summary-kpi-lbl {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .summary-subj-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .summary-pill {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 3px 10px;
+    color: #334155;
+  }
+  .prog-bar-outer {
+    width: 100%;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0 10px 0;
+  }
+  .prog-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #059669);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .prog-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 98px;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .prog-mini-outer {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-mini-inner {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+  }
+  .finish-done-banner {
+    display: none;
+    background: var(--ok-bg);
+    color: var(--ok);
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    text-align: center;
+  }
+
   .subj-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -745,6 +852,7 @@
     <div class="header-actions">
       <button class="btn-hdr" onclick="openAnalytics()">📊 学習記録・グラフ</button>
       <button class="btn-hdr" id="aiStatusBtn" onclick="openSettings()">⚙️ AI先生設定</button>
+      <button class="btn-hdr btn-finish" onclick="openFinishSummary()">🏁 終了</button>
     </div>
   </div>
   <div class="subj-bar" id="subjTabs">
@@ -877,6 +985,84 @@
         <button class="m-btn" style="border-color:#93c5fd; color:#1d4ed8;" onclick="recordMastery('mid')">△ ほぼOK<br><small>中頻度でときどき出題</small></button>
         <button class="m-btn" style="border-color:#86efac; color:#15803d;" onclick="recordMastery('low')">◎ 完璧！<br><small>低頻度（定着済み）</small></button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Finish Summary Modal -->
+<div class="modal-bg" id="finishModal">
+  <div class="modal-card" style="max-width:640px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0;">🏁 今回の学習まとめ</h3>
+      <button class="tool-btn" onclick="closeFinishSummary()">✕ 閉じる</button>
+    </div>
+
+    <div class="summary-section" style="border-color:#93c5fd; background:#eff6ff;">
+      <div class="summary-sec-title">
+        <span>✨ 今回やった分（このセッション）</span>
+        <span id="finSessionTime" style="font-size:0.82rem; color:var(--primary);">0分</span>
+      </div>
+      <div class="summary-kpi-grid">
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finSessTotal">0問</div>
+          <div class="summary-kpi-lbl">やった問題数</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finSessCorrect" style="color:var(--ok);">0問</div>
+          <div class="summary-kpi-lbl">解けた問題数</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finSessRate">-</div>
+          <div class="summary-kpi-lbl">今回の正答率</div>
+        </div>
+      </div>
+      <div class="summary-subj-pills" id="finSessSubjPills"></div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-sec-title">
+        <span>📅 今日の成績（1日トータル）</span>
+        <span id="finTodayTime" style="font-size:0.82rem; color:var(--muted);">0分</span>
+      </div>
+      <div class="summary-kpi-grid">
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finTodayTotal">0問</div>
+          <div class="summary-kpi-lbl">今日やった数</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finTodayCorrect" style="color:var(--ok);">0問</div>
+          <div class="summary-kpi-lbl">今日解けた数</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-num" id="finTodayRate">-</div>
+          <div class="summary-kpi-lbl">今日の正答率</div>
+        </div>
+      </div>
+      <div class="summary-subj-pills" id="finTodaySubjPills"></div>
+    </div>
+
+    <div class="summary-section" style="border-color:#86efac; background:#f0fdf4;">
+      <div class="summary-sec-title">
+        <span>🏆 全問「◎完璧」までの進捗（4教科合計）</span>
+        <span id="finGoalRemain" style="font-size:0.84rem; color:var(--ok);">あと0問</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:0.95rem;">
+        <span id="finGoalCount">0 / 0 問 完璧</span>
+        <span id="finGoalPct" style="font-size:1.15rem; color:var(--ok);">0%</span>
+      </div>
+      <div class="prog-bar-outer">
+        <div class="prog-bar-inner" id="finGoalBar" style="width:0%;"></div>
+      </div>
+      <div id="finGoalSubjList"></div>
+    </div>
+
+    <div id="finishDoneBanner" class="finish-done-banner">
+      ✅ 学習記録と再開位置を保存しました！このまま画面を閉じてOKです。おつかれさま！
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+      <button type="button" class="btn-main" style="background:#e2e8f0; color:#0f172a; padding:11px;" onclick="closeFinishSummary()">📖 もう少し続ける</button>
+      <button type="button" class="btn-main btn-check" style="padding:11px;" onclick="confirmFinishSession()">✅ 記録を保存して終了する</button>
     </div>
   </div>
 </div>
@@ -1154,6 +1340,14 @@ function logStudySession(subject, isCorrect, elapsedSec) {
   if (isCorrect) rec.bySubj[subject].correct += 1;
   rec.bySubj[subject].sec += clampedSec;
 
+  // Also record in current session stats
+  sessionStats.total += 1;
+  if (isCorrect) sessionStats.correct += 1;
+  sessionStats.seconds += clampedSec;
+  if (!sessionStats.bySubj[subject]) sessionStats.bySubj[subject] = { count: 0, correct: 0 };
+  sessionStats.bySubj[subject].count += 1;
+  if (isCorrect) sessionStats.bySubj[subject].correct += 1;
+
   if (db) {
     const tx = db.transaction("dailyLogs", "readwrite");
     tx.objectStore("dailyLogs").put(rec);
@@ -1191,6 +1385,17 @@ let questionStartTime = Date.now();
 let currentGradedCorrect = false;
 let hasLoggedCurrentAttempt = false;
 let sessionRetryQueueIds = new Set();
+let sessionStats = {
+  total: 0,
+  correct: 0,
+  seconds: 0,
+  bySubj: {
+    japanese: { count: 0, correct: 0 },
+    math: { count: 0, correct: 0 },
+    science: { count: 0, correct: 0 },
+    social: { count: 0, correct: 0 }
+  }
+};
 let lastAiGradeText = "";
 let autoSpeakEnabled = localStorage.getItem("udai_auto_speak") === "1";
 
@@ -2250,6 +2455,111 @@ function copyDiagramToCanvas() {
   if (filteredList[currentIdx]) {
     saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
   }
+}
+
+// ==========================================
+// 9.5 Finish Summary Modal (Session + Today + Total Perfection Goal)
+// ==========================================
+function formatDurationJa(totalSec) {
+  const sec = Math.max(0, Math.round(totalSec || 0));
+  if (sec < 60) return `${sec}秒`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return s > 0 ? `${m}分${s}秒` : `${m}分`;
+}
+
+function openFinishSummary() {
+  stopSpeaking();
+  // If user already graded the current question but hasn't tapped bottom mastery button yet, log it now
+  const expPanel = document.getElementById("expPanel");
+  if (filteredList.length > 0 && expPanel.classList.contains("show") && !hasLoggedCurrentAttempt) {
+    const q = filteredList[currentIdx];
+    const elapsed = (Date.now() - questionStartTime) / 1000;
+    logStudySession(q.subject, currentGradedCorrect, elapsed);
+    hasLoggedCurrentAttempt = true;
+  }
+  saveResumeState();
+  renderFinishSummary();
+  document.getElementById("finishDoneBanner").style.display = "none";
+  document.getElementById("finishModal").classList.add("show");
+}
+
+function closeFinishSummary() {
+  document.getElementById("finishModal").classList.remove("show");
+}
+
+function confirmFinishSession() {
+  saveResumeState();
+  document.getElementById("finishDoneBanner").style.display = "block";
+}
+
+function renderFinishSummary() {
+  const subjKeys = ["japanese", "math", "science", "social"];
+  const subjIcons = { japanese: "📖国語", math: "📐算数", science: "🔬理科", social: "🌏社会" };
+
+  // 1) Current Session
+  const sTot = sessionStats.total;
+  const sCor = sessionStats.correct;
+  const sRate = sTot > 0 ? `${Math.round((sCor / sTot) * 100)}%` : "-";
+  document.getElementById("finSessTotal").textContent = `${sTot}問`;
+  document.getElementById("finSessCorrect").textContent = `${sCor}問`;
+  document.getElementById("finSessRate").textContent = sRate;
+  document.getElementById("finSessionTime").textContent = `勉強時間：${formatDurationJa(sessionStats.seconds)}`;
+
+  const sPills = subjKeys
+    .filter(k => (sessionStats.bySubj[k]?.count || 0) > 0)
+    .map(k => {
+      const d = sessionStats.bySubj[k];
+      return `<span class="summary-pill">${subjIcons[k]} ${d.correct}/${d.count}問正解</span>`;
+    });
+  document.getElementById("finSessSubjPills").innerHTML = sPills.length
+    ? sPills.join("")
+    : `<span style="font-size:0.8rem;color:var(--muted);">まだこのセッションでは採点済みの問題がありません</span>`;
+
+  // 2) Today Total
+  const todayRec = dailyLogs[getTodayStr()] || { totalCount: 0, correctCount: 0, seconds: 0, bySubj: {} };
+  const tTot = todayRec.totalCount || 0;
+  const tCor = todayRec.correctCount || 0;
+  const tRate = tTot > 0 ? `${Math.round((tCor / tTot) * 100)}%` : "-";
+  document.getElementById("finTodayTotal").textContent = `${tTot}問`;
+  document.getElementById("finTodayCorrect").textContent = `${tCor}問`;
+  document.getElementById("finTodayRate").textContent = tRate;
+  document.getElementById("finTodayTime").textContent = `今日の合計：${formatDurationJa(todayRec.seconds)}`;
+
+  const tPills = subjKeys.map(k => {
+    const d = todayRec.bySubj?.[k] || { count: 0, correct: 0 };
+    return `<span class="summary-pill">${subjIcons[k]} ${d.correct}/${d.count}問</span>`;
+  });
+  document.getElementById("finTodaySubjPills").innerHTML = tPills.join("");
+
+  // 3) Overall Perfection Progress across all 4 subjects
+  let allTotalQ = 0;
+  let allPerfectQ = 0;
+  let subjRowsHtml = "";
+
+  subjKeys.forEach(k => {
+    const list = DATA_BY_SUBJECT[k] || [];
+    const total = list.length;
+    const perf = list.filter(q => progressMap[q.id]?.freq === "low").length;
+    allTotalQ += total;
+    allPerfectQ += perf;
+    const pct = total > 0 ? Math.round((perf / total) * 100) : 0;
+    subjRowsHtml += `
+      <div class="prog-row">
+        <span>${subjIcons[k]}</span>
+        <div class="prog-mini-outer"><div class="prog-mini-inner" style="width:${pct}%;"></div></div>
+        <span style="text-align:right;">${perf}/${total}問 (${pct}%)</span>
+      </div>
+    `;
+  });
+
+  const allPct = allTotalQ > 0 ? Math.round((allPerfectQ / allTotalQ) * 100) : 0;
+  const remain = Math.max(0, allTotalQ - allPerfectQ);
+  document.getElementById("finGoalCount").textContent = `${allPerfectQ} / ${allTotalQ} 問 完璧`;
+  document.getElementById("finGoalPct").textContent = `${allPct}%`;
+  document.getElementById("finGoalRemain").textContent = remain === 0 ? "🎉 全問完璧達成！" : `全問完璧まであと ${remain} 問`;
+  document.getElementById("finGoalBar").style.width = `${allPct}%`;
+  document.getElementById("finGoalSubjList").innerHTML = subjRowsHtml;
 }
 
 // ==========================================
