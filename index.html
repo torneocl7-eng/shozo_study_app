@@ -1522,7 +1522,7 @@ function rebuildJumpSelect() {
     const p = progressMap[q.id];
     const badge = q._isRequeue ? "🔁再戦" : (!p ? "未" : (p.freq === "high" ? "❌不安" : (p.freq === "mid" ? "△ほぼ" : "◎完璧")));
     const prefix = q.isSimilar ? "[類]" : "[本]";
-    return `<option value="${idx}">${idx + 1}/${filteredList.length} ${prefix}${q.title} (${badge})</option>`;
+    return `<option value="${idx}">${idx + 1}/${filteredList.length} ${prefix}${q.subCat || q.category} #${idx + 1} (${badge})</option>`;
   }).join("");
   if (filteredList.length > 0 && currentIdx < filteredList.length) {
     sel.value = String(currentIdx);
@@ -1723,7 +1723,7 @@ async function renderQuestion() {
         <span class="tag tag-lv">${freqLabel}</span>
         ${q._isRequeue ? '<span class="tag tag-retry">🔁 苦手リベンジ出題中</span>' : ''}
       </div>
-      <div class="q-title">${escapeHtml(q.title)}</div>
+      <div class="q-title" id="qTitleDisplay" style="display:none;">${escapeHtml(q.title)}</div>
       <div class="q-body">${escapeHtml(q.body)}</div>
       ${hasProbImg ? `<div class="diagram-box"><img id="currentDiagramImg" src="${ALL_IMAGES[problemImgKey]}" alt="問題図"><div class="diagram-cap">${escapeHtml(q.problemImgCaption || q.imgCaption || "")}</div></div>` : ""}
       ${subHtml}
@@ -2246,6 +2246,8 @@ function gradeAnswer() {
   }
 
   // Strictly show preinstalled ONLY, hide AI block
+  const qtEl = document.getElementById("qTitleDisplay");
+  if (qtEl) qtEl.style.display = "block";
   document.getElementById("preinstalledBlock").style.display = "block";
   document.getElementById("aiBlock").style.display = "none";
   const expPanel = document.getElementById("expPanel");
@@ -2968,6 +2970,8 @@ async function askAiGrade() {
   const q = filteredList[currentIdx];
 
   // Show AI block ONLY
+  const qtElAi = document.getElementById("qTitleDisplay");
+  if (qtElAi) qtElAi.style.display = "block";
   document.getElementById("preinstalledBlock").style.display = "none";
   document.getElementById("aiBlock").style.display = "block";
   const expPanel = document.getElementById("expPanel");
