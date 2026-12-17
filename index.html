@@ -1650,7 +1650,8 @@ async function renderQuestion() {
   const probImgKeys = Array.isArray(q.problemImgIds) && q.problemImgIds.length
     ? q.problemImgIds.filter(k => ALL_IMAGES[k])
     : (() => {
-        const singleKey = q.problemImgId || q.imgId || null;
+        // Science uses imgId as problem diagrams; other subjects (e.g. social) use imgId as post-grading summary diagrams unless problemImgId is explicitly set
+        const singleKey = q.problemImgId || (q.subject === "science" ? q.imgId : null) || null;
         return (singleKey && ALL_IMAGES[singleKey]) ? [singleKey] : [];
       })();
   const hasProbImg = probImgKeys.length > 0;
@@ -2223,8 +2224,8 @@ function gradeAnswer() {
 
   const expDiagArea = document.getElementById("expDiagramArea");
   const alreadyShownInProb = (Array.isArray(q.problemImgIds) && q.problemImgIds.includes(q.imgId)) ||
-    (!q.problemImgId && !q.problemImgIds) ||
-    (q.problemImgId === q.imgId);
+    (q.problemImgId === q.imgId) ||
+    (q.subject === "science" && !q.problemImgId && !q.problemImgIds);
   if (q.imgId && ALL_IMAGES[q.imgId] && !alreadyShownInProb) {
     expDiagArea.innerHTML = `
       <div class="diagram-box" style="border-color:#93c5fd; background:#f8fafc;">
