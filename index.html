@@ -8,6 +8,8 @@
   :root {
     --primary: #1d4ed8;
     --primary-light: #eff6ff;
+    --header-start: #0f172a;
+    --header-end: #1e3a8a;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
     --warn: #b45309;
@@ -34,7 +36,7 @@
     padding-bottom: 80px;
   }
   header {
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    background: linear-gradient(135deg, var(--header-start), var(--header-end));
     color: #fff;
     padding: 10px 16px;
     position: sticky;
@@ -115,7 +117,7 @@
   }
   .subj-btn.active {
     background: #ffffff;
-    color: #1e3a8a;
+    color: var(--header-end);
     border-color: #ffffff;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   }
@@ -1202,6 +1204,31 @@ let autoSpeakEnabled = localStorage.getItem("udai_auto_speak") === "1";
   else badge.textContent = "直前総仕上げ";
 })();
 
+// Launch-only Color Theme Switcher (rotates on reopen; layout/buttons never change)
+(function applyLaunchTheme() {
+  const THEMES = [
+    { name: "ディープブルー", primary: "#1d4ed8", primaryLight: "#eff6ff", headerStart: "#0f172a", headerEnd: "#1e3a8a", bg: "#f1f5f9" },
+    { name: "フォレストグリーン", primary: "#15803d", primaryLight: "#f0fdf4", headerStart: "#064e3b", headerEnd: "#166534", bg: "#f0f7f4" },
+    { name: "サンセットオレンジ", primary: "#c2410c", primaryLight: "#fff7ed", headerStart: "#7c2d12", headerEnd: "#c2410c", bg: "#fdf6f0" },
+    { name: "ロイヤルパープル", primary: "#6d28d9", primaryLight: "#f5f3ff", headerStart: "#3b0764", headerEnd: "#6d28d9", bg: "#f5f3fa" },
+    { name: "ティールオーシャン", primary: "#0f766e", primaryLight: "#f0fdfa", headerStart: "#134e4a", headerEnd: "#0f766e", bg: "#f0f8f7" },
+    { name: "ローズクリムゾン", primary: "#be123c", primaryLight: "#fff1f2", headerStart: "#881337", headerEnd: "#be123c", bg: "#fbf3f4" }
+  ];
+  let lastIdx = parseInt(localStorage.getItem("udai_last_theme_idx"), 10);
+  let nextIdx = Number.isNaN(lastIdx) ? 0 : (lastIdx + 1) % THEMES.length;
+  try { localStorage.setItem("udai_last_theme_idx", String(nextIdx)); } catch (e) {}
+  const t = THEMES[nextIdx];
+  const root = document.documentElement.style;
+  root.setProperty("--primary", t.primary);
+  root.setProperty("--primary-light", t.primaryLight);
+  root.setProperty("--header-start", t.headerStart);
+  root.setProperty("--header-end", t.headerEnd);
+  root.setProperty("--bg", t.bg);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", t.headerEnd);
+})();
+
+
 function switchSubject(subj) {
   currentSubject = subj;
   activeSubCat = "ALL";
@@ -1730,7 +1757,9 @@ function speakText(rawText) {
   }
   const cleanText = String(rawText || "")
     .replace(/\[AI_JUDGE:(CORRECT|WRONG)\]/g, "")
-    .replace(/[*#_`>]/g, "")
+    .replace(/[*#_`>・■●◆▼▲]/g, "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\n{2,}/g, "。")
     .trim();
   if (!cleanText) return;
 
@@ -2442,8 +2471,11 @@ function buildQuestionContextPrompt(q) {
     return `${sq.label} 設問: ${sq.prompt}\n   模範解答: ${sq.answerDisplay}\n   採点基準: ${(sq.rubric || []).join(" / ")}\n   生徒のテキスト/選択解答: ${uStr}`;
   }).join("\n");
 
-  return `あなたは宇都宮大学共同教育学部附属中学校（宇大附）の合格を目指す小学6年生を指導する、頼もしくて教え方がうまい${tName}です。
-現在生徒が解いている問題は以下の通りです。生徒が「なるほど！」と腹落ちして類題も解けるように指導してください。
+  return `あなたは小学6年生を指導する${tName}です。
+【絶対ルール】
+・「こんにちは」「今日も合格を目指して頑張ろう」「よく頑張ったね」などの挨拶・前置き・決まり文句は一切書かないこと。
+・1文字目からいきなり本題（正誤の結論や質問への直接の答え）に入ること。
+・音声読み上げでも聞きやすいよう、簡潔でテンポよく、マークダウン記号（**や##）は使わず自然な日本語で答えること。
 
 【教科・単元】${SUBJECT_CONFIG[q.subject]?.label} / ${q.subCat} / ${q.title}（出典: ${q.source}）
 【問題文】
@@ -2468,31 +2500,75 @@ async function callGemini(parts) {
   const model = localStorage.getItem("gemini_model") || "gemini-2.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts }],
-      generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
-    })
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`API通信エラー (${res.status}): ${errText.slice(0, 180)}`);
+  const maxRetries = 2;
+  let lastError = null;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 35000);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ role: "user", parts }],
+          generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
+        })
+      });
+      clearTimeout(timer);
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        if ([429, 500, 502, 503, 504].includes(res.status) && attempt < maxRetries) {
+          await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+          continue;
+        }
+        if (res.status === 429) {
+          throw new Error("アクセス集中・利用上限(429)です。30秒ほど待ってからもう一度押してください。");
+        } else if (res.status === 400 || res.status === 403) {
+          throw new Error(`APIキーまたはモデル設定エラー(${res.status})。設定画面のAPIキーを確認してください。`);
+        }
+        throw new Error(`API通信エラー (${res.status}): ${errText.slice(0, 140)}`);
+      }
+
+      const data = await res.json();
+      const textParts = (data.candidates?.[0]?.content?.parts || [])
+        .map(p => p.text || "")
+        .join("")
+        .trim();
+      return textParts || "応答を取得できませんでした。";
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err;
+      const isNetworkOrTimeout = (err.name === "AbortError" || err instanceof TypeError);
+      if (isNetworkOrTimeout && attempt < maxRetries) {
+        await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+        continue;
+      }
+      if (err.name === "AbortError") {
+        throw new Error("通信がタイムアウトしました。電波状況を確認してもう一度お試しください。");
+      }
+      if (err instanceof TypeError) {
+        throw new Error("ネットワーク接続に失敗しました。Wi-Fi接続を確認してもう一度お試しください。");
+      }
+      throw err;
+    }
   }
-  const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text || "応答を取得できませんでした。";
+  throw lastError || new Error("API通信に失敗しました。");
 }
 
 function getWhiteBgCanvasBase64() {
+  const maxDim = 1024;
+  const scale = Math.min(1, maxDim / Math.max(canvas.width, canvas.height));
   const tmp = document.createElement("canvas");
-  tmp.width = canvas.width;
-  tmp.height = canvas.height;
+  tmp.width = Math.max(1, Math.round(canvas.width * scale));
+  tmp.height = Math.max(1, Math.round(canvas.height * scale));
   const tctx = tmp.getContext("2d");
   tctx.fillStyle = "#ffffff";
   tctx.fillRect(0, 0, tmp.width, tmp.height);
-  tctx.drawImage(canvas, 0, 0);
-  return tmp.toDataURL("image/jpeg", 0.78).split(",")[1];
+  tctx.drawImage(canvas, 0, 0, tmp.width, tmp.height);
+  return tmp.toDataURL("image/jpeg", 0.72).split(",")[1];
 }
 
 // Green button: AI Judge & Explanation ONLY (hides preinstalled block)
@@ -2525,12 +2601,13 @@ async function askAiGrade() {
     const prompt = `${context}
 
 【先生への重要な依頼】
+0. 挨拶や「今日も宇大附中の合格をめざして〜」などの前置きは一切禁止。1文字目からいきなり「正解です！」または「惜しい、〜が違います。」と本題に入ってください。
 1. テキスト入力が空欄でも、添付画像（計算・作図メモや手書き漢字マス目）に答えが書かれていれば、その画像をしっかり読み取って正誤判定してください。
-2. 回答の構成は自然な語りかけで、次の内容を含めてわかりやすく説明してください：
-   - まず正誤の結論（どこが合っていて、どこが惜しいか／満点か）
-   - 「罠のネタばらし（なぜ間違えやすいか）」
-   - 「なるほど原理（考え方・解き方のルート）」
-   - 「関連知識・類題突破の鉄則」
+2. 簡潔でテンポよく、次の内容を含めて説明してください：
+   - 最初に正誤の結論（どこが合っていて、どこが惜しいか）
+   - 罠のネタばらし（なぜ間違えやすいか）
+   - なるほど原理（考え方・解き方）
+   - 関連知識・類題突破の鉄則
 3. 回答の**一番最後の行**に、システム判定用のタグを1つだけ必ず付けてください（生徒へのメッセージには含めず、行末にそのまま置いてください）：
    - 正解または十分合格レベルなら：[AI_JUDGE:CORRECT]
    - 不正解または未到達なら：[AI_JUDGE:WRONG]`;
@@ -2617,7 +2694,7 @@ async function sendChat() {
   try {
     const context = buildQuestionContextPrompt(q);
     const convText = chatHistory.map(m => `${m.role === "user" ? "生徒" : "先生"}: ${m.text}`).join("\n");
-    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n小学6年生に語りかける自然な口調で、わかりやすく回答してください。必要なら「なるほど」の理屈や関連知識も自然に交えてください。`;
+    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n挨拶や前置きは一切入れず、いきなり質問の答えからわかりやすく簡潔に回答してください。必要なら「なるほど」の理屈や関連知識も自然に交えてください。`;
     const parts = [{ text: prompt }];
     if (hasInk) {
       parts.push({ inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() } });
