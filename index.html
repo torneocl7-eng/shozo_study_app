@@ -1779,7 +1779,34 @@ function initKanjiPad(sIdx, cIdx, targetChar) {
     };
   }
 
+  // Palm rejection for kanji pad: ignore touch when penOnlyMode is ON, and lock touch scrolling while pen hovers/draws
+  let kanjiPenCooldown = null;
+  function lockKanjiForPen() {
+    pad.style.touchAction = "none";
+    if (kanjiPenCooldown) clearTimeout(kanjiPenCooldown);
+    kanjiPenCooldown = setTimeout(() => {
+      if (!drawing && penOnlyMode) pad.style.touchAction = "pan-y";
+    }, 500);
+  }
+  pad.style.touchAction = penOnlyMode ? "pan-y" : "none";
+
+  pad.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "pen") lockKanjiForPen();
+  });
+  pad.addEventListener("touchstart", (e) => {
+    if (penOnlyMode && (drawing || kanjiPenCooldown)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+  pad.addEventListener("touchmove", (e) => {
+    if (penOnlyMode && (drawing || kanjiPenCooldown)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   pad.addEventListener("pointerdown", (e) => {
+    if (penOnlyMode && e.pointerType === "touch") return;
+    if (e.pointerType === "pen") lockKanjiForPen();
     e.preventDefault();
     pad.setPointerCapture(e.pointerId);
     drawing = true;
@@ -1787,7 +1814,9 @@ function initKanjiPad(sIdx, cIdx, targetChar) {
   });
 
   pad.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "pen") lockKanjiForPen();
     if (!drawing) return;
+    if (penOnlyMode && e.pointerType === "touch") return;
     e.preventDefault();
     const pt = coords(e);
     const prev = curPts[curPts.length - 1];
@@ -2314,10 +2343,56 @@ function getCanvasCoords(e) {
   };
 }
 
+// Dynamic S-Pen Palm Rejection + Finger Scroll
+let penActiveUntil = 0;
+let penCooldownTimer = null;
+
+function activatePenLock() {
+  penActiveUntil = Date.now() + 600;
+  canvas.style.touchAction = "none";
+  if (penCooldownTimer) clearTimeout(penCooldownTimer);
+  penCooldownTimer = setTimeout(() => {
+    if (!isDrawing && penOnlyMode) {
+      canvas.style.touchAction = "pan-y";
+    }
+    penCooldownTimer = null;
+  }, 600);
+}
+
+// Detect S-Pen hover BEFORE the pen tip or palm touches the screen
+canvas.addEventListener("pointerenter", (e) => {
+  if (e.pointerType === "pen") activatePenLock();
+});
+
+// Block palm touch-scrolling while pen is hovering, drawing, or within cooldown
+canvas.addEventListener("touchstart", (e) => {
+  if (!penOnlyMode) {
+    e.preventDefault();
+    return;
+  }
+  if (isDrawing || Date.now() < penActiveUntil) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
+canvas.addEventListener("touchmove", (e) => {
+  if (!penOnlyMode) {
+    e.preventDefault();
+    return;
+  }
+  if (isDrawing || Date.now() < penActiveUntil) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
 canvas.addEventListener("pointerdown", (e) => {
-  if (penOnlyMode && e.pointerType === "touch") return;
+  if (e.pointerType === "pen") {
+    activatePenLock();
+  } else if (penOnlyMode && e.pointerType === "touch") {
+    return;
+  }
   e.preventDefault();
-  canvas.setPointerCapture(e.pointerId);
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   pushUndo();
   isDrawing = true;
   hasInk = true;
@@ -2327,6 +2402,9 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 
 canvas.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "pen") {
+    activatePenLock();
+  }
   if (!isDrawing) return;
   if (penOnlyMode && e.pointerType === "touch") return;
   e.preventDefault();
@@ -2346,7 +2424,8 @@ canvas.addEventListener("pointermove", (e) => {
   ctx.stroke();
 });
 
-function endStroke() {
+function endStroke(e) {
+  if (e && e.pointerType === "pen") activatePenLock();
   if (!isDrawing) return;
   isDrawing = false;
   ctx.globalCompositeOperation = "source-over";
@@ -2364,10 +2443,12 @@ function togglePenLock() {
     btn.textContent = "🖊️ ペン専用ON (指スクロール)";
     btn.classList.add("pen-lock-on");
     canvas.style.touchAction = "pan-y";
+    document.querySelectorAll("canvas.kanji-pad").forEach(p => { p.style.touchAction = "pan-y"; });
   } else {
     btn.textContent = "👆 指・ペン両方描画ON";
     btn.classList.remove("pen-lock-on");
     canvas.style.touchAction = "none";
+    document.querySelectorAll("canvas.kanji-pad").forEach(p => { p.style.touchAction = "none"; });
   }
 }
 canvas.style.touchAction = "pan-y";
