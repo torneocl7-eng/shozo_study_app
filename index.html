@@ -1056,13 +1056,12 @@
       <div id="finGoalSubjList"></div>
     </div>
 
-    <div id="finishDoneBanner" class="finish-done-banner">
-      ✅ 学習記録と再開位置を保存しました！このまま画面を閉じてOKです。おつかれさま！
+    <div id="finishDoneBanner" class="finish-done-banner" style="display:block;">
+      ✅ 学習記録と再開位置は自動で保存されています。このまま画面を閉じてOKです！
     </div>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
       <button type="button" class="btn-main" style="background:#e2e8f0; color:#0f172a; padding:11px;" onclick="closeFinishSummary()">📖 もう少し続ける</button>
-      <button type="button" class="btn-main btn-check" style="padding:11px;" onclick="confirmFinishSession()">✅ 記録を保存して終了する</button>
     </div>
   </div>
 </div>
@@ -1648,8 +1647,13 @@ async function renderQuestion() {
   const p = progressMap[q.id];
   const freqLabel = !p ? "初挑戦" : (p.freq === "high" ? "❌ まだ不安" : (p.freq === "mid" ? "△ ほぼOK" : "◎ 完璧"));
 
-  const problemImgKey = q.problemImgId || null;
-  const hasProbImg = problemImgKey && ALL_IMAGES[problemImgKey];
+  const probImgKeys = Array.isArray(q.problemImgIds) && q.problemImgIds.length
+    ? q.problemImgIds.filter(k => ALL_IMAGES[k])
+    : (() => {
+        const singleKey = q.problemImgId || q.imgId || null;
+        return (singleKey && ALL_IMAGES[singleKey]) ? [singleKey] : [];
+      })();
+  const hasProbImg = probImgKeys.length > 0;
   document.getElementById("traceImgBtn").style.display = hasProbImg ? "inline-block" : "none";
 
   let subHtml = "";
@@ -1725,7 +1729,7 @@ async function renderQuestion() {
       </div>
       <div class="q-title" id="qTitleDisplay" style="display:none;">${escapeHtml(q.title)}</div>
       <div class="q-body">${escapeHtml(q.body)}</div>
-      ${hasProbImg ? `<div class="diagram-box"><img id="currentDiagramImg" src="${ALL_IMAGES[problemImgKey]}" alt="問題図"><div class="diagram-cap">${escapeHtml(q.problemImgCaption || q.imgCaption || "")}</div></div>` : ""}
+      ${hasProbImg ? `<div class="diagram-box">${probImgKeys.map((k, i) => `<img ${i === 0 ? 'id="currentDiagramImg"' : ''} src="${ALL_IMAGES[k]}" alt="問題図" style="${i > 0 ? 'margin-top:8px;' : ''}">`).join("")}<div class="diagram-cap">${escapeHtml(q.problemImgCaption || q.imgCaption || "")}</div></div>` : ""}
       ${subHtml}
     </div>
   `;
@@ -2218,7 +2222,10 @@ function gradeAnswer() {
   document.getElementById("modelAnswersArea").innerHTML = modelHtml;
 
   const expDiagArea = document.getElementById("expDiagramArea");
-  if (q.imgId && ALL_IMAGES[q.imgId]) {
+  const alreadyShownInProb = (Array.isArray(q.problemImgIds) && q.problemImgIds.includes(q.imgId)) ||
+    (!q.problemImgId && !q.problemImgIds) ||
+    (q.problemImgId === q.imgId);
+  if (q.imgId && ALL_IMAGES[q.imgId] && !alreadyShownInProb) {
     expDiagArea.innerHTML = `
       <div class="diagram-box" style="border-color:#93c5fd; background:#f8fafc;">
         <div style="font-size:0.78rem; font-weight:800; color:#1e3a8a; margin-bottom:4px;">📊 まとめ図解・ビジュアル整理</div>
@@ -2563,7 +2570,6 @@ function openFinishSummary() {
   }
   saveResumeState();
   renderFinishSummary();
-  document.getElementById("finishDoneBanner").style.display = "none";
   document.getElementById("finishModal").classList.add("show");
 }
 
