@@ -202,7 +202,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "日明貿易の勘合の目的を問う歴史の問題"
-    }
+    },
+    "problemImgId": "s005_f1",
+    "problemImgIds": [
+      "s005_f1"
+    ]
   },
   {
     "id": "s006",
@@ -370,7 +374,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤ペンの書き込み（斜線）は無視して読み取っています。"
-    }
+    },
+    "problemImgId": "s009_f1",
+    "problemImgIds": [
+      "s009_f1"
+    ]
   },
   {
     "id": "s010",
@@ -747,7 +755,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤ペンの書き込みがありますが、問題文はすべて印刷されたテキストから正しく読み取っています。"
-    }
+    },
+    "problemImgId": "s013_f1",
+    "problemImgIds": [
+      "s013_f1"
+    ]
   },
   {
     "id": "s014",
@@ -941,7 +953,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "設問の1のみが画面上部に完全に見えているため、1番のみを抽出。"
-    }
+    },
+    "problemImgId": "s017_f1",
+    "problemImgIds": [
+      "s017_f1"
+    ]
   },
   {
     "id": "s018",
@@ -1090,6 +1106,11 @@ window.SOCIAL_QUESTIONS = [
     },
     "extraImgIds": [
       "s020_f2"
+    ],
+    "problemImgId": "s020_f1",
+    "problemImgIds": [
+      "s020_f1",
+      "s020_f2"
     ]
   },
   {
@@ -1146,7 +1167,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "設問部分に赤ペンの書き込みがありますが無視しています。"
-    }
+    },
+    "problemImgId": "s022_f1",
+    "problemImgIds": [
+      "s022_f1"
+    ]
   },
   {
     "id": "s023",
@@ -1202,7 +1227,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "グラフ中の空欄（ ）に入る最も大きな割合を占める項目の名称を答える問題"
-    }
+    },
+    "problemImgId": "s024_f1",
+    "problemImgIds": [
+      "s024_f1"
+    ]
   },
   {
     "id": "s025",
@@ -1334,7 +1363,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤ペンの書き込みがありますが、問題文を読むのに支障はありません。"
-    }
+    },
+    "problemImgId": "s027_f1",
+    "problemImgIds": [
+      "s027_f1"
+    ]
   },
   {
     "id": "s028",
@@ -1400,6 +1433,13 @@ window.SOCIAL_QUESTIONS = [
       "related": "手書きの解答が印刷文字の上に重なっているが、元々の問題文と選択肢を正確に読み取った。"
     },
     "extraImgIds": [
+      "s029_f2",
+      "s029_f3",
+      "s029_f4"
+    ],
+    "problemImgId": "s029_f1",
+    "problemImgIds": [
+      "s029_f1",
       "s029_f2",
       "s029_f3",
       "s029_f4"
@@ -1497,6 +1537,11 @@ window.SOCIAL_QUESTIONS = [
     },
     "extraImgIds": [
       "s032_f2"
+    ],
+    "problemImgId": "s032_f1",
+    "problemImgIds": [
+      "s032_f1",
+      "s032_f2"
     ]
   },
   {
@@ -1533,7 +1578,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "印刷された問題文のみ抽出しています。"
-    }
+    },
+    "problemImgId": "s033_f1",
+    "problemImgIds": [
+      "s033_f1"
+    ]
   },
   {
     "id": "s034",
@@ -1691,7 +1740,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "右側のグラフ資料には赤ペンのチェックなどの書き込みがあるが指示により無視する。"
-    }
+    },
+    "problemImgId": "s037_f1",
+    "problemImgIds": [
+      "s037_f1"
+    ]
   },
   {
     "id": "s038",
@@ -1842,7 +1895,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤字の書き込みがありますが問題文はすべて判読可能です。"
-    }
+    },
+    "problemImgId": "s040_f1",
+    "problemImgIds": [
+      "s040_f1"
+    ]
   },
   {
     "id": "s041",
@@ -1965,7 +2022,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤ペンの書き込みがありますが、問題文と図表を正確に読み取りました。"
-    }
+    },
+    "problemImgId": "s043_f1",
+    "problemImgIds": [
+      "s043_f1"
+    ]
   },
   {
     "id": "s044",
@@ -2001,7 +2062,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "手書きの解答や赤ペンによる丸付けが多数あるが、印刷された問題文のみを抽出している。"
-    }
+    },
+    "problemImgId": "s044_f1",
+    "problemImgIds": [
+      "s044_f1"
+    ]
   },
   {
     "id": "s045",
@@ -2073,7 +2138,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "設問文の一部に隠れている部分があるためそのまま転記"
-    }
+    },
+    "problemImgId": "s046_f1",
+    "problemImgIds": [
+      "s046_f1"
+    ]
   },
   {
     "id": "s047",
@@ -2153,7 +2222,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤ペンや鉛筆の書き込みがあるが問題文は読取り可能"
-    }
+    },
+    "problemImgId": "s048_f1",
+    "problemImgIds": [
+      "s048_f1"
+    ]
   },
   {
     "id": "s049",
@@ -2335,7 +2408,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "赤字の書き込みや斜線はあるが、問題文自体は印刷されたものである。"
-    }
+    },
+    "problemImgId": "s053_f1",
+    "problemImgIds": [
+      "s053_f1"
+    ]
   },
   {
     "id": "s054",
@@ -2492,7 +2569,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "手書きの答えや丸付けが残っていますが、印刷された問題文を正確に書き起こしました。"
-    }
+    },
+    "problemImgId": "s057_f1",
+    "problemImgIds": [
+      "s057_f1"
+    ]
   },
   {
     "id": "s058",
@@ -2576,7 +2657,11 @@ window.SOCIAL_QUESTIONS = [
       "principle": "",
       "ironRule": "",
       "related": "手書きの解答や丸印がありますが、印刷された問題文のみを正確に読み取りました。"
-    }
+    },
+    "problemImgId": "s059_f1",
+    "problemImgIds": [
+      "s059_f1"
+    ]
   },
   {
     "id": "s060",
