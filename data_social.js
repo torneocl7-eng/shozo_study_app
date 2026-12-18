@@ -219,7 +219,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "①",
         "prompt": "法律が憲法に違反していないかを審査する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -227,7 +227,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "②",
         "prompt": "内閣の不信任案を議決する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -235,7 +235,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "③",
         "prompt": "国会議員を選ぶ。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -243,7 +243,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "④",
         "prompt": "最高裁判所の裁判官の適格を審査する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -251,7 +251,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "⑤",
         "prompt": "内閣総理大臣を指名する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -259,7 +259,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "⑥",
         "prompt": "最高裁判所の長官を指名する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -267,7 +267,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "⑦",
         "prompt": "衆議院の解散を決める。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -275,7 +275,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "⑧",
         "prompt": "政令が憲法に違反していないかを審査する。",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -2018,7 +2018,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "(1)",
         "prompt": "(1) 聖武天皇",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -2026,7 +2026,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "(2)",
         "prompt": "(2) 紫式部",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
@@ -2034,7 +2034,7 @@ window.SOCIAL_QUESTIONS = [
       {
         "label": "(3)",
         "prompt": "(3) 聖徳太子",
-        "type": "single",
+        "type": "text",
         "answer": "",
         "answerDisplay": "",
         "rubric": []
