@@ -1199,6 +1199,22 @@ const SUBJECT_CONFIG = {
   }
 };
 
+function isUnregistered(sq) {
+  if (sq.type === "kanji_write") return false;
+  const blank = v => v === undefined || v === null || String(v).trim() === "";
+  if (["single", "multi", "order"].includes(sq.type)) return blank(sq.answer);
+  return blank(sq.answer) && blank(sq.answerDisplay);
+}
+
+// 問題の図をAIに渡す形式に変換
+function questionImageParts(q) {
+  const keys = [...new Set([...(q.problemImgIds || []), q.problemImgId, q.imgId])].filter(k => k && ALL_IMAGES[k]);
+  return keys.map(k => {
+    const m = /^data:([^;,]+);base64,(.*)$/.exec(ALL_IMAGES[k]);
+    return m ? { inlineData: { mimeType: m[1], data: m[2] } } : null;
+  }).filter(Boolean);
+}
+
 function normalizeQuestion(q, subject) {
   let subCat = q.subCategory || q.category || "";
   if (subject === "japanese" && !q.subCategory) {
@@ -1386,6 +1402,8 @@ let currentGradedCorrect = false;
 let isCurrentGraded = false;
 let isChatSending = false;
 let sketchLoadToken = 0;
+let renderToken = 0;      // 画面を描き直すたびに増やし、古い非同期処理の結果を捨てる
+let isAiPending = false;
 let hasLoggedCurrentAttempt = false;
 let sessionRetryQueueIds = new Set();
 let sessionStats = {
@@ -1615,6 +1633,10 @@ function escapeHtml(str) {
 // 4. Render Question
 // ==========================================
 async function renderQuestion() {
+  const token = ++renderToken;
+  isAiPending = false;
+  isDrawing = false;
+  if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; activeMicBtnId = null; }
   stopSpeaking();
   const area = document.getElementById("questionArea");
   const expPanel = document.getElementById("expPanel");
@@ -1749,7 +1771,9 @@ async function renderQuestion() {
     }
   });
 
+  resetCanvasState(280, null);   // 前の問題のメモを先に消す
   const saved = await loadSketch(q.id);
+  if (token !== renderToken || hasInk) return;
   resetCanvasState(saved ? saved.height : 280, saved ? saved.dataUrl : null);
 }
 
@@ -1947,6 +1971,7 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
   };
 
   rec.onresult = (event) => {
+    if (!inputEl.isConnected) return;
     let finalTranscript = "";
     for (let i = 0; i < event.results.length; i++) {
       finalTranscript += event.results[i][0].transcript;
@@ -2118,8 +2143,12 @@ function gradeAnswer() {
   q.subQuestions.forEach((sq, sIdx) => {
     const uVal = userSelections[sIdx];
     let statusBadge = "";
+    const noAns = isUnregistered(sq);
 
-    if (sq.type === "single") {
+    if (noAns) {
+      hasFreeText = true;
+      statusBadge = '<span style="color:var(--warn);font-weight:800;">解答未登録（学習記録には入りません）</span>';
+    } else if (sq.type === "single") {
       autoTotal++;
       const ok = (uVal === sq.answer);
       if (ok) autoCorrect++;
@@ -2288,9 +2317,15 @@ function retryCurrentQuestion() {
   const q = filteredList[currentIdx];
   if (isCurrentGraded && !hasLoggedCurrentAttempt) {
     const elapsed = (Date.now() - questionStartTime) / 1000;
-    logStudySession(q.subject, currentGradedCorrect, elapsed);
+    if (!q.subQuestions.some(isUnregistered)) logStudySession(q.subject, currentGradedCorrect, elapsed);
     hasLoggedCurrentAttempt = true;
   }
+  // 解き直し：手書きメモ・質問入力欄を初期化（解答欄と漢字マスは再描画で空になる）
+  saveSketch(q.id, null, 280);
+  if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} }
+  const chatInput = document.getElementById("chatInput");
+  chatInput.value = "";
+  chatInput.style.height = "42px";
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2300,11 +2335,16 @@ function recordMastery(freqLevel) {
   const q = filteredList[currentIdx];
   const prev = progressMap[q.id] || { id: q.id, subject: q.subject, freq: "unseen", attempts: 0, correctCount: 0 };
 
+  if (isAiPending) {
+    document.getElementById("aiResultBanner").textContent = "判定中です。結果が出てから押してね。";
+    return;
+  }
   const isOk = currentGradedCorrect;
+  const graded = isCurrentGraded;   // 判定できていない場合は正答率に入れない
 
-  if (!hasLoggedCurrentAttempt) {
+  if (graded && !hasLoggedCurrentAttempt) {
     const elapsed = (Date.now() - questionStartTime) / 1000;
-    logStudySession(q.subject, isOk, elapsed);
+    if (!q.subQuestions.some(isUnregistered)) logStudySession(q.subject, isOk, elapsed);
     hasLoggedCurrentAttempt = true;
   }
 
@@ -2312,8 +2352,8 @@ function recordMastery(freqLevel) {
     id: q.id,
     subject: q.subject,
     freq: freqLevel,
-    attempts: (prev.attempts || 0) + 1,
-    correctCount: (prev.correctCount || 0) + (isOk ? 1 : 0),
+    attempts: (prev.attempts || 0) + (graded ? 1 : 0),
+    correctCount: (prev.correctCount || 0) + (graded && isOk ? 1 : 0),
     updatedAt: Date.now()
   });
 
@@ -2323,6 +2363,9 @@ function recordMastery(freqLevel) {
     filteredList.splice(insertPos, 0, { ...q, _isRequeue: true });
     sessionRetryQueueIds.add(q.id);
   }
+
+  // 「まだ不安」は次回まっさらな状態で解き直す
+  if (freqLevel === "high") saveSketch(q.id, null, 280);
 
   updateStats();
   nextQ();
@@ -2584,7 +2627,7 @@ function openFinishSummary() {
   if (filteredList.length > 0 && isCurrentGraded && !hasLoggedCurrentAttempt) {
     const q = filteredList[currentIdx];
     const elapsed = (Date.now() - questionStartTime) / 1000;
-    logStudySession(q.subject, currentGradedCorrect, elapsed);
+    if (!q.subQuestions.some(isUnregistered)) logStudySession(q.subject, currentGradedCorrect, elapsed);
     hasLoggedCurrentAttempt = true;
   }
   saveResumeState();
@@ -2932,7 +2975,7 @@ async function callGemini(partsOrContents, options = {}) {
     : [{ role: "user", parts: partsOrContents }];
   const bodyPayload = {
     contents,
-    generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
+    generationConfig: { temperature: 0.4, maxOutputTokens: 4096 }
   };
   if (options.systemInstruction) {
     bodyPayload.systemInstruction = {
@@ -3043,7 +3086,10 @@ async function askAiGrade() {
 
   expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
+  if (isAiPending) return;
+  isAiPending = true;
   const reqQId = q.id;
+  const reqToken = renderToken;
   try {
     const hasMemoImg = hasActualInk();
     const hasKanjiImg = Object.values(kanjiPadControllers).some(list => list.some(c => c.strokes.length > 0));
@@ -3065,6 +3111,11 @@ async function askAiGrade() {
    - 不正解・未回答・未到達なら：[AI_JUDGE:WRONG]`;
 
     const parts = [{ text: prompt }];
+    const figs = questionImageParts(q);
+    if (figs.length) {
+      parts.push({ text: `次の${figs.length}枚は問題の図です（生徒の答案ではありません）。` }, ...figs);
+      parts.push({ text: "図はここまでです。この後に画像があれば、それが生徒の手書き答案です。" });
+    }
     Object.values(kanjiPadControllers).forEach(padList => {
       padList.forEach(ctrl => {
         if (ctrl.strokes.length > 0) {
@@ -3081,7 +3132,8 @@ async function askAiGrade() {
     }
 
     const rawReply = await callGemini(parts);
-    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
+    if (reqToken !== renderToken) return;
+    isAiPending = false;
 
     let judgeOk = false;
     let judgeFound = false;
@@ -3109,14 +3161,15 @@ async function askAiGrade() {
         banner.textContent = "💪 AI判定：おしい！（下の解説を読んで、わからなければ壁打ちしよう）";
       }
     } else {
-      currentGradedCorrect = false;
+      isCurrentGraded = false;
       banner.className = "result-banner res-text";
-      banner.textContent = "🧑‍🏫 AI先生の採点・解説（判定タグなしのため不正解扱いで記録）";
+      banner.textContent = "🧑‍🏫 AI先生の解説（正誤を判定できなかったので、正答率には入れません）";
     }
 
     if (autoSpeakEnabled) speakText(cleanReply);
   } catch (err) {
-    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
+    if (reqToken !== renderToken) return;
+    isAiPending = false;
     banner.className = "result-banner res-ng";
     banner.textContent = "⚠️ AI判定に失敗しました";
     out.textContent = "⚠️ " + err.message;
@@ -3140,7 +3193,7 @@ async function sendChat() {
   input.style.height = "42px";
 
   const q = filteredList[currentIdx];
-  const reqQId = q.id;
+  const reqToken = renderToken;
   const log = document.getElementById("chatLog");
   chatHistory.push({ role: "user", text: msg });
   renderChatLog();
@@ -3168,16 +3221,22 @@ ${lastAiGradeText ? `【参考：直前の採点コメント】${lastAiGradeText
       parts: [{ text: m.text }]
     }));
 
+    const figs = questionImageParts(q);
+    if (figs.length && contents.length) {
+      contents[0] = { ...contents[0], parts: [{ text: "（参考：問題の図）" }, ...figs, ...contents[0].parts] };
+    }
+
     const reply = await callGemini(contents, {
       isContentsArray: true,
       systemInstruction: sysRule
     });
-    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
+    if (reqToken !== renderToken) return;
     chatHistory.push({ role: "model", text: reply });
     renderChatLog();
     if (autoSpeakEnabled) speakText(reply);
   } catch (err) {
-    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
+    if (reqToken !== renderToken) return;
+    input.value = msg;   // 失敗したら質問文を戻す
     chatHistory.pop();
     renderChatLog();
     const errDiv = document.createElement("div");
