@@ -1752,7 +1752,7 @@ async function renderQuestion() {
     <div class="q-card">
       <div class="q-meta">
         <span class="tag tag-cat">${escapeHtml(q.subCat || q.category)}</span>
-        <span class="tag tag-src">${escapeHtml(q.source)}</span>
+        ${q.source ? `<span class="tag tag-src">${escapeHtml(q.source)}</span>` : ""}
         ${q.isSimilar ? '<span class="tag tag-sim">🔄 類題アタック</span>' : '<span class="tag tag-src" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🎯 本問</span>'}
         <span class="tag tag-lv">${freqLabel}</span>
         ${q._isRequeue ? '<span class="tag tag-retry">🔁 苦手リベンジ出題中</span>' : ''}
@@ -2947,7 +2947,7 @@ function buildQuestionContextPrompt(q, hasMemoImg = false) {
 ・1文字目からいきなり本題（正誤の結論や質問への直接の答え）に入ること。
 ・音声読み上げでも聞きやすいよう、簡潔でテンポよく、マークダウン記号（**や##）は使わず自然な日本語で答えること。
 
-【教科・単元】${SUBJECT_CONFIG[q.subject]?.label} / ${q.subCat} / ${q.title}（出典: ${q.source}）
+【教科・単元】${SUBJECT_CONFIG[q.subject]?.label} / ${q.subCat} / ${q.title}${q.source ? `（出典: ${q.source}）` : ""}
 【問題文】
 ${q.body}
 
