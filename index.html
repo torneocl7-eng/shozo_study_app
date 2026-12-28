@@ -1383,6 +1383,9 @@ let kanjiPadControllers = {};
 let chatHistory = [];
 let questionStartTime = Date.now();
 let currentGradedCorrect = false;
+let isCurrentGraded = false;
+let isChatSending = false;
+let sketchLoadToken = 0;
 let hasLoggedCurrentAttempt = false;
 let sessionRetryQueueIds = new Set();
 let sessionStats = {
@@ -1604,7 +1607,8 @@ function escapeHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 // ==========================================
@@ -1630,6 +1634,8 @@ async function renderQuestion() {
   kanjiPadControllers = {};
   lastAiGradeText = "";
   questionStartTime = Date.now();
+  currentGradedCorrect = false;
+  isCurrentGraded = false;
   hasLoggedCurrentAttempt = false;
 
   if (filteredList.length === 0) {
@@ -1666,19 +1672,19 @@ async function renderQuestion() {
       hintLabel = "1つタップ";
       userSelections[sIdx] = "";
       inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
-        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="selectSingle(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="selectSingle(${sIdx}, this.dataset.opt)">${escapeHtml(opt)}</button>`).join("") +
         `</div>`;
     } else if (sq.type === "multi") {
       hintLabel = "複数タップ可";
       userSelections[sIdx] = [];
       inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
-        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="toggleMulti(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="toggleMulti(${sIdx}, this.dataset.opt)">${escapeHtml(opt)}</button>`).join("") +
         `</div>`;
     } else if (sq.type === "order") {
       hintLabel = "順にタップ";
       userSelections[sIdx] = [];
       inputHtml = `<div class="opt-grid" id="opts_${sIdx}">` +
-        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="tapOrder(${sIdx}, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`).join("") +
+        sq.options.map(opt => `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}" onclick="tapOrder(${sIdx}, this.dataset.opt)">${escapeHtml(opt)}</button>`).join("") +
         `</div><div style="margin-top:6px;"><button type="button" class="tool-btn" onclick="resetOrder(${sIdx})">↺ 順番をリセット</button></div>`;
     } else if (sq.type === "kanji_write") {
       const chars = sq.targetChars || Array.from(sq.answer || "");
@@ -1791,6 +1797,7 @@ function initKanjiPad(sIdx, cIdx, targetChar) {
     pad.style.touchAction = "none";
     if (kanjiPenCooldown) clearTimeout(kanjiPenCooldown);
     kanjiPenCooldown = setTimeout(() => {
+      kanjiPenCooldown = null;
       if (!drawing && penOnlyMode) pad.style.touchAction = "pan-y";
     }, 500);
   }
@@ -1907,10 +1914,13 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
   }
 
   if (activeRecognition) {
+    const prevBtn = activeMicBtnId ? document.getElementById(activeMicBtnId) : null;
+    if (prevBtn) prevBtn.classList.remove("listening");
     try { activeRecognition.stop(); } catch (e) {}
     if (activeMicBtnId === micBtnId) {
       activeRecognition = null;
       activeMicBtnId = null;
+      setMicMessage(msgElId, "");
       return;
     }
   }
@@ -1953,8 +1963,10 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
 
   rec.onerror = (ev) => {
     btn.classList.remove("listening");
-    activeRecognition = null;
-    activeMicBtnId = null;
+    if (activeRecognition === rec) {
+      activeRecognition = null;
+      activeMicBtnId = null;
+    }
     const reasonMap = {
       "not-allowed": "マイクの許可がありません（ブラウザのサイト設定でマイクを許可するか、文字入力を使ってください）。",
       "service-not-allowed": "この環境（file:// 等）では音声入力が使えません。文字入力またはキーボードのマイクを使ってください。",
@@ -1966,8 +1978,10 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
 
   rec.onend = () => {
     btn.classList.remove("listening");
-    activeRecognition = null;
-    activeMicBtnId = null;
+    if (activeRecognition === rec) {
+      activeRecognition = null;
+      activeMicBtnId = null;
+    }
   };
 
   try {
@@ -2226,7 +2240,7 @@ function gradeAnswer() {
   const expDiagArea = document.getElementById("expDiagramArea");
   const alreadyShownInProb = (Array.isArray(q.problemImgIds) && q.problemImgIds.includes(q.imgId)) ||
     (q.problemImgId === q.imgId) ||
-    (q.subject === "science" && !q.problemImgId && !q.problemImgIds);
+    (q.subject === "science" && !q.problemImgId && !(Array.isArray(q.problemImgIds) && q.problemImgIds.length));
   if (q.imgId && ALL_IMAGES[q.imgId] && !alreadyShownInProb) {
     expDiagArea.innerHTML = `
       <div class="diagram-box" style="border-color:#93c5fd; background:#f8fafc;">
@@ -2260,6 +2274,7 @@ function gradeAnswer() {
   document.getElementById("preinstalledBlock").style.display = "block";
   document.getElementById("aiBlock").style.display = "none";
   const expPanel = document.getElementById("expPanel");
+  isCurrentGraded = true;
   expPanel.classList.remove("ai-mode");
   expPanel.classList.add("show");
   expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2271,7 +2286,7 @@ function gradeAnswer() {
 function retryCurrentQuestion() {
   if (filteredList.length === 0) return;
   const q = filteredList[currentIdx];
-  if (!hasLoggedCurrentAttempt) {
+  if (isCurrentGraded && !hasLoggedCurrentAttempt) {
     const elapsed = (Date.now() - questionStartTime) / 1000;
     logStudySession(q.subject, currentGradedCorrect, elapsed);
     hasLoggedCurrentAttempt = true;
@@ -2285,7 +2300,7 @@ function recordMastery(freqLevel) {
   const q = filteredList[currentIdx];
   const prev = progressMap[q.id] || { id: q.id, subject: q.subject, freq: "unseen", attempts: 0, correctCount: 0 };
 
-  const isOk = (freqLevel === "low") ? true : (freqLevel === "high" ? false : currentGradedCorrect);
+  const isOk = currentGradedCorrect;
 
   if (!hasLoggedCurrentAttempt) {
     const elapsed = (Date.now() - questionStartTime) / 1000;
@@ -2332,6 +2347,7 @@ function pushUndo() {
 }
 
 function resetCanvasState(height = 280, restoreDataUrl = null) {
+  const token = ++sketchLoadToken;
   canvas.height = height || 280;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   undoStack = [];
@@ -2339,6 +2355,7 @@ function resetCanvasState(height = 280, restoreDataUrl = null) {
   if (restoreDataUrl) {
     const img = new Image();
     img.onload = () => {
+      if (token !== sketchLoadToken) return;
       ctx.drawImage(img, 0, 0);
       hasInk = true;
     };
@@ -2485,6 +2502,7 @@ function undoCanvas() {
     canvas.height = prev.h;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0);
+    hasInk = hasActualInk();
     if (filteredList[currentIdx]) {
       saveSketch(filteredList[currentIdx].id, canvas.toDataURL("image/png"), canvas.height);
     }
@@ -2532,7 +2550,7 @@ function clearCanvas() {
 
 function copyDiagramToCanvas() {
   const diagImg = document.getElementById("currentDiagramImg");
-  if (!diagImg) return;
+  if (!diagImg || !diagImg.naturalWidth || !diagImg.naturalHeight) return;
   pushUndo();
   const scale = Math.min(460 / diagImg.naturalWidth, 240 / diagImg.naturalHeight, 1.2);
   const dw = diagImg.naturalWidth * scale;
@@ -2563,8 +2581,7 @@ function formatDurationJa(totalSec) {
 function openFinishSummary() {
   stopSpeaking();
   // If user already graded the current question but hasn't tapped bottom mastery button yet, log it now
-  const expPanel = document.getElementById("expPanel");
-  if (filteredList.length > 0 && expPanel.classList.contains("show") && !hasLoggedCurrentAttempt) {
+  if (filteredList.length > 0 && isCurrentGraded && !hasLoggedCurrentAttempt) {
     const q = filteredList[currentIdx];
     const elapsed = (Date.now() - questionStartTime) / 1000;
     logStudySession(q.subject, currentGradedCorrect, elapsed);
@@ -2862,13 +2879,22 @@ function saveSettings() {
   closeSettings();
 }
 
-function buildQuestionContextPrompt(q) {
+function buildQuestionContextPrompt(q, hasMemoImg = false) {
   const tName = SUBJECT_CONFIG[q.subject]?.teacher || "先生";
   const subSummary = q.subQuestions.map((sq, idx) => {
     const u = userSelections[idx];
-    const uStr = sq.type === "kanji_write"
-      ? `（手書き漢字マス目に入力済み：対象漢字「${sq.answer}」）`
-      : (Array.isArray(u) ? u.join(", ") : (u || "未入力（メモ欄の手書き画像を参照）"));
+    let uStr;
+    if (sq.type === "kanji_write") {
+      const ctrls = kanjiPadControllers[idx] || [];
+      const writtenCount = ctrls.filter(c => c.strokes.length > 0).length;
+      uStr = writtenCount > 0
+        ? `（手書き漢字マス目に${writtenCount}/${ctrls.length}文字入力済み）`
+        : "未入力（手書き漢字マス目は空欄）";
+    } else if (Array.isArray(u)) {
+      uStr = u.length > 0 ? u.join(", ") : (hasMemoImg ? "未選択（メモ欄の手書き画像を参照）" : "未選択");
+    } else {
+      uStr = u || (hasMemoImg ? "未入力（メモ欄の手書き画像を参照）" : "未入力");
+    }
     return `${sq.label} 設問: ${sq.prompt}\n   模範解答: ${sq.answerDisplay}\n   採点基準: ${(sq.rubric || []).join(" / ")}\n   生徒のテキスト/選択解答: ${uStr}`;
   }).join("\n");
 
@@ -2892,7 +2918,7 @@ ${subSummary}
 ・関連知識: ${q.explanation.related || ""}`;
 }
 
-async function callGemini(parts) {
+async function callGemini(partsOrContents, options = {}) {
   const apiKey = (localStorage.getItem("gemini_api_key") || "").trim();
   if (!apiKey) {
     openSettings();
@@ -2900,6 +2926,19 @@ async function callGemini(parts) {
   }
   const model = localStorage.getItem("gemini_model") || "gemini-2.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const contents = options.isContentsArray
+    ? partsOrContents
+    : [{ role: "user", parts: partsOrContents }];
+  const bodyPayload = {
+    contents,
+    generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
+  };
+  if (options.systemInstruction) {
+    bodyPayload.systemInstruction = {
+      parts: [{ text: options.systemInstruction }]
+    };
+  }
 
   const maxRetries = 2;
   let lastError = null;
@@ -2912,10 +2951,7 @@ async function callGemini(parts) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ role: "user", parts }],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 1200 }
-        })
+        body: JSON.stringify(bodyPayload)
       });
       clearTimeout(timer);
 
@@ -2959,6 +2995,14 @@ async function callGemini(parts) {
   throw lastError || new Error("API通信に失敗しました。");
 }
 
+function hasActualInk() {
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  for (let i = 3; i < imgData.length; i += 4) {
+    if (imgData[i] > 20) return true;
+  }
+  return false;
+}
+
 function getWhiteBgCanvasBase64() {
   const maxDim = 1024;
   const scale = Math.min(1, maxDim / Math.max(canvas.width, canvas.height));
@@ -2999,21 +3043,26 @@ async function askAiGrade() {
 
   expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
+  const reqQId = q.id;
   try {
-    const context = buildQuestionContextPrompt(q);
+    const hasMemoImg = hasActualInk();
+    const hasKanjiImg = Object.values(kanjiPadControllers).some(list => list.some(c => c.strokes.length > 0));
+    const hasAnyImg = hasMemoImg || hasKanjiImg;
+    const context = buildQuestionContextPrompt(q, hasMemoImg);
     const prompt = `${context}
 
 【先生への重要な依頼】
-0. 挨拶や「今日も宇大附中の合格をめざして〜」などの前置きは一切禁止。1文字目からいきなり「正解です！」または「惜しい、〜が違います。」と本題に入ってください。
-1. テキスト入力が空欄でも、添付画像（計算・作図メモや手書き漢字マス目）に答えが書かれていれば、その画像をしっかり読み取って正誤判定してください。
-2. 簡潔でテンポよく、次の内容を含めて説明してください：
-   - 最初に正誤の結論（どこが合っていて、どこが惜しいか）
+0. 挨拶や「今日も宇大附中の合格をめざして〜」などの前置きは一切禁止。1文字目から本題に入ってください。
+1. 【厳守】画像に実際に描かれていない文字・図・式・ミスを推測や想像で言及しないこと。${hasAnyImg ? "添付画像に実際に書いてあることだけを読み取り、読めない部分は「判別できません」と正直に伝えること。" : "今回は手書き画像の添付はありません。テキスト/選択解答だけで判定し、手書きメモについては絶対に言及しないこと。"}
+2. テキスト/選択解答も画像も空欄なら、誤答として決めつけず「未回答のため基本の考え方だけ説明する」と伝えること。
+3. 簡潔でテンポよく、次の内容を含めて説明してください：
+   - 最初に結論（合っている点・惜しい点・未回答の場合は考え方）
    - 罠のネタばらし（なぜ間違えやすいか）
    - なるほど原理（考え方・解き方）
    - 関連知識・類題突破の鉄則
-3. 回答の**一番最後の行**に、システム判定用のタグを1つだけ必ず付けてください（生徒へのメッセージには含めず、行末にそのまま置いてください）：
+4. 回答の一番最後の行に、システム判定用のタグを1つだけ必ず付けてください：
    - 正解または十分合格レベルなら：[AI_JUDGE:CORRECT]
-   - 不正解または未到達なら：[AI_JUDGE:WRONG]`;
+   - 不正解・未回答・未到達なら：[AI_JUDGE:WRONG]`;
 
     const parts = [{ text: prompt }];
     Object.values(kanjiPadControllers).forEach(padList => {
@@ -3025,13 +3074,15 @@ async function askAiGrade() {
         }
       });
     });
-    if (hasInk) {
+    if (hasMemoImg) {
       parts.push({
         inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() }
       });
     }
 
     const rawReply = await callGemini(parts);
+    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
+
     let judgeOk = false;
     let judgeFound = false;
     if (/\[AI_JUDGE:CORRECT\]/.test(rawReply)) {
@@ -3046,6 +3097,7 @@ async function askAiGrade() {
     lastAiGradeText = cleanReply;
     out.textContent = cleanReply;
     document.getElementById("aiGradeSpeakBar").style.display = "flex";
+    isCurrentGraded = true;
 
     if (judgeFound) {
       currentGradedCorrect = judgeOk;
@@ -3057,12 +3109,14 @@ async function askAiGrade() {
         banner.textContent = "💪 AI判定：おしい！（下の解説を読んで、わからなければ壁打ちしよう）";
       }
     } else {
+      currentGradedCorrect = false;
       banner.className = "result-banner res-text";
-      banner.textContent = "🧑‍🏫 AI先生の採点・解説";
+      banner.textContent = "🧑‍🏫 AI先生の採点・解説（判定タグなしのため不正解扱いで記録）";
     }
 
     if (autoSpeakEnabled) speakText(cleanReply);
   } catch (err) {
+    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
     banner.className = "result-banner res-ng";
     banner.textContent = "⚠️ AI判定に失敗しました";
     out.textContent = "⚠️ " + err.message;
@@ -3077,13 +3131,16 @@ function sendQuickChat(text) {
 }
 
 async function sendChat() {
+  if (isChatSending) return;
   const input = document.getElementById("chatInput");
   const msg = input.value.trim();
   if (!msg || filteredList.length === 0) return;
+  isChatSending = true;
   input.value = "";
   input.style.height = "42px";
 
   const q = filteredList[currentIdx];
+  const reqQId = q.id;
   const log = document.getElementById("chatLog");
   chatHistory.push({ role: "user", text: msg });
   renderChatLog();
@@ -3095,18 +3152,32 @@ async function sendChat() {
   log.scrollTop = log.scrollHeight;
 
   try {
-    const context = buildQuestionContextPrompt(q);
-    const convText = chatHistory.map(m => `${m.role === "user" ? "生徒" : "先生"}: ${m.text}`).join("\n");
-    const prompt = `${context}\n\n【これまでの会話】\n${convText}\n\n挨拶や前置きは一切入れず、いきなり質問の答えからわかりやすく簡潔に回答してください。必要なら「なるほど」の理屈や関連知識も自然に交えてください。`;
-    const parts = [{ text: prompt }];
-    if (hasInk) {
-      parts.push({ inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() } });
-    }
-    const reply = await callGemini(parts);
+    const tName = SUBJECT_CONFIG[q.subject]?.teacher || "先生";
+    const sysRule = `あなたは小学6年生を指導する${tName}です。
+【絶対ルール】
+・会話履歴の最後にある「生徒の最新の質問」にだけ、1文字目から直接・簡潔に答えてください。
+・上の採点や問題の定型解説を最初からやり直すことは禁止です。
+・挨拶や前置き、マークダウン記号（**や##）は使わず自然な日本語で答えてください。
+
+【参考：今の問題】${q.body}
+【参考：模範解答】${q.subQuestions.map(sq => `${sq.label}:${sq.answerDisplay}`).join(" / ")}
+${lastAiGradeText ? `【参考：直前の採点コメント】${lastAiGradeText}` : ""}`;
+
+    const contents = chatHistory.map(m => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.text }]
+    }));
+
+    const reply = await callGemini(contents, {
+      isContentsArray: true,
+      systemInstruction: sysRule
+    });
+    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
     chatHistory.push({ role: "model", text: reply });
     renderChatLog();
     if (autoSpeakEnabled) speakText(reply);
   } catch (err) {
+    if (!filteredList[currentIdx] || filteredList[currentIdx].id !== reqQId) return;
     chatHistory.pop();
     renderChatLog();
     const errDiv = document.createElement("div");
@@ -3115,6 +3186,8 @@ async function sendChat() {
     errDiv.textContent = "⚠️ " + err.message;
     log.appendChild(errDiv);
     log.scrollTop = log.scrollHeight;
+  } finally {
+    isChatSending = false;
   }
 }
 
