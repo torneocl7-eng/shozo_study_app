@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社会「地理②」SVG図表 強化プレビュー（Phase 1 改訂版）</title>
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --subtle: #FDFCF9;
+    --border: #E2E0D8;
+    --text: #1F2328;
+    --muted: #5F666D;
+    --accent: #2B4C7E;
+    --accent-soft: #EEF2F7;
+    --warm: #A63A3A;
+    --ok: #2E6F40;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.26rem; color: var(--accent); }
+  header p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .note-pill {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #C5D2E3;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  section h2 {
+    margin: 0 0 4px;
+    font-size: 1.06rem;
+    color: var(--text);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  .sec-desc {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-left: 14px;
+  }
+  .sub-h3 {
+    margin: 18px 0 10px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-side { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+  .svg-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .svg-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #ECEAE3;
+  }
+  .svg-cap {
+    margin-top: 6px;
+    font-size: 0.77rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .qa-box {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .qa-box h4 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .qa-step {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .qa-ans {
+    background: var(--accent-soft);
+    border: 1px solid #C5D2E3;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .trap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .trap-card {
+    background: #FDFCF9;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--warm);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+  .trap-card strong { color: var(--warm); display: block; margin-bottom: 4px; }
+  details {
+    margin-top: 10px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .fish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .fish-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+  .fish-card strong { color: var(--accent); display: block; margin-bottom: 4px; }
+  @media (max-width: 860px) {
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-side { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .trap-grid, .fish-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>社会「地理②」SVG図表 強化プレビュー（Phase 1 改訂版）</h1>
+    <p>雨温図14モデル＋ひっかけ検証、フェーン／おろし風の別図＋段階設問、暖流・寒流と漁業の4段階SVGを追加した確認用プレビューです。本番ファイル（<code>data_*.js</code>・<code>index.html</code>・<code>sw.js</code>）はまだ未変更です。</p>
+    <span class="note-pill">全図表インラインSVG・目盛り統一・承認後に Phase 2 反映</span>
+  </header>
+
+  <!-- 1. 雨温図 14モデル + ひっかけ検証 -->
+  <section>
+    <h2>1. 雨温図SVG 比較ギャラリー（全14モデル・目盛り完全統一）</h2>
+    <p class="sec-desc">気温（左軸：-15〜35℃、折れ線）と降水量（右軸：0〜500mm、棒グラフ）を全14図で統一。旭川の厳しい冬や高知・鹿児島の豪雨ピークまで同じ縮尺で比較できます。</p>
+    <div class="grid-3" id="climographGrid"></div>
+
+    <div class="sub-h3">1-B. ひっかけ検証：都市名伏せチャレンジ（A〜F）</div>
+    <p class="sec-desc" style="padding-left:0;">雨温図の「形」だけで判断できるかを確認するサンプルです。下の開閉欄で正解と判別ポイントを確認できます。</p>
+    <div class="grid-3" id="blindClimoGrid"></div>
+    <details>
+      <summary>A〜F の正解と判別の決め手を見る</summary>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li><strong>A＝福井／富山</strong>：12〜1月の冬の棒が300mm前後まで突き抜ける（北西季節風＋日本海側豪雪）。</li>
+        <li><strong>B＝網走／根室</strong>：年平均気温が低く夏も20℃前後どまり、年間降水も少ない（オホーツク海側・親潮とやませの影響）。</li>
+        <li><strong>C＝銚子</strong>：東京と同じ太平洋側でも、三方を海に囲まれた海洋性のため夏の最高が抑えられ冬がやや暖かい（年較差小）。</li>
+        <li><strong>D＝甲府</strong>：盆地のため夏は27℃前後まで上がり冬は寒い。山に囲まれて年間降水量が少ない。</li>
+        <li><strong>E＝高知</strong>：梅雨（6〜7月）と台風・秋雨（8〜9月）の両方で棒が非常に高い（黒潮の暖湿な空気＋四国山地の南東斜面）。</li>
+        <li><strong>F＝高松</strong>：中国・四国山地にさえぎられ、夏も冬も棒が低く平坦（瀬戸内海式気候）。</li>
+      </ul>
+    </details>
+
+    <div class="trap-grid">
+      <div class="trap-card">
+        <strong>ひっかけ①：降水量ピークのズレ（梅雨型 vs 秋雨／台風型）</strong>
+        南九州（鹿児島）は6〜7月の<strong>梅雨ピーク</strong>が極端に高く、太平洋側の関東〜近畿（東京）は9〜10月の<strong>秋雨・台風ピーク</strong>もはっきり出る。高知は両方が重なり年間2,500mm超になる。「夏に多い」の一言でまとめず、<strong>6月か9月か</strong>の月位置を見る！
+      </div>
+      <div class="trap-card">
+        <strong>ひっかけ②：標高差と緯度差の取り違え</strong>
+        松本（長野・標高約610m）は東京とほぼ同じ緯度なのに、1月平均が氷点下になる。<strong>「寒い＝北にある」ではなく、標高100mごとに約0.6℃下がる</strong>ことと内陸・盆地の冷え込み（放射冷却）をセットで確認する！
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. フェーン現象 / おろし風 別図化 -->
+  <section>
+    <h2>2. フェーン現象／おろし風の別図＋段階的（(1)→(2)→(3)）図解</h2>
+    <p class="sec-desc">1枚の曖昧な断面図をやめ、「激暑の理由（フェーン）」と「乾燥の理由（おろし風・からっ風）」を独立SVGに分離しました。</p>
+
+    <div class="sub-h3">SVG-F1：フェーン現象（なぜ風下が激暑になるか）</div>
+    <div class="grid-side">
+      <div class="svg-card" id="foehnBox"></div>
+      <div class="qa-box">
+        <h4>段階設問サンプル (1)→(2)→(3)</h4>
+        <div class="qa-step"><strong>(1)</strong> 風上側で空気が山をのぼって雲ができ、雨を降らせるとき、100mごとの気温の下がり方は乾いた空気より大きい？小さい？ → <strong>小さい（約0.5℃：潜熱を放出）</strong></div>
+        <div class="qa-step"><strong>(2)</strong> 水蒸気を落として乾いた空気が風下へくだるとき、100mごとの気温の上がり方は？ → <strong>大きい（約1.0℃：断熱圧縮）</strong></div>
+        <div class="qa-step"><strong>(3)</strong> この「下りの上がり方が上りの下がり方より大きい」ことが原因で、風下の麓では何が起きる？ → <strong>高温で乾燥した風（フェーン現象）</strong></div>
+        <div class="qa-ans"><strong>模範解答（60〜90字）：</strong>湿った空気が山を越えて雨を降らせる際、潜熱を出して温度低下が緩やかになる。その後、乾いた空気が下りながら断熱圧縮で急に温まるため、風下の麓が高温・乾燥になる。</div>
+      </div>
+    </div>
+
+    <div class="sub-h3">SVG-F2：おろし風・からっ風（なぜ関東の冬は乾燥するか）</div>
+    <div class="grid-side">
+      <div class="svg-card" id="oroshiBox"></div>
+      <div class="qa-box">
+        <h4>段階設問サンプル (1)→(2)→(3)</h4>
+        <div class="qa-step"><strong>(1)</strong> 冬の北西季節風は、日本海側で何をしてから関東側の山脈を越える？ → <strong>水蒸気を雪・雨として大量に落とす</strong></div>
+        <div class="qa-step"><strong>(2)</strong> 山を越えて関東平野へくだる乾いた空気（赤城おろし・筑波おろし）が温まると、相対湿度はどうなる？ → <strong>飽和水蒸気量が増えて湿度が大きく下がる</strong></div>
+        <div class="qa-step"><strong>(3)</strong> このからっ風がもたらす生活・農業上の注意点と工夫は？ → <strong>火災・乾燥注意／屋敷林（防風林）・干し芋やこんにゃく等の乾燥加工</strong></div>
+        <div class="qa-ans"><strong>模範解答（60〜90字）：</strong>北西季節風が日本海側に雪を降らせて乾き、山を越えて下降すると気温が上がって相対湿度が下がる。そのため関東では「赤城おろし」など乾いた強風が吹き、防風林や乾燥に備える。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 暖流・寒流と漁業の4段階SVG -->
+  <section>
+    <h2>3. 暖流・寒流と漁業の4段階SVGセット</h2>
+    <p class="sec-desc">「海流のルート → 性質の違い → 潮目でプランクトンが増える因果 → 魚種・漁場と季節」の4ステップで暗記を因果に変えます。</p>
+    <div class="grid-2">
+      <div class="svg-card" id="curStage1"></div>
+      <div class="svg-card" id="curStage2"></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="svg-card" id="curStage3"></div>
+      <div class="svg-card" id="curStage4"></div>
+    </div>
+    <div class="fish-grid">
+      <div class="fish-card">
+        <strong>回遊魚（季節で南北へ移動：暖流〜潮目）</strong>
+        ・<strong>カツオ</strong>：春に黒潮に乗って北上（初ガツオ）、秋に南下（戻りガツオ）。<br>
+        ・<strong>サンマ</strong>：夏〜秋に親潮に乗って三陸沖へ南下し、脂がのる。<br>
+        ・<strong>ブリ</strong>：冬に日本海（対馬海流沿い）を南下する「寒ブリ」。<br>
+        ・<strong>マグロ</strong>：暖流沿いを広く回遊し、えさの多い潮目付近にも集まる。
+      </div>
+      <div class="fish-card">
+        <strong>寒海・底魚・海藻（冷たい水・栄養塩が鍵）</strong>
+        ・<strong>スケトウダラ・ホッケ</strong>：水温が低く栄養豊かな親潮・オホーツク海側（北海道周辺）が主漁場。<br>
+        ・<strong>コンブ</strong>：冷たく澄んだ水と豊富な栄養塩が育つ北海道の太平洋沿岸（日高・羅臼など）で盛ん。<br>
+        ・※なぜ冬に日本海でブリ、秋に三陸でサンマか＝<strong>「水温とえさの移動」</strong>で決まる！
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 台風の円・進路SVG (既存維持) -->
+  <section>
+    <h2>4. 台風の円・進路SVG（予報円・暴風域・強風域）</h2>
+    <p class="sec-desc">予報円（70%確率で中心が入る範囲・時間で拡大）と暴風域・強風域の区別。対応予定：<code>t001〜t008, d002</code></p>
+    <div class="svg-card" id="typhoonBox"></div>
+  </section>
+
+  <!-- 5. 作物の出荷カレンダーSVG (既存維持) -->
+  <section>
+    <h2>5. 作物の出荷カレンダーSVG（促成・抑制・通常・端境期）</h2>
+    <p class="sec-desc">1〜12月の横帯タイムラインで出荷のズラしと端境期を比較。対応予定：<code>a001〜a010, d006</code></p>
+    <div class="svg-card" id="calendarBox"></div>
+  </section>
+</div>
+
+<script>
+// =========================================================
+// 1. 雨温図SVGジェネレーター（目盛り完全統一：-15〜35℃ / 0〜500mm）
+// =========================================================
+function createClimographSvg({ title, subtitle, temps, rains, blindLabel }) {
+  const W = 340, H = 268;
+  const padL = 42, padR = 44, padT = 60, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const minT = -15, maxT = 35; // 50℃ span
+  const minR = 0, maxR = 500;  // 500mm span
+  const yTemp = t => padT + plotH * (1 - (t - minT) / (maxT - minT));
+  const yRain = r => padT + plotH * (1 - (r - minR) / (maxR - minR));
+  const stepX = plotW / 12;
+  const barW = stepX * 0.62;
+
+  const avgT = (temps.reduce((a, b) => a + b, 0) / 12).toFixed(1);
+  const sumR = rains.reduce((a, b) => a + b, 0);
+
+  let grid = "";
+  for (let i = 0; i <= 5; i++) {
+    const tVal = minT + i * 10;
+    const rVal = i * 100;
+    const y = yTemp(tVal);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${tVal === 5 ? '#CBD5E1' : '#ECEAE3'}" stroke-width="1"/>`;
+    grid += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#A63A3A">${tVal}</text>`;
+    grid += `<text x="${W - padR + 5}" y="${y + 3}" text-anchor="start" font-size="9.5" fill="#2B4C7E">${rVal}</text>`;
+  }
+  // 0℃ reference line
+  const y0 = yTemp(0);
+  grid += `<line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+
+  let bars = "", labels = "", pts = [], dots = "";
+  for (let m = 0; m < 12; m++) {
+    const cx = padL + stepX * m + stepX / 2;
+    const yR = yRain(rains[m]);
+    const bh = Math.max(0, padT + plotH - yR);
+    bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yR.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="#6B8FB8" fill-opacity="0.72" rx="1.5"/>`;
+    labels += `<text x="${cx.toFixed(1)}" y="${H - 17}" text-anchor="middle" font-size="9.2" fill="#5F666D">${m + 1}</text>`;
+    const yT = yTemp(temps[m]);
+    pts.push(`${cx.toFixed(1)},${yT.toFixed(1)}`);
+    dots += `<circle cx="${cx.toFixed(1)}" cy="${yT.toFixed(1)}" r="2.4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="1.5"/>`;
+  }
+
+  const headTitle = blindLabel ? `都市 ${blindLabel}（判定してみよう）` : title;
+  const headSub = blindLabel ? "月ごとの棒の位置と折れ線の高さに注目" : subtitle;
+
+  return `
+  <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${headTitle} 雨温図">
+    <text x="${W / 2}" y="17" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2328">${headTitle}</text>
+    <text x="${W / 2}" y="31" text-anchor="middle" font-size="8.9" fill="#5F666D">${headSub}</text>
+    <text x="${W / 2}" y="44" text-anchor="middle" font-size="8.7" fill="#5F666D">（年平均 ${avgT}℃ ／ 年降水 ${sumR}mm）</text>
+    <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1"/>
+    ${grid}
+    ${bars}
+    <polyline points="${pts.join(' ')}" fill="none" stroke="#A63A3A" stroke-width="2" stroke-linejoin="round"/>
+    ${dots}
+    ${labels}
+    <text x="${padL - 5}" y="${padT - 5}" text-anchor="end" font-size="8.5" fill="#A63A3A">℃</text>
+    <text x="${W - padR + 5}" y="${padT - 5}" text-anchor="start" font-size="8.5" fill="#2B4C7E">mm</text>
+    <text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="#5F666D">月</text>
+  </svg>`;
+}
+
+const CLIMO_14 = [
+  { title: "1. 旭川（内陸寒冷）", subtitle: "北海道内陸・冬の冷え込みと年較差が大", temps: [-7.5,-6.6,-1.6,5.5,12.2,16.9,20.9,21.5,16.5,9.5,2.5,-4.4], rains: [70,56,54,48,68,66,118,136,134,104,108,92], cap: "1月 -7.5℃・夏21.5℃＝年較差約29℃！" },
+  { title: "2. 網走／根室（オホーツク）", subtitle: "冷涼・少雨・親潮とやませの影響", temps: [-5.5,-5.8,-1.8,4.0,9.5,13.6,17.7,19.6,16.2,10.2,3.6,-2.2], rains: [52,38,44,50,62,65,86,105,112,78,66,54], cap: "夏でも20℃に届かず、年間降水量も少ない" },
+  { title: "3. 秋田（北東北日本海）", subtitle: "冬に降水が多く、1月は氷点下前後", temps: [0.1,0.4,3.6,9.5,14.8,19.2,23.2,24.8,20.4,14.1,8.0,2.7], rains: [118,98,96,108,118,125,188,180,164,158,185,158], cap: "冬の棒が高く、北陸ほど極端ではない日本海型" },
+  { title: "4. 福井／富山（豪雪ピーク）", subtitle: "12〜1月に300mm級の突出した降水", temps: [2.8,3.2,6.8,12.5,17.6,21.4,25.6,26.8,22.5,16.5,10.8,5.5], rains: [285,185,155,138,145,178,242,162,218,195,248,325], cap: "日本の代表的な豪雪・日本海側ピーク" },
+  { title: "5. 金沢／新潟（日本海側）", subtitle: "冬に降水ピーク・夏も比較的雨あり", temps: [3.8,4.2,7.6,13.0,18.0,21.8,25.8,27.1,22.9,17.2,11.6,6.5], rains: [270,170,155,135,145,180,230,165,225,195,255,315], cap: "冬（11〜1月）に棒が高く伸びるのが決め手" },
+  { title: "6. 仙台（東北太平洋側）", subtitle: "冬は少雨・夏はやませで低温注意", temps: [1.6,2.2,5.4,10.7,15.6,19.2,22.8,24.4,20.9,15.3,9.4,4.2], rains: [38,38,70,92,112,135,168,175,182,125,65,35], cap: "秋田（日本海側）と冬・夏の雨量が逆転" },
+  { title: "7. 東京（太平洋側）", subtitle: "梅雨と秋雨・台風で夏秋に多く冬少雨", temps: [5.4,6.1,9.4,14.3,18.8,21.9,25.7,26.9,23.3,18.0,12.5,7.7], rains: [55,60,115,130,140,168,155,170,215,200,95,50], cap: "冬の棒が低く、6月と9〜10月に山が2つ" },
+  { title: "8. 銚子（海洋性）", subtitle: "三方を海に囲まれ年較差が小さい", temps: [6.4,6.8,9.8,14.0,17.8,20.6,23.9,25.4,23.0,18.4,13.6,8.8], rains: [86,88,136,138,146,164,125,112,212,240,128,84], cap: "東京より夏涼しく冬暖かい（海の比熱効果）" },
+  { title: "9. 甲府（盆地）", subtitle: "夏暑く冬寒い・山に囲まれ少雨", temps: [2.8,4.0,8.2,13.8,18.8,22.2,25.9,27.0,22.8,16.5,10.2,4.8], rains: [42,46,78,80,92,125,120,132,168,118,52,38], cap: "内陸盆地の夏高温＋年間1,100mm前後" },
+  { title: "10. 松本（中央高地）", subtitle: "標高高で冬は氷点下・年較差大・少雨", temps: [-0.4,0.4,4.5,10.8,16.2,20.0,23.6,24.7,20.3,13.7,7.5,2.2], rains: [36,42,72,75,92,130,125,102,145,98,52,30], cap: "東京と同じ緯度でも標高差で1月は氷点下" },
+  { title: "11. 高松（瀬戸内海式）", subtitle: "中国・四国山地にさえぎられ通年少雨", temps: [5.5,6.0,9.1,14.3,19.2,22.8,26.9,27.9,24.1,18.4,12.9,7.8], rains: [38,46,78,82,105,145,142,95,160,105,55,35], cap: "全体が低く平坦。ため池・かんきつ・塩田" },
+  { title: "12. 高知（多雨・黒潮）", subtitle: "梅雨と台風が両方高く年2,500mm超", temps: [6.4,7.5,11.2,16.2,20.4,23.4,27.0,27.9,24.8,19.5,13.9,8.5], rains: [62,102,188,245,278,365,318,325,358,185,125,65], cap: "黒潮の湿った南東風×四国山地で豪雨級" },
+  { title: "13. 鹿児島（南九州）", subtitle: "6〜7月の梅雨ピークが突出＋台風", temps: [8.7,9.8,12.8,17.2,21.0,24.0,27.8,28.5,25.8,20.9,15.5,10.6], rains: [78,112,185,228,238,452,340,218,242,108,92,78], cap: "6月の棒が450mm超の梅雨集中ピーク！" },
+  { title: "14. 那覇（南西諸島）", subtitle: "亜熱帯・1月でも17℃超・通年多雨", temps: [17.3,17.6,19.2,21.5,24.2,26.8,28.9,28.7,27.6,25.2,22.3,19.0], rains: [108,120,160,165,235,250,180,260,275,170,120,102], cap: "冬でも17℃以上。折れ線がずっと高い位置" }
+];
+
+document.getElementById("climographGrid").innerHTML = CLIMO_14.map(c => `
+  <div class="svg-card">
+    ${createClimographSvg(c)}
+    <div class="svg-cap">${c.cap}</div>
+  </div>
+`).join("");
+
+// Blind challenge A-F
+const BLIND_MAP = [
+  { idx: 3, lbl: "A" }, { idx: 1, lbl: "B" }, { idx: 7, lbl: "C" },
+  { idx: 8, lbl: "D" }, { idx: 11, lbl: "E" }, { idx: 10, lbl: "F" }
+];
+document.getElementById("blindClimoGrid").innerHTML = BLIND_MAP.map(b => `
+  <div class="svg-card">
+    ${createClimographSvg({ ...CLIMO_14[b.idx], blindLabel: b.lbl })}
+  </div>
+`).join("");
+
+// =========================================================
+// 2. SVG-F1: フェーン現象（激暑の理由）
+// =========================================================
+document.getElementById("foehnBox").innerHTML = `
+<svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="フェーン現象の仕組み">
+  <defs>
+    <marker id="arrF1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+    <marker id="arrF2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="560" height="290" fill="#FFFFFF"/>
+  <text x="280" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">SVG-F1：フェーン現象（なぜ風下の麓が激暑になるか）</text>
+
+  <!-- Mountain -->
+  <polygon points="40,224 140,224 260,92 300,92 420,224 520,224 520,256 40,256" fill="#E9E5D8" stroke="#8C8778" stroke-width="1.5"/>
+  <text x="280" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">標高 2,000m の山</text>
+  <text x="280" y="218" text-anchor="middle" font-size="9.5" fill="#5F666D">（例：飛騨山脈など）</text>
+
+  <!-- Cloud & Rain (windward) -->
+  <path d="M138,116 a18,18 0 0,1 32,-8 a20,20 0 0,1 36,2 a16,16 0 0,1 18,18 z" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="158" y1="132" x2="152" y2="162" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="178" y1="132" x2="172" y2="168" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="198" y1="132" x2="192" y2="158" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Step arrows -->
+  <path d="M58,200 L122,198 Q170,180 248,84" fill="none" stroke="#2B4C7E" stroke-width="3.5" marker-end="url(#arrF1)"/>
+  <path d="M312,84 Q388,162 440,198 L498,200" fill="none" stroke="#A63A3A" stroke-width="3.8" marker-end="url(#arrF2)"/>
+
+  <!-- Step badges -->
+  <rect x="26" y="42" width="174" height="46" rx="8" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="113" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">① 上昇：凝結・降雨</text>
+  <text x="113" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">潜熱を出し、約0.5℃/100m低下</text>
+
+  <rect x="218" y="42" width="124" height="36" rx="8" fill="#F7F6F2" stroke="#CBC8BE"/>
+  <text x="280" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">② 山頂で乾燥</text>
+  <text x="280" y="71" text-anchor="middle" font-size="9" fill="#5F666D">水蒸気を落としきる</text>
+
+  <rect x="360" y="42" width="176" height="46" rx="8" fill="#FAF1F1" stroke="#E3C2C2"/>
+  <text x="448" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">③ 下降：断熱圧縮で急昇温</text>
+  <text x="448" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">乾いた空気 約1.0℃/100m上昇</text>
+
+  <!-- Temp boxes at foot & peak -->
+  <rect x="46" y="229" width="76" height="22" rx="5" fill="#FFFFFF" stroke="#2B4C7E"/>
+  <text x="84" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">風上 25℃</text>
+
+  <rect x="242" y="102" width="76" height="22" rx="5" fill="#FFFFFF" stroke="#5F666D"/>
+  <text x="280" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">山頂 15℃</text>
+
+  <rect x="430" y="229" width="90" height="22" rx="5" fill="#FFFFFF" stroke="#A63A3A"/>
+  <text x="475" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#A63A3A">風下 35℃！</text>
+
+  <text x="280" y="278" text-anchor="middle" font-size="10" fill="#5F666D">同じ2,000mでも、上りは -10℃・下りは +20℃ → 非対称性で +10℃ の激暑！</text>
+</svg>
+<div class="svg-cap">「雨を降らせたときの潜熱解放」が上下の気温変化の差（非対称性）を生む。</div>`;
+
+// =========================================================
+// 2. SVG-F2: おろし風・からっ風（乾燥の理由）
+// =========================================================
+document.getElementById("oroshiBox").innerHTML = `
+<svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="おろし風・からっ風の仕組み">
+  <defs>
+    <marker id="arrO1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+    <marker id="arrO2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8C5A1E"/></marker>
+  </defs>
+  <rect width="560" height="290" fill="#FFFFFF"/>
+  <text x="280" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">SVG-F2：おろし風・からっ風（なぜ関東の冬はカラカラか）</text>
+
+  <!-- Mountain & Plain -->
+  <polygon points="36,224 148,224 236,102 276,102 362,224 524,224 524,256 36,256" fill="#E9E5D8" stroke="#8C8778" stroke-width="1.5"/>
+  <text x="256" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">三国・関東山地</text>
+  <text x="444" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#5F666D">関東平野（冬＝晴天・乾燥）</text>
+  <text x="90" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">日本海側（雪）</text>
+
+  <!-- Snow clouds -->
+  <path d="M126,120 a18,18 0 0,1 32,-8 a20,20 0 0,1 36,2 a16,16 0 0,1 18,18 z" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+  <circle cx="148" cy="144" r="3" fill="#2B4C7E"/><circle cx="166" cy="156" r="3" fill="#2B4C7E"/>
+  <circle cx="184" cy="142" r="3" fill="#2B4C7E"/><circle cx="158" cy="172" r="3" fill="#2B4C7E"/>
+
+  <!-- Arrows -->
+  <path d="M44,196 L112,194 Q158,176 226,92" fill="none" stroke="#2B4C7E" stroke-width="3.5" marker-end="url(#arrO1)"/>
+  <path d="M286,92 Q350,164 402,192 L506,192" fill="none" stroke="#8C5A1E" stroke-width="3.5" stroke-dasharray="7 4" marker-end="url(#arrO2)"/>
+
+  <!-- Boxes -->
+  <rect x="26" y="42" width="176" height="44" rx="8" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="114" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">① 日本海側で水分を放出</text>
+  <text x="114" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">北西季節風が大雪を降らす</text>
+
+  <rect x="218" y="42" width="136" height="44" rx="8" fill="#FAF0E1" stroke="#D9A76A"/>
+  <text x="286" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C5A1E">② 山越え下降で昇温</text>
+  <text x="286" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">飽和水蒸気量が増え湿度急降下</text>
+
+  <rect x="368" y="42" width="168" height="44" rx="8" fill="#FFFFFF" stroke="#CBC8BE"/>
+  <text x="452" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">③ 赤城おろし・筑波おろし</text>
+  <text x="452" y="74" text-anchor="middle" font-size="9.5" fill="#5F666D">乾いた強風（からっ風）</text>
+
+  <!-- Life impact note -->
+  <rect x="368" y="114" width="166" height="58" rx="8" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="451" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">暮らし・農業の注意点と工夫</text>
+  <text x="451" y="146" text-anchor="middle" font-size="9.2" fill="#5F666D">・火災注意・屋敷林（防風林）</text>
+  <text x="451" y="160" text-anchor="middle" font-size="9.2" fill="#5F666D">・干し芋／こんにゃく乾燥に利用</text>
+
+  <text x="280" y="278" text-anchor="middle" font-size="10" fill="#5F666D">水分量が同じでも「気温が上がる→相対湿度が下がる」のが乾燥のメカニズム。</text>
+</svg>
+<div class="svg-cap">フェーンは「気温の高さ」が主役、おろし風・からっ風は「冬の強風と乾燥」が主役。</div>`;
+
+// =========================================================
+// 3. 暖流・寒流と漁業の4段階SVG
+// =========================================================
+document.getElementById("curStage1").innerHTML = `
+<svg viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海流のルート模式図">
+  <defs>
+    <marker id="cw1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+    <marker id="cc1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="480" height="290" fill="#F4F8FB"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(1) 日本近海の4大海流ルート（模式図）</text>
+
+  <!-- Simplified Japan -->
+  <g fill="#E9E5D8" stroke="#9C9788" stroke-width="1.4">
+    <rect x="276" y="54" width="54" height="36" rx="8"/>
+    <path d="M180,188 L248,140 L290,100 L310,114 L272,162 L202,206 z"/>
+    <rect x="196" y="196" width="40" height="16" rx="5"/>
+    <rect x="148" y="204" width="34" height="38" rx="6"/>
+  </g>
+  <text x="303" y="76" text-anchor="middle" font-size="10" fill="#5F666D">北海道</text>
+  <text x="256" y="156" text-anchor="middle" font-size="10" fill="#5F666D">本州</text>
+  <text x="165" y="227" text-anchor="middle" font-size="9.5" fill="#5F666D">九州</text>
+
+  <!-- Warm: Kuroshio -->
+  <path d="M168,260 Q232,244 288,188 Q324,154 344,128" fill="none" stroke="#A63A3A" stroke-width="3.2" marker-end="url(#cw1)"/>
+  <text x="242" y="256" font-size="10.5" font-weight="700" fill="#A63A3A">黒潮（日本海流・暖流）</text>
+
+  <!-- Warm: Tsushima -->
+  <path d="M138,200 Q156,154 216,112 L250,86" fill="none" stroke="#A63A3A" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#cw1)"/>
+  <text x="148" y="102" font-size="10" font-weight="700" fill="#A63A3A">対馬海流（暖流）</text>
+
+  <!-- Cold: Oyashio -->
+  <path d="M370,48 Q360,88 346,118" fill="none" stroke="#2B4C7E" stroke-width="3.2" marker-end="url(#cc1)"/>
+  <text x="378" y="74" font-size="10.5" font-weight="700" fill="#2B4C7E">親潮（千島海流）</text>
+
+  <!-- Cold: Liman -->
+  <path d="M190,46 Q128,88 92,158" fill="none" stroke="#2B4C7E" stroke-width="2.8" stroke-dasharray="5 3" marker-end="url(#cc1)"/>
+  <text x="36" y="104" font-size="10" font-weight="700" fill="#2B4C7E">リマン海流</text>
+  <text x="36" y="118" font-size="9" fill="#5F666D">（寒流）</text>
+
+  <!-- Shiome -->
+  <circle cx="345" cy="126" r="5" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.6"/>
+  <text x="358" y="130" font-size="9.5" font-weight="700" fill="#1F2328">潮目（三陸沖）</text>
+
+  <text x="240" y="280" text-anchor="middle" font-size="9.5" fill="#5F666D">赤＝暖流（南→北） ／ 青＝寒流（北→南）</text>
+</svg>
+<div class="svg-cap">黒潮と親潮がぶつかる太平洋側、対馬海流とリマン海流がある日本海側の両ペアで整理。</div>`;
+
+document.getElementById("curStage2").innerHTML = `
+<svg viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="暖流と寒流の性質比較">
+  <rect width="480" height="290" fill="#FFFFFF"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(2) 暖流・寒流の性質比較（3指標）</text>
+
+  <!-- Header -->
+  <rect x="24" y="42" width="432" height="32" rx="6" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="90" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">比較項目</text>
+  <text x="220" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#A63A3A">暖流（黒潮・対馬）</text>
+  <text x="372" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">寒流（親潮・リマン）</text>
+
+  <!-- Row 1: Temp -->
+  <rect x="24" y="84" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">水温</text>
+  <rect x="154" y="99" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.82"/>
+  <text x="220" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">高い（蒸発大）</text>
+  <rect x="304" y="99" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.35"/>
+  <text x="372" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">低い（冷たく霧発生）</text>
+
+  <!-- Row 2: Nutrients -->
+  <rect x="24" y="148" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">栄養塩（肥料）</text>
+  <rect x="154" y="163" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.28"/>
+  <text x="220" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">少なめ（澄んでいる）</text>
+  <rect x="304" y="163" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.86"/>
+  <text x="372" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">非常に豊富</text>
+
+  <!-- Row 3: Oxygen -->
+  <rect x="24" y="212" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="243" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">溶存酸素</text>
+  <rect x="154" y="227" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.28"/>
+  <text x="220" y="243" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">少なめ</text>
+  <rect x="304" y="227" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.86"/>
+  <text x="372" y="243" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">豊富（低温ほど溶ける）</text>
+</svg>
+<div class="svg-cap">「親潮＝海の肥料と酸素がたっぷり」「黒潮＝あたたかい」が潮目マジックの前提。</div>`;
+
+document.getElementById("curStage3").innerHTML = `
+<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="潮目でプランクトンが増える因果図">
+  <defs>
+    <marker id="arrChain" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="480" height="260" fill="#FFFFFF"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(3) 潮目（潮境）で好漁場ができる因果</text>
+
+  <!-- Two inputs -->
+  <rect x="24" y="46" width="194" height="58" rx="9" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+  <text x="121" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">寒流（親潮）</text>
+  <text x="121" y="86" text-anchor="middle" font-size="9.8" fill="#1F2328">栄養塩・溶存酸素を大量に供給</text>
+
+  <rect x="262" y="46" width="194" height="58" rx="9" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.4"/>
+  <text x="359" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">暖流（黒潮）</text>
+  <text x="359" y="86" text-anchor="middle" font-size="9.8" fill="#1F2328">あたたかい水温＋太陽光で育ちやすい</text>
+
+  <!-- Merge arrows -->
+  <path d="M121,104 L196,128" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <path d="M359,104 L284,128" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+
+  <!-- Chain -->
+  <rect x="116" y="132" width="248" height="36" rx="8" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.4"/>
+  <text x="240" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#2E6F40">植物プランクトンが爆発的に増加</text>
+
+  <path d="M240,168 L240,186" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+
+  <rect x="34" y="190" width="124" height="44" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="96" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">動物プランクトン</text>
+  <text x="96" y="224" text-anchor="middle" font-size="9" fill="#5F666D">が集まる</text>
+
+  <path d="M158,212 L176,212" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+
+  <rect x="180" y="190" width="120" height="44" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="240" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">イワシ・サンマなど</text>
+  <text x="240" y="224" text-anchor="middle" font-size="9" fill="#5F666D">小魚が大群に</text>
+
+  <path d="M300,212 L318,212" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+
+  <rect x="322" y="190" width="124" height="44" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+  <text x="384" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2B4C7E">カツオ・マグロなど</text>
+  <text x="384" y="224" text-anchor="middle" font-size="9" fill="#1F2328">大型回遊魚が集結！</text>
+</svg>
+<div class="svg-cap">「ぶつかるから」だけで終わらず、栄養塩×光×水温→食物連鎖まで語れれば満点。</div>`;
+
+document.getElementById("curStage4").innerHTML = `
+<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="魚種・漁場マッピング">
+  <rect width="480" height="260" fill="#F4F8FB"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(4) 魚種・漁場マッピング（季節×海流）</text>
+
+  <!-- Simplified Japan -->
+  <g fill="#E9E5D8" stroke="#9C9788" stroke-width="1.3">
+    <rect x="256" y="48" width="54" height="34" rx="8"/>
+    <path d="M168,176 L232,130 L270,92 L290,104 L254,152 L190,194 z"/>
+    <rect x="182" y="186" width="38" height="15" rx="5"/>
+    <rect x="136" y="192" width="32" height="34" rx="6"/>
+  </g>
+
+  <!-- Fishing area tags -->
+  <rect x="322" y="44" width="142" height="44" rx="7" fill="#EEF2F7" stroke="#2B4C7E"/>
+  <text x="393" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">北海道・オホーツク</text>
+  <text x="393" y="77" text-anchor="middle" font-size="9.2" fill="#1F2328">スケトウダラ・ホッケ・コンブ</text>
+
+  <rect x="320" y="106" width="144" height="44" rx="7" fill="#FFFFFF" stroke="#2B4C7E"/>
+  <text x="392" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">三陸沖（潮目）</text>
+  <text x="392" y="139" text-anchor="middle" font-size="9.2" fill="#5F666D">秋：サンマ ／ カツオ</text>
+
+  <rect x="252" y="188" width="150" height="44" rx="7" fill="#FAF1F1" stroke="#A63A3A"/>
+  <text x="327" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">太平洋・黒潮沿い</text>
+  <text x="327" y="221" text-anchor="middle" font-size="9.2" fill="#1F2328">春：初ガツオ ／ マグロ</text>
+
+  <rect x="22" y="88" width="136" height="44" rx="7" fill="#FAF1F1" stroke="#A63A3A"/>
+  <text x="90" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">日本海・対馬海流沿い</text>
+  <text x="90" y="121" text-anchor="middle" font-size="9.2" fill="#1F2328">冬：寒ブリ（南下）</text>
+
+  <text x="240" y="248" text-anchor="middle" font-size="9.5" fill="#5F666D">水温とえさ（プランクトン）の動きに合わせて、魚も漁期もズレていく</text>
+</svg>
+<div class="svg-cap">暖流・寒流の2軸で「なぜその時期にその海域でとれるか」まで一貫説明できる。</div>`;
+
+// =========================================================
+// 4. 台風の円・進路SVG（既存・修正済み）
+// =========================================================
+document.getElementById("typhoonBox").innerHTML = `
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台風の進路と予報円・暴風域・強風域">
+  <defs>
+    <marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="760" height="320" fill="#F4F8FB"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">台風の進路カーブと「予報円・暴風域・強風域」の違い</text>
+  <g fill="#E9E5D8" stroke="#9C9788" stroke-width="1.4">
+    <rect x="440" y="42" width="66" height="44" rx="10" transform="rotate(-12 473 64)"/>
+    <path d="M270,190 L330,158 L398,132 L434,88 L462,98 L428,154 L350,186 L284,210 z"/>
+    <rect x="292" y="196" width="52" height="22" rx="6" transform="rotate(-16 318 207)"/>
+    <rect x="218" y="206" width="44" height="50" rx="8" transform="rotate(-8 240 231)"/>
+  </g>
+  <text x="470" y="70" text-anchor="middle" font-size="10" fill="#5F666D">北海道</text>
+  <text x="352" y="170" text-anchor="middle" font-size="10" fill="#5F666D">本州</text>
+  <text x="240" y="236" text-anchor="middle" font-size="10" fill="#5F666D">九州</text>
+  <ellipse cx="622" cy="222" rx="92" ry="60" fill="#FAF0E1" stroke="#D9A76A" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="622" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#8C5A1E">太平洋高気圧</text>
+  <text x="622" y="234" text-anchor="middle" font-size="10" fill="#8C5A1E">この「縁」に沿って北上</text>
+  <path d="M60,96 L520,96" stroke="#6B8FB8" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrT)"/>
+  <text x="150" y="88" font-size="11" font-weight="700" fill="#2B4C7E">偏西風（上空の西→東の風）</text>
+  <circle cx="242" cy="272" r="46" fill="#B6CDE4" fill-opacity="0.45" stroke="#2B4C7E" stroke-width="1.4"/>
+  <circle cx="242" cy="272" r="22" fill="#E3B5B5" fill-opacity="0.6" stroke="#A63A3A" stroke-width="1.6"/>
+  <text x="242" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="#7A2424">現在</text>
+  <circle cx="318" cy="212" r="22" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="318" y="246" text-anchor="middle" font-size="9.5" fill="#1F2328">24時間後</text>
+  <circle cx="408" cy="148" r="32" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="408" y="192" text-anchor="middle" font-size="9.5" fill="#1F2328">48時間後</text>
+  <circle cx="518" cy="94" r="42" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="518" y="148" text-anchor="middle" font-size="9.5" fill="#1F2328">72時間後（拡大）</text>
+  <path d="M242,272 Q284,236 318,212 Q366,178 408,148 Q458,116 518,94" fill="none" stroke="#2B4C7E" stroke-width="2.6" marker-end="url(#arrT)"/>
+  <rect x="18" y="114" width="188" height="122" rx="10" fill="#FFFFFF" stroke="#E2E0D8"/>
+  <text x="32" y="135" font-size="11" font-weight="700" fill="#1F2328">凡例（ここを混同しない！）</text>
+  <circle cx="40" cy="156" r="8" fill="#E3B5B5" stroke="#A63A3A" stroke-width="1.4"/>
+  <text x="56" y="160" font-size="10.5" fill="#1F2328">暴風域（25m/s以上）</text>
+  <circle cx="40" cy="180" r="8" fill="#B6CDE4" stroke="#2B4C7E" stroke-width="1.2"/>
+  <text x="56" y="184" font-size="10.5" fill="#1F2328">強風域（15m/s以上）</text>
+  <circle cx="40" cy="204" r="8" fill="none" stroke="#1F2328" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="56" y="208" font-size="10.5" fill="#1F2328">予報円（中心70%確率）</text>
+  <text x="32" y="226" font-size="9.5" fill="#A63A3A">※予報円が大きい＝巨大台風ではない！</text>
+</svg>
+<div class="svg-cap">時間経過とともに予測のズレが広がるため、予報円の半径が大きくなる。</div>`;
+
+// =========================================================
+// 5. 作物の出荷カレンダーSVG（既存維持）
+// =========================================================
+(function() {
+  const W = 760, H = 260, labelW = 190, padR = 24, padT = 50;
+  const plotW = W - labelW - padR, colW = plotW / 12, rowH = 44;
+  const rows = [
+    { name: "一般平地（露地栽培）", sub: "普通の時期に出荷", segs: [{ s: 5, e: 9, color: "#94A3B8", txt: "通常期（出荷集中）" }] },
+    { name: "高知・宮崎（促成栽培）", sub: "ハウスで早く育てる", segs: [{ s: 1, e: 5, color: "#A63A3A", txt: "促成（冬〜春）" }, { s: 11, e: 12, color: "#A63A3A", txt: "冬" }] },
+    { name: "長野・群馬（抑制栽培）", sub: "高原の涼しさで遅らす", segs: [{ s: 7, e: 10, color: "#2E6F40", txt: "抑制（夏〜秋）" }] },
+    { name: "端境期（出荷が減る時期）", sub: "価格が上がりやすい", segs: [{ s: 1, e: 4, color: "#2B4C7E", txt: "促成が狙う時期" }, { s: 10, e: 12, color: "#2B4C7E", txt: "秋〜冬の端境期" }] }
+  ];
+  let months = "", vlines = "", body = "";
+  for (let m = 1; m <= 12; m++) {
+    const x = labelW + (m - 1) * colW;
+    months += `<text x="${x + colW / 2}" y="${padT - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#5F666D">${m}月</text>`;
+    vlines += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + rows.length * rowH}" stroke="#ECEAE3" stroke-width="1"/>`;
+  }
+  vlines += `<line x1="${labelW + plotW}" y1="${padT}" x2="${labelW + plotW}" y2="${padT + rows.length * rowH}" stroke="#CBC8BE" stroke-width="1"/>`;
+  rows.forEach((r, idx) => {
+    const y = padT + idx * rowH;
+    body += `<rect x="16" y="${y + 4}" width="${W - 32}" height="${rowH - 8}" rx="6" fill="#FDFCF9" stroke="#ECEAE3"/>`;
+    body += `<text x="28" y="${y + 21}" font-size="11.5" font-weight="700" fill="#1F2328">${r.name}</text>`;
+    body += `<text x="28" y="${y + 35}" font-size="9.5" fill="#5F666D">${r.sub}</text>`;
+    r.segs.forEach(sg => {
+      const sx = labelW + (sg.s - 1) * colW + 2, sw = (sg.e - sg.s + 1) * colW - 4;
+      body += `<rect x="${sx}" y="${y + 11}" width="${sw}" height="22" rx="5" fill="${sg.color}" fill-opacity="0.88"/>`;
+      body += `<text x="${sx + sw / 2}" y="${y + 26}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${sg.txt}</text>`;
+    });
+  });
+  document.getElementById("calendarBox").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="作物の出荷カレンダー"><rect width="${W}" height="${H}" fill="#FFFFFF"/><text x="${W / 2}" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">出荷時期のズラし戦略（通常期 × 促成 × 抑制 × 端境期）</text>${months}${body}${vlines}<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#5F666D">狙い：みんなと同じ時期（安くなる）をさけ、品うすの「端境期」に出荷して高い値段で売る！</text></svg><div class="svg-cap">暖地のハウス（促成）＝前倒し、高冷地の涼しさ（抑制）＝後倒し。</div>`;
+})();
+</script>
+</body>
+</html>

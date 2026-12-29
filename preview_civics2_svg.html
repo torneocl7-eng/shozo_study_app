@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社会「公民②」SVG図表 先行プレビュー（Phase 1）</title>
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --subtle: #FDFCF9;
+    --border: #E2E0D8;
+    --text: #1F2328;
+    --muted: #5F666D;
+    --accent: #2B4C7E;
+    --accent-soft: #EEF2F7;
+    --red: #A63A3A;
+    --green: #2E6F40;
+    --amber: #8C5A1E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.25rem; color: var(--accent); }
+  header p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    border: 1px solid #C5D2E3;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pill.red { background: #FAF1F1; border-color: #E3C2C2; color: var(--red); }
+  .pill.green { background: #F1F7F2; border-color: #BFD7C4; color: var(--green); }
+  .pill.amber { background: #FAF0E1; border-color: #E5C89E; color: var(--amber); }
+
+  .svg-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 1.04rem;
+    color: var(--text);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  .qid-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #C5D2E3;
+  }
+  .principle-bar {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    color: var(--text);
+    margin: 0 0 12px 14px;
+  }
+  .principle-bar strong { color: var(--accent); }
+  .svg-frame {
+    background: #FFFFFF;
+    border: 1px solid #ECEAE3;
+    border-radius: 10px;
+    padding: 8px;
+    overflow-x: auto;
+  }
+  .svg-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 320px;
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 10px 44px; }
+    .svg-section { padding: 14px 12px; }
+    .principle-bar { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>社会「公民②」SVG図表 先行プレビュー（Phase 1）</h1>
+    <p>全20問（<code>c001〜c020</code>）の理解を「矢印の向き」「時間の変化」「ブレーキのかけ合い」「ぶつかり合い」で支える7枚のインラインSVGです。本番ファイル（<code>data_*.js</code>・<code>img/</code>・<code>index.html</code>・<code>sw.js</code>）はまだ未変更です。</p>
+    <div class="pill-row">
+      <span class="pill">青：要求・参加（個人→国）</span>
+      <span class="pill red">赤：ブロック・制限・衝突</span>
+      <span class="pill green">緑：ハブ・根拠・循環</span>
+      <span class="pill amber">橙：調整・支点・国民チェック</span>
+    </div>
+  </header>
+
+  <!-- SVG-C1 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C1：基本的人権の4分類「国との矢印の向き」図</h2>
+      <span class="qid-badge">対応：c001〜c006</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>人権の名前は丸暗記ではなく、「個人と国のあいだの矢印がどちら向きか（防ぐ／求める／直す／参加）」で見分ける。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c1Blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+          <marker id="c1Red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#A63A3A"/></marker>
+        </defs>
+        <rect width="760" height="350" fill="#FFFFFF"/>
+
+        <!-- Left / Right column headers -->
+        <rect x="28" y="20" width="128" height="36" rx="8" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.5"/>
+        <text x="92" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">個人（国民）</text>
+
+        <rect x="604" y="20" width="128" height="36" rx="8" fill="#F7F6F2" stroke="#5F666D" stroke-width="1.5"/>
+        <text x="668" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">国（権力）</text>
+
+        <!-- Row 1: 自由権 -->
+        <rect x="28" y="72" width="704" height="58" rx="10" fill="#FAF1F1" stroke="#E3C2C2"/>
+        <circle cx="92" cy="101" r="18" fill="#FFFFFF" stroke="#A63A3A" stroke-width="1.6"/>
+        <text x="92" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">個人</text>
+        <rect x="620" y="83" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国</text>
+        <!-- Arrow from 国 to 個人 blocked -->
+        <line x1="606" y1="101" x2="368" y2="101" stroke="#A63A3A" stroke-width="3.2" marker-end="url(#c1Red)"/>
+        <line x1="348" y1="81" x2="348" y2="121" stroke="#A63A3A" stroke-width="5"/>
+        <text x="348" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#A63A3A"></text>
+        <rect x="132" y="80" width="202" height="42" rx="7" fill="#FFFFFF" stroke="#E3C2C2"/>
+        <text x="233" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">① 自由権「邪魔しないで！」</text>
+        <text x="233" y="114" text-anchor="middle" font-size="9.5" fill="#5F666D">身体・精神（信教・表現）・経済の自由</text>
+        <text x="486" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">不当な干渉をブロック</text>
+
+        <!-- Row 2: 社会権 -->
+        <rect x="28" y="142" width="704" height="58" rx="10" fill="#EEF2F7" stroke="#C5D2E3"/>
+        <circle cx="92" cy="171" r="18" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.6"/>
+        <text x="92" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">個人</text>
+        <rect x="620" y="153" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国</text>
+        <line x1="126" y1="171" x2="604" y2="171" stroke="#2B4C7E" stroke-width="3.2" marker-end="url(#c1Blue)"/>
+        <rect x="156" y="150" width="416" height="42" rx="7" fill="#FFFFFF" stroke="#C5D2E3"/>
+        <text x="364" y="167" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2B4C7E">② 社会権「助けて・保障して！」（個人→国へ要求）</text>
+        <text x="364" y="184" text-anchor="middle" font-size="9" fill="#5F666D">生存権（生活保護）・教育を受ける権利（義務教育・教科書無償）・勤労/労働基本権</text>
+
+        <!-- Row 3: 請求権 -->
+        <rect x="28" y="212" width="704" height="58" rx="10" fill="#EEF2F7" stroke="#C5D2E3"/>
+        <circle cx="92" cy="241" r="18" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.6"/>
+        <text x="92" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">個人</text>
+        <rect x="620" y="223" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国・裁判所</text>
+        <line x1="126" y1="241" x2="604" y2="241" stroke="#2B4C7E" stroke-width="3.2" marker-end="url(#c1Blue)"/>
+        <rect x="210" y="220" width="310" height="42" rx="7" fill="#FFFFFF" stroke="#C5D2E3"/>
+        <text x="365" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">③ 請求権「直して・救って！」（救済を求める）</text>
+        <text x="365" y="254" text-anchor="middle" font-size="9.5" fill="#5F666D">裁判を受ける権利・国家賠償請求権・請願権</text>
+
+        <!-- Row 4: 参政権 -->
+        <rect x="28" y="282" width="704" height="54" rx="10" fill="#F1F7F2" stroke="#BFD7C4"/>
+        <circle cx="92" cy="309" r="18" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.6"/>
+        <text x="92" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2E6F40">個人</text>
+        <rect x="620" y="291" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国・政治</text>
+        <line x1="126" y1="309" x2="604" y2="309" stroke="#2E6F40" stroke-width="3.2" marker-end="url(#c1Blue)"/>
+        <rect x="210" y="288" width="310" height="42" rx="7" fill="#FFFFFF" stroke="#BFD7C4"/>
+        <text x="365" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">④ 参政権「ルール作りに参加！」</text>
+        <text x="365" y="322" text-anchor="middle" font-size="9.5" fill="#5F666D">選挙権・被選挙権・国民審査・憲法改正の国民投票</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C2 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C2：なぜ「新しい人権」が生まれたか（第13条ハブ構造図）</h2>
+      <span class="qid-badge">対応：c007〜c010</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>憲法制定後に生まれた問題は、第13条「幸福追求権」をハブ（受け皿）にして新しい人権と法律へ具体化する。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c2Green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+          <marker id="c2Blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+        </defs>
+        <rect width="760" height="286" fill="#FFFFFF"/>
+
+        <!-- Step headers -->
+        <text x="108" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#5F666D">① 時代変化（想定外）</text>
+        <text x="298" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2E6F40">② 憲法のハブ条文</text>
+        <text x="488" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">③ 新しい人権（枝）</text>
+        <text x="668" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">④ 具体化した法律</text>
+
+        <!-- Left: 1946 -->
+        <rect x="20" y="64" width="176" height="158" rx="12" fill="#F7F6F2" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="108" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">1946年 憲法制定</text>
+        <text x="108" y="114" text-anchor="middle" font-size="10" fill="#5F666D">当時は想定外だった変化：</text>
+        <text x="108" y="138" text-anchor="middle" font-size="10.2" fill="#1F2328">・公害・環境破壊</text>
+        <text x="108" y="158" text-anchor="middle" font-size="10.2" fill="#1F2328">・スマホ・SNS・カメラ</text>
+        <text x="108" y="178" text-anchor="middle" font-size="10.2" fill="#1F2328">・行政の大量データ</text>
+        <text x="108" y="198" text-anchor="middle" font-size="10.2" fill="#1F2328">・医療・生き方の多様化</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="196" y1="143" x2="226" y2="143" stroke="#2E6F40" stroke-width="2.8" marker-end="url(#c2Green)"/>
+
+        <!-- Hub: Article 13 -->
+        <rect x="230" y="90" width="136" height="106" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="2.2"/>
+        <text x="298" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">憲法 第13条</text>
+        <text x="298" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">幸福追求権</text>
+        <text x="298" y="168" text-anchor="middle" font-size="9.5" fill="#5F666D">新しい問題を受け止める</text>
+        <text x="298" y="182" text-anchor="middle" font-size="9.5" fill="#5F666D">中心ハブ</text>
+
+        <!-- Branches to right (4 rows) -->
+        <path d="M366,112 L404,68" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,132 L404,118" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,154 L404,168" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,174 L404,218" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+
+        <!-- 4 New Rights -->
+        <rect x="408" y="48" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">環境権（日照権含む）</text>
+
+        <rect x="408" y="98" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">プライバシー・肖像権</text>
+
+        <rect x="408" y="148" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">知る権利</text>
+
+        <rect x="408" y="198" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">自己決定権</text>
+
+        <!-- Arrows to laws -->
+        <line x1="568" y1="68" x2="594" y2="68" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="118" x2="594" y2="118" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="168" x2="594" y2="168" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="218" x2="594" y2="218" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+
+        <!-- Laws -->
+        <rect x="598" y="48" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="72" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">環境基本法</text>
+
+        <rect x="598" y="98" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="122" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">個人情報保護法</text>
+
+        <rect x="598" y="148" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="172" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">情報公開法</text>
+
+        <rect x="598" y="198" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">インフォームド・</text>
+        <text x="669" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">コンセント等</text>
+
+        <text x="380" y="268" text-anchor="middle" font-size="10" fill="#5F666D">憲法そのものを毎回書き換える前に、第13条を根拠として法律やルールで権利を具体化していく。</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C3 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C3：権利どうしの衝突と「公共の福祉」天秤図</h2>
+      <span class="qid-badge">対応：c011, c018, c019</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>人権は無限ではなく、ほかの人の人権とぶつかるときに「公共の福祉」で必要最小限の調整をする。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <rect width="760" height="280" fill="#FFFFFF"/>
+
+        <!-- Center Balance Fulcrum -->
+        <polygon points="380,192 316,252 444,252" fill="#FAF0E1" stroke="#B45309" stroke-width="2"/>
+        <text x="380" y="231" text-anchor="middle" font-size="11" font-weight="700" fill="#8C5A1E">公共の福祉</text>
+        <text x="380" y="246" text-anchor="middle" font-size="8.6" fill="#8C5A1E">必要最小限の調整</text>
+
+        <!-- Balance Beam -->
+        <rect x="86" y="182" width="588" height="10" rx="5" fill="#8C5A1E" fill-opacity="0.82"/>
+        <circle cx="380" cy="187" r="7" fill="#FFFFFF" stroke="#8C5A1E" stroke-width="2.2"/>
+
+        <!-- Left Stack -->
+        <rect x="28" y="34" width="276" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+        <text x="166" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">例1：知る権利・報道の自由</text>
+
+        <rect x="28" y="84" width="276" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+        <text x="166" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">例2：表現の自由</text>
+
+        <rect x="28" y="134" width="276" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+        <text x="166" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">例3：営業の自由（経済活動）</text>
+
+        <!-- Conflict symbols in middle -->
+        <text x="380" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#A63A3A">⇔</text>
+        <text x="380" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#A63A3A">⇔</text>
+        <text x="380" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#A63A3A">⇔</text>
+
+        <!-- Right Stack -->
+        <rect x="456" y="34" width="276" height="40" rx="8" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.4"/>
+        <text x="594" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">プライバシー・肖像権</text>
+
+        <rect x="456" y="84" width="276" height="40" rx="8" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.4"/>
+        <text x="594" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">名誉毀損の防止（他人の名誉）</text>
+
+        <rect x="456" y="134" width="276" height="40" rx="8" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.4"/>
+        <text x="594" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">安全・環境・健康の保護</text>
+
+        <text x="380" y="268" text-anchor="middle" font-size="10" fill="#5F666D">※「国の都合なら何でも制限できる」ではなく、ほかの人の人権と調整するときだけ必要最小限で制限する。</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C4 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C4：三権分立・チェック＆バランス（ブレーキの矢印）図</h2>
+      <span class="qid-badge">対応：c012, c013, c014</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>権力を1か所に集めると暴走（独裁）するから、3つに分けて互いにブレーキをかけ合い、国民が全体を見張る。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c4B" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+          <marker id="c4R" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+          <marker id="c4A" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8C5A1E"/></marker>
+        </defs>
+        <rect width="760" height="364" fill="#FFFFFF"/>
+
+        <!-- Citizen arrows drawn behind labels/boxes -->
+        <line x1="380" y1="288" x2="380" y2="96" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+        <line x1="226" y1="288" x2="156" y2="253" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+        <line x1="534" y1="288" x2="604" y2="253" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+
+        <!-- Top: 国会 -->
+        <rect x="290" y="24" width="180" height="68" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="2"/>
+        <text x="380" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">国会（立法権）</text>
+        <text x="380" y="72" text-anchor="middle" font-size="10" fill="#5F666D">法律・予算・条約の承認</text>
+
+        <!-- Left: 内閣 -->
+        <rect x="44" y="182" width="180" height="68" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="2"/>
+        <text x="134" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#2E6F40">内閣（行政権）</text>
+        <text x="134" y="230" text-anchor="middle" font-size="10" fill="#5F666D">法律の執行・予算作成</text>
+
+        <!-- Right: 裁判所 -->
+        <rect x="536" y="182" width="180" height="68" rx="12" fill="#FAF1F1" stroke="#A63A3A" stroke-width="2"/>
+        <text x="626" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#A63A3A">裁判所（司法権）</text>
+        <text x="626" y="230" text-anchor="middle" font-size="10" fill="#5F666D">法にもとづく裁判・違憲審査</text>
+
+        <!-- Bidirectional arrows: 国会 <-> 内閣 -->
+        <path d="M290,74 L172,178" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <path d="M196,182 L314,82" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="78" y="96" width="144" height="40" rx="6" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="150" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">首相指名・内閣不信任</text>
+        <text x="150" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">衆議院の解散</text>
+
+        <!-- Bidirectional arrows: 国会 <-> 裁判所 -->
+        <path d="M470,74 L588,178" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <path d="M564,182 L446,82" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="538" y="96" width="148" height="40" rx="6" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="612" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">弾劾裁判所の設置</text>
+        <text x="612" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">違憲審査権（法律）</text>
+
+        <!-- Bidirectional arrows: 内閣 <-> 裁判所 -->
+        <line x1="226" y1="208" x2="532" y2="208" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <line x1="534" y1="228" x2="228" y2="228" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="292" y="182" width="176" height="22" rx="5" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="380" y="197" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2B4C7E">最高裁長官の指名・裁判官任命</text>
+        <rect x="292" y="233" width="176" height="22" rx="5" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="380" y="248" text-anchor="middle" font-size="9.4" font-weight="700" fill="#A63A3A">違憲審査権（命令・処分）</text>
+
+        <!-- Bottom: 国民 -->
+        <rect x="176" y="288" width="408" height="58" rx="12" fill="#FAF0E1" stroke="#B45309" stroke-width="2"/>
+        <text x="380" y="313" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8C5A1E">国民（主権者：全体を見張る最終ブレーキ）</text>
+        <text x="380" y="332" text-anchor="middle" font-size="10" fill="#1F2328">選挙（国会）　／　世論・請願（内閣）　／　最高裁裁判官の国民審査（裁判所）</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C5 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C5：地方自治（住民自治・直接請求権）のミニフロー図</h2>
+      <span class="qid-badge">対応：c015</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>地方自治は「住民が主役」。選挙だけでなく、署名を集めて直接ルール作りや見直しを請求できる。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c5B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+        </defs>
+        <rect width="760" height="220" fill="#FFFFFF"/>
+
+        <!-- Step 1: 住民 -->
+        <rect x="24" y="64" width="128" height="90" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.8"/>
+        <text x="88" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">住民</text>
+        <text x="88" y="120" text-anchor="middle" font-size="9.5" fill="#5F666D">有権者が</text>
+        <text x="88" y="135" text-anchor="middle" font-size="9.5" fill="#5F666D">署名を集める</text>
+
+        <!-- Arrows to Step 2 -->
+        <line x1="152" y1="90" x2="212" y2="62" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+        <line x1="152" y1="128" x2="212" y2="152" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+
+        <!-- Step 2: 署名数 -->
+        <rect x="216" y="28" width="234" height="68" rx="10" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.5"/>
+        <text x="333" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">有権者の 1/50 以上の署名</text>
+        <text x="333" y="70" text-anchor="middle" font-size="10" fill="#1F2328">① 条例の制定・改廃（ルール作り）</text>
+        <text x="333" y="85" text-anchor="middle" font-size="10" fill="#1F2328">② 事務の監査請求（お金のチェック）</text>
+
+        <rect x="216" y="118" width="234" height="72" rx="10" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.5"/>
+        <text x="333" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">有権者の 1/3 以上の署名</text>
+        <text x="333" y="159" text-anchor="middle" font-size="10" fill="#1F2328">③ 議会の解散請求</text>
+        <text x="333" y="174" text-anchor="middle" font-size="10" fill="#1F2328">④ 首長・議員の解職（リコール）</text>
+
+        <!-- Arrows to Step 3 -->
+        <line x1="450" y1="62" x2="508" y2="62" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+        <line x1="450" y1="154" x2="508" y2="154" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+
+        <!-- Step 3: 提出先 -->
+        <rect x="512" y="28" width="224" height="68" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="624" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">提出先（1/50）</text>
+        <text x="624" y="70" text-anchor="middle" font-size="10" fill="#5F666D">① → 首長（議会へ付議）</text>
+        <text x="624" y="85" text-anchor="middle" font-size="10" fill="#5F666D">② → 監査委員</text>
+
+        <rect x="512" y="118" width="224" height="72" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="624" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">提出先（1/3）</text>
+        <text x="624" y="159" text-anchor="middle" font-size="10" fill="#5F666D">③④ → 選挙管理委員会</text>
+        <text x="624" y="176" text-anchor="middle" font-size="9.5" fill="#8C5A1E">→ 住民投票で過半数が賛成で成立</text>
+
+        <text x="380" y="209" text-anchor="middle" font-size="9.6" fill="#5F666D">覚え方：ルール・監査は軽めの「1/50」、人をやめさせる・解散は重いので「1/3」！</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C6 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C6：税と財政の3つの役割（循環図）</h2>
+      <span class="qid-badge">対応：c017</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>税金は「ただ取る」のではなく、再分配・公共サービス・景気調整の3つで社会全体を回している。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c6G" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+        </defs>
+        <rect width="760" height="250" fill="#FFFFFF"/>
+
+        <!-- Box 1: 集める -->
+        <rect x="28" y="64" width="204" height="114" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.8"/>
+        <text x="130" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4C7E">① 集める（再分配）</text>
+        <text x="130" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">累進課税（所得税など）で</text>
+        <text x="130" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">高所得の人から多く集め、</text>
+        <text x="130" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">所得の差をやわらげる</text>
+        <text x="130" y="167" text-anchor="middle" font-size="9" fill="#5F666D">直接税・間接税（消費税）</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="234" y1="121" x2="272" y2="121" stroke="#2E6F40" stroke-width="2.6" marker-end="url(#c6G)"/>
+
+        <!-- Box 2: 使う -->
+        <rect x="278" y="64" width="204" height="114" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.8"/>
+        <text x="380" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">② 使う（資源配分）</text>
+        <text x="380" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">民間だけでは作りにくい</text>
+        <text x="380" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">公共サービス（道路・学校・</text>
+        <text x="380" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">警察・消防）と社会保障</text>
+        <text x="380" y="167" text-anchor="middle" font-size="9" fill="#5F666D">暮らしの安全網を支える</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="484" y1="121" x2="522" y2="121" stroke="#2E6F40" stroke-width="2.6" marker-end="url(#c6G)"/>
+
+        <!-- Box 3: 調整する -->
+        <rect x="528" y="64" width="204" height="114" rx="12" fill="#FAF0E1" stroke="#B45309" stroke-width="1.8"/>
+        <text x="630" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#8C5A1E">③ 調整する（景気安定）</text>
+        <text x="630" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">不景気：減税・公共事業↑</text>
+        <text x="630" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">好景気：増税・支出↓</text>
+        <text x="630" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">景気の波をなだらかにする</text>
+        <text x="630" y="167" text-anchor="middle" font-size="9" fill="#5F666D">自動安定と財政政策</text>
+
+        <!-- Return cycle arrow -->
+        <path d="M630,178 L630,210 L130,210 L130,183" fill="none" stroke="#2E6F40" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#c6G)"/>
+        <rect x="284" y="198" width="192" height="22" rx="11" fill="#FFFFFF" stroke="#BFD7C4"/>
+        <text x="380" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2E6F40">社会が安定し、次の納税へ循環</text>
+
+        <text x="380" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">税金と財政が果たす「3つのエンジン」</text>
+        <text x="380" y="239" text-anchor="middle" font-size="9.5" fill="#5F666D">※国の借金（国債）に頼りすぎると将来世代への負担が増えるため、バランスが課題。</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SVG-C7 -->
+  <section class="svg-section">
+    <div class="sec-head">
+      <h2>SVG-C7：選挙権と「知る権利・表現の自由」の土台図</h2>
+      <span class="qid-badge">対応：c020</span>
+    </div>
+    <p class="principle-bar"><strong>1行の原理原則：</strong>正しい情報と自由な議論（知る権利・表現の自由）という土台がなければ、選挙の1票はうまく機能しない。</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c7B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+        </defs>
+        <rect width="760" height="236" fill="#FFFFFF"/>
+
+        <!-- Top Roof: 民主主義 -->
+        <rect x="200" y="20" width="360" height="44" rx="10" fill="#2B4C7E"/>
+        <text x="380" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">納得できるルールづくり（健全な民主主義）</text>
+
+        <line x1="380" y1="86" x2="380" y2="68" stroke="#2B4C7E" stroke-width="2.6" marker-end="url(#c7B)"/>
+
+        <!-- Middle: 選挙権 -->
+        <rect x="130" y="88" width="500" height="50" rx="10" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.8"/>
+        <text x="380" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4C7E">主権者の判断・投票（選挙権・参政権）</text>
+        <text x="380" y="128" text-anchor="middle" font-size="10" fill="#5F666D">候補者や政策をくらべて「自分の1票」を選ぶ</text>
+
+        <line x1="250" y1="162" x2="250" y2="142" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c7B)"/>
+        <line x1="510" y1="162" x2="510" y2="142" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c7B)"/>
+
+        <!-- Foundation: 情報と表現 -->
+        <rect x="52" y="164" width="312" height="54" rx="10" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.8"/>
+        <text x="208" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6F40">土台①：知る権利・報道の自由</text>
+        <text x="208" y="205" text-anchor="middle" font-size="9.8" fill="#1F2328">政治の事実や問題点を偏らずに受け取る</text>
+
+        <rect x="396" y="164" width="312" height="54" rx="10" fill="#FAF0E1" stroke="#B45309" stroke-width="1.8"/>
+        <text x="552" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8C5A1E">土台②：表現の自由・多様な意見</text>
+        <text x="552" y="205" text-anchor="middle" font-size="9.8" fill="#1F2328">異なる考えを自由に話し合い比べられる</text>
+      </svg>
+    </div>
+  </section>
+</div>
+</body>
+</html>

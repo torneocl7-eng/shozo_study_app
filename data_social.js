@@ -30,7 +30,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "建物の消火設備の点検や立ち入り検査をする（防火の呼びかけ・訓練指導も可）。",
         "answerDisplay": "建物の消火設備の点検や立ち入り検査をする（防火の呼びかけ・訓練指導も可）。",
-        "rubric": []
+        "rubric": [
+          "「消火設備の点検・立ち入り検査」など火災予防の活動が具体的に書けていること（防火の呼びかけ・避難訓練指導も可）。"
+        ]
       },
       {
         "label": "3",
@@ -72,7 +74,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "買い物にマイバッグを持っていき、レジぶくろをもらわない（ごみになる物を買わない・もらわないことも可）。",
         "answerDisplay": "買い物にマイバッグを持っていき、レジぶくろをもらわない（ごみになる物を買わない・もらわないことも可）。",
-        "rubric": []
+        "rubric": [
+          "リデュース（ごみになる物を減らす工夫）が具体的に書けていること（例：マイバッグ持参、レジ袋を断る、簡易包装を選ぶ等）。"
+        ]
       }
     ],
     "explanation": {
@@ -159,7 +163,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "学問のすすめ",
         "answerDisplay": "学問のすすめ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「学問のすすめ」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -167,7 +173,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "行基",
         "answerDisplay": "行基",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「行基」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -175,7 +183,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "北山文化",
         "answerDisplay": "北山文化",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「北山文化」が含まれていること。"
+        ]
       },
       {
         "label": "4",
@@ -183,7 +193,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "御家人",
         "answerDisplay": "御家人",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「御家人」が含まれていること。"
+        ]
       },
       {
         "label": "5",
@@ -191,7 +203,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "卑弥呼",
         "answerDisplay": "卑弥呼",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「卑弥呼」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -260,7 +274,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ク",
         "answerDisplay": "ク",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ク」が含まれていること。"
+        ]
       },
       {
         "label": "②",
@@ -268,7 +284,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "オ",
         "answerDisplay": "オ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「オ」が含まれていること。"
+        ]
       },
       {
         "label": "③",
@@ -276,7 +294,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ア",
         "answerDisplay": "ア",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ア」が含まれていること。"
+        ]
       },
       {
         "label": "④",
@@ -284,7 +304,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "イ",
         "answerDisplay": "イ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「イ」が含まれていること。"
+        ]
       },
       {
         "label": "⑤",
@@ -292,7 +314,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "オ",
         "answerDisplay": "オ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「オ」が含まれていること。"
+        ]
       },
       {
         "label": "⑥",
@@ -300,7 +324,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ウ",
         "answerDisplay": "ウ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ウ」が含まれていること。"
+        ]
       },
       {
         "label": "⑦",
@@ -308,7 +334,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "カ",
         "answerDisplay": "カ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「カ」が含まれていること。"
+        ]
       },
       {
         "label": "⑧",
@@ -316,7 +344,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "エ",
         "answerDisplay": "エ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「エ」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -351,7 +381,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "地方自治",
         "answerDisplay": "地方自治",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「地方自治」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -416,7 +448,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "書院造",
         "answerDisplay": "書院造",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「書院造」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -579,7 +613,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "①カ, ②ウ, ③ク, ④ア, ⑤エ",
         "answerDisplay": "①カ（豪族） ②ウ（天皇） ③ク（貴族） ④ア（武士） ⑤エ（国民）",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「①カ, ②ウ, ③ク, ④ア, ⑤エ」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -799,7 +835,7 @@ window.SOCIAL_QUESTIONS = [
       },
       {
         "label": "2",
-        "prompt": "次のア～オの土地利用のうち、地図に記号化されていないものがあります。それはどれですか、その番号を書きなさい。\nア 畑\nイ 果樹園\nウ 桑畑\nエ 茶畑\nオ 広葉樹林",
+        "prompt": "次のア～オの土地利用のうち、地図に記号化されていないものがあります。それはどれですか、その記号を書きなさい。\nア 畑\nイ 果樹園\nウ 桑畑\nエ 茶畑\nオ 広葉樹林",
         "type": "single",
         "answer": "ウ",
         "answerDisplay": "ウ（桑畑）",
@@ -871,7 +907,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "資源物",
         "answerDisplay": "資源物",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「資源物」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -985,7 +1023,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "世界自然遺産",
         "answerDisplay": "世界自然遺産",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「世界自然遺産」が含まれていること。"
+        ]
       },
       {
         "label": "問4",
@@ -1069,7 +1109,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "あ：イギリス　い：アメリカ",
         "answerDisplay": "あ：イギリス　い：アメリカ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「あ：イギリス　い：アメリカ」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1077,7 +1119,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ひろしゅん",
         "answerDisplay": "ひろしゅん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ひろしゅん」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -1099,7 +1143,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ポーツマス条約",
         "answerDisplay": "ポーツマス条約",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ポーツマス条約」が含まれていること。"
+        ]
       },
       {
         "label": "5",
@@ -1140,7 +1186,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "新潟県",
         "answerDisplay": "新潟県",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「新潟県」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1158,7 +1206,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "中干し…6月〜7月ごろ",
         "answerDisplay": "中干し…6月〜7月ごろ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「中干し…6月〜7月ごろ」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1225,8 +1275,8 @@ window.SOCIAL_QUESTIONS = [
     "id": "s021",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 193034.png",
     "title": "自動車生産と関連工場",
     "body": "1 自動車の生産に必要な部品はその多くが、中小工場でつくられていますが、このように組立工場で使う部品を生産する工場のことを何といいますか。",
@@ -1239,7 +1289,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "関連工場（下請け工場）",
         "answerDisplay": "関連工場（下請け工場）",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「関連工場（下請け工場）」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1269,7 +1321,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "さとしくん",
         "answerDisplay": "さとしくん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「さとしくん」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1289,8 +1343,8 @@ window.SOCIAL_QUESTIONS = [
     "id": "s023",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 193108.png",
     "title": "日本の工業のさかんな地域",
     "body": "次の文章の（　）にあてはまる言葉を書きなさい。\n\n日本で工業のさかんな地域はおもに太平洋側にある。このように太平洋側に工業のさかんな地域が集中し、横（　）につらなっているところから（　）とよばれている。このなかには、工業地帯が（　）いくつか含まれているが、そのうちもっとも生産額が大きいのは（　）である。\n\n最近は、内陸部にも工業のさかんな地域が広がりつつある。例えば、ＩＣ工場や精密機械工場は、製品を運ぶのに便利なように（　）や（　）のそばにつくられている。",
@@ -1303,7 +1357,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "順に：帯状／太平洋ベルト／（3つ目は原本を確認）／中京工業地帯／高速道路／空港",
         "answerDisplay": "順に：帯状／太平洋ベルト／（3つ目は原本を確認）／中京工業地帯／高速道路／空港",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「順に：帯状／太平洋ベルト／（3つ目は原本を確認）／中京工業地帯／高速道路／空港」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1333,7 +1389,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "機械類",
         "answerDisplay": "機械類",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「機械類」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1367,7 +1425,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ア",
         "answerDisplay": "ア",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ア」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1375,7 +1435,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "織田信長",
         "answerDisplay": "織田信長",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「織田信長」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1405,7 +1467,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "五榜の掲示",
         "answerDisplay": "五榜の掲示",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「五榜の掲示」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1413,7 +1477,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "自由民権運動",
         "answerDisplay": "自由民権運動",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「自由民権運動」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -1421,7 +1487,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "日露戦争",
         "answerDisplay": "日露戦争",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「日露戦争」が含まれていること。"
+        ]
       },
       {
         "label": "4",
@@ -1429,7 +1497,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "イ",
         "answerDisplay": "イ（1881年〜1894年の間／1889年 大日本帝国憲法発布）",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「イ」が含まれていること。"
+        ]
       },
       {
         "label": "5",
@@ -1475,7 +1545,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "刀狩令",
         "answerDisplay": "刀狩令",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「刀狩令」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1610,7 +1682,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "米",
         "answerDisplay": "米",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「米」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1685,7 +1759,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "single",
         "answer": "カ",
         "answerDisplay": "カ",
-        "rubric": [],
+        "rubric": [
+          "正解：カ（ア〜オはいずれも資料の時代と合わないため、すべてまちがっている場合の『カ』を選ぶ）。"
+        ],
         "options": [
           "ア",
           "イ",
@@ -1697,7 +1773,7 @@ window.SOCIAL_QUESTIONS = [
       }
     ],
     "explanation": {
-      "trap": "",
+      "trap": "ア〜オの各文がどの時代かを1文ずつ判定し、すべて時代ちがいの場合は「カ」を選ぶ。",
       "principle": "資料の時代を決めてから文を判定する",
       "ironRule": "各文に時代を書き込む",
       "related": ""
@@ -1775,11 +1851,11 @@ window.SOCIAL_QUESTIONS = [
     "id": "s034",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 193645.png",
     "title": "大工場と中小工場の割合",
-    "body": "[6] 日本の工場の特色について、たけしさんたちはクラスで発表するため、学習していました。次のグラフや表を見て、あとのお問いに答えなさい。\n\n大工場と中小工場の割合\nA 99.2% 0.8\nB 70.0% 30.0\nC 中小工場48.1% 300人以上のおか工場 51.9\n(2014年) (2017/18年版『日本国勢図会』)\n\n工場の大きさ別の工場数・生産額・働く人の数\n働く人の数による工場の大きさ / 工場数(実数) / 生産額(兆円) / 働く人の数(万人)\n9人以下の工場 / 278,251 / 8.7 / 90\n300人以上の工場 / 3,210 / 159.2 / 234\n(2014年) / (2018年版『日本のすがた』)\n\n1 グラフのA〜Cは、それぞれ何を表していますか。その組み合わせとして正しいものを、右の表の中のア〜エから選び、記号で答えなさい。\nア A 工場数 B 生産額 C 働く人の数\nイ A 工場数 B 働く人の数 C 生産額\nウ A 働く人の数 B 工場数 C 生産額\nエ A 働く人の数 B 生産額 C 工場数\n\n2 中小工場について正しい発表をしている人を2人選び、名前を書いて答えなさい。\nたけしさん「設備が小さいため、新しい機械を次々にとり入れることができるんだ」\nやすこさん「働く人の数が少ないので、景気が悪くても大きな影響を受けないのよ」\nひろしさん「生産性が低いので、日本の工場全体からみれば、そのしめる役割は小さいんだよ」\nえみこさん「大工場の関連工場が多いけど、すぐれた技術で独自の製品をつくっている工場もあるのよ」\nまさしさん「大工場とくらべると賃金が低かったり、働く時間が長かったりするため、人手が不足しがちなんだよ」",
+    "body": "[6] 日本の工場の特色について、たけしさんたちはクラスで発表するため、学習していました。次のグラフや表を見て、あとの問いに答えなさい。\n\n大工場と中小工場の割合\nA 99.2% 0.8\nB 70.0% 30.0\nC 中小工場48.1% 300人以上の大工場 51.9\n(2014年) (2017/18年版『日本国勢図会』)\n\n工場の大きさ別の工場数・生産額・働く人の数\n働く人の数による工場の大きさ / 工場数(実数) / 生産額(兆円) / 働く人の数(万人)\n9人以下の工場 / 278,251 / 8.7 / 90\n300人以上の工場 / 3,210 / 159.2 / 234\n(2014年) / (2018年版『日本のすがた』)\n\n1 グラフのA〜Cは、それぞれ何を表していますか。その組み合わせとして正しいものを、右の表の中のア〜エから選び、記号で答えなさい。\nア A 工場数 B 生産額 C 働く人の数\nイ A 工場数 B 働く人の数 C 生産額\nウ A 働く人の数 B 工場数 C 生産額\nエ A 働く人の数 B 生産額 C 工場数\n\n2 中小工場について正しい発表をしている人を2人選び、名前を書いて答えなさい。\nたけしさん「設備が小さいため、新しい機械を次々にとり入れることができるんだ」\nやすこさん「働く人の数が少ないので、景気が悪くても大きな影響を受けないのよ」\nひろしさん「生産性が低いので、日本の工場全体からみれば、そのしめる役割は小さいんだよ」\nえみこさん「大工場の関連工場が多いけど、すぐれた技術で独自の製品をつくっている工場もあるのよ」\nまさしさん「大工場とくらべると賃金が低かったり、働く時間が長かったりするため、人手が不足しがちなんだよ」",
     "imgId": "",
     "imgCaption": "",
     "subQuestions": [
@@ -1789,7 +1865,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "single",
         "answer": "イ",
         "answerDisplay": "イ",
-        "rubric": [],
+        "rubric": [
+          "正解：イ（A＝工場数99.2%、B＝働く人の数70.0%、C＝生産額48.1%）"
+        ],
         "options": [
           "ア",
           "イ",
@@ -1803,7 +1881,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "えみこさん、まさしさん",
         "answerDisplay": "えみこさん、まさしさん",
-        "rubric": []
+        "rubric": [
+          "正解：えみこさん、まさしさん（2人とも正しく答えられていること）。"
+        ]
       }
     ],
     "explanation": {
@@ -1833,7 +1913,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "織田信長",
         "answerDisplay": "織田信長",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「織田信長」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1884,7 +1966,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "まさしくん",
         "answerDisplay": "まさしくん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「まさしくん」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -1914,7 +1998,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "減反政策（生産調整）",
         "answerDisplay": "減反政策（生産調整）",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「減反政策（生産調整）」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1922,7 +2008,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "転作",
         "answerDisplay": "転作",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「転作」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -1966,7 +2054,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "聖徳太子／十七条の憲法",
         "answerDisplay": "聖徳太子／十七条の憲法",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「聖徳太子／十七条の憲法」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -1974,7 +2064,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "桓武天皇／平安京",
         "answerDisplay": "桓武天皇／平安京",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「桓武天皇／平安京」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -1982,7 +2074,10 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "源頼朝／三方を山、一方を海に囲まれ、守りやすいから。",
         "answerDisplay": "源頼朝／三方を山、一方を海に囲まれ、守りやすいから。",
-        "rubric": []
+        "rubric": [
+          "人物：源頼朝",
+          "理由：三方を山、一方を海に囲まれて守りやすい自然の地形だったこと（要害の地）。"
+        ]
       },
       {
         "label": "4",
@@ -1990,7 +2085,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "足利尊氏／ウ",
         "answerDisplay": "足利尊氏／ウ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「足利尊氏／ウ」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -2053,7 +2150,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "夏",
         "answerDisplay": "夏",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「夏」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2133,7 +2232,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "A:イ, B:ア, C:ウ, D:エ",
         "answerDisplay": "A：イ（自動車）　B：ア（船舶）　C：ウ（鉄道）　D：エ（飛行機）",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「A:イ, B:ア, C:ウ, D:エ」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2178,7 +2279,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "①条例　②地方自治",
         "answerDisplay": "①条例　②地方自治",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「①条例　②地方自治」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2186,7 +2289,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "25歳以上",
         "answerDisplay": "25歳以上",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「25歳以上」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -2217,8 +2322,8 @@ window.SOCIAL_QUESTIONS = [
     "id": "s043",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 194001.png",
     "title": "海外へ進出した日本の自動車工場",
     "body": "【4】資料2 海外へ進出した日本の自動車工場\n問1 上の資料2から、日本の自動車会社が、海外へ進出し、世界の各地に組み立て工場や部品工場を建てていることがわかります。その国で、日本の自動車会社が努力していることを2つ書きなさい。\n問2 また日本の自動車工場の多くが海外に進出したために、国内では、問題が起きています。どんな問題か答えなさい。",
@@ -2277,7 +2382,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "文明開化",
         "answerDisplay": "文明開化",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「文明開化」が含まれていること。"
+        ]
       },
       {
         "label": "問2",
@@ -2321,7 +2428,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "D",
         "answerDisplay": "D",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「D」が含まれていること。"
+        ]
       },
       {
         "label": "(2)",
@@ -2329,7 +2438,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "B",
         "answerDisplay": "B",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「B」が含まれていること。"
+        ]
       },
       {
         "label": "(3)",
@@ -2337,7 +2448,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "F",
         "answerDisplay": "F",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「F」が含まれていること。"
+        ]
       },
       {
         "label": "問2",
@@ -2345,7 +2458,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "A:カ　B:ウ　C:オ　D:イ　E:ア　F:ア",
         "answerDisplay": "A:カ　B:ウ　C:オ　D:イ　E:ア　F:ア",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「A:カ　B:ウ　C:オ　D:イ　E:ア　F:ア」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -2413,7 +2528,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "けんたさん",
         "answerDisplay": "けんたさん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「けんたさん」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2455,7 +2572,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "まさしさん",
         "answerDisplay": "まさしさん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「まさしさん」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2498,8 +2617,8 @@ window.SOCIAL_QUESTIONS = [
     "id": "s049",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 194215.png",
     "title": "自動車の保有台数と石油化学工業",
     "body": "【5】次の文を読んで、あとの問いに答えなさい。\nみなさんの身の回りに電気自動車はありますか。(1)日本の電気自動車の保有台数は2010年にわずか427台でしたが、2015年には5万台を突破しました。(自動車検査登録情報協会資料より)もっとも、同じ年のガソリン車やディーゼル車をふくめた日本の自動車の保有台数が約8000万台ですから、全体にしめる比率はまだほんの少しです。そのため、電気自動車はまだまだ「新しい自動車」というイメージが強いのですが、実は(2)石油からつくる燃料で走るガソリン車やディーゼル車よりも、電気自動車の歴史は古いのです。\n1 下線部(1)について、日本ではガソリン車や電気自動車とは別に、ガソリンエンジンとモーターの両方を使って走る自動車も年々増加しており、しかもその数は47万台(2015年)にのぼっています。その自動車のことを何といいますか。ただし、自動車メーカーごとの商品名ではなく、一般的な名前を答えなさい。\n2 下線部(2)について、石油製品(ガソリンや軽油など)を生産する化学工業に関する説明として、アからオの中から正しいものをすべて選び記号で答えなさい。\nア 日本では、化学工業がさかんな工業地域として瀬戸内工業地域や京葉工業地域があげられる。\nイ 製油所では、原油にふくれる物質が蒸発する温度のちがいを利用して石油製品を生産している。\nウ 日本では、石油は燃料としてよりも工業製品の原料として多く使われている。\nエ 石油製品の1つであるナフサは、プラスチックや合成ゴム、合成せんいなどの原料にもなる。\nオ 石油製品のナフサはさまざまな産業に使われ、土台となっているので「産業の米」といわれる。",
@@ -2512,7 +2631,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "ハイブリッドカー",
         "answerDisplay": "ハイブリッドカー",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「ハイブリッドカー」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2562,7 +2683,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "けんたさん",
         "answerDisplay": "けんたさん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「けんたさん」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2580,7 +2703,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "参政権",
         "answerDisplay": "参政権",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「参政権」が含まれていること。"
+        ]
       },
       {
         "label": "4",
@@ -2768,7 +2893,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "けいこさん、次郎さん、なおこさん",
         "answerDisplay": "けいこさん、次郎さん、なおこさん",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「けいこさん、次郎さん、なおこさん」が含まれていること。"
+        ]
       },
       {
         "label": "2",
@@ -2776,7 +2903,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "フード・マイレージ",
         "answerDisplay": "フード・マイレージ",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「フード・マイレージ」が含まれていること。"
+        ]
       },
       {
         "label": "3",
@@ -2817,7 +2946,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "㋒",
         "answerDisplay": "㋒",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「㋒」が含まれていること。"
+        ]
       }
     ],
     "explanation": {
@@ -2979,7 +3110,9 @@ window.SOCIAL_QUESTIONS = [
         "type": "text",
         "answer": "百姓（農民）／一揆／年貢を確実に納めさせること",
         "answerDisplay": "百姓（農民）／一揆／年貢を確実に納めさせること",
-        "rubric": []
+        "rubric": [
+          "正解の要素：「百姓（農民）／一揆／年貢を確実に納めさせること」が含まれていること。"
+        ]
       },
       {
         "label": "4",
@@ -3010,8 +3143,8 @@ window.SOCIAL_QUESTIONS = [
     "id": "s060",
     "pairId": "",
     "isSimilar": false,
-    "category": "地理",
-    "subCategory": "地理",
+    "category": "工業",
+    "subCategory": "工業",
     "source": "スクリーンショット 2026-12-18 194719.png",
     "title": "白峰村のようす、寺井町の工業のようす",
     "body": "次の資料をみて、あとの1、2、3の問いに答えなさい。\n資料1 白峰村のようす\n資料2 寺井町の工業のようす\n1 白峰村と寺井町は、ともに石川県にありますが、石川県の降水量のようすを示すものとして、正しいグラフを次のアからウから1つ選び、記号で答えなさい。\n2 資料1を正しく読み取っているものを次のアからエのなかから1つ選び、記号で答えなさい。\nア しいたけづくりは、主に、雪の降らない時期に行われている。\nイ 民宿がいちばんにぎわうのは冬である。\nウ 夏に白峰村を訪れる人は、主に海水浴が目的といえる。\nエ 冬の時期、白峰村の人ははたらくことが出来ないといえる。\n3 資料2からわかることを、九谷焼などの言葉を必ず使って、説明しなさい。",

@@ -1958,7 +1958,11 @@
 <script src="img_japanese.js"></script>
 <script src="img_math.js"></script>
 <script src="img_science.js"></script>
+<script src="img_science_plant.js" onerror="console.log('Optional science plant images')"></script>
 <script src="img_social.js"></script>
+<script src="img_social_chiri2.js" onerror="console.log('Optional chiri2 images')"></script>
+<script src="img_social_civics2.js" onerror="console.log('Optional civics2 images')"></script>
+<script src="img_social_history2.js" onerror="console.log('Optional history2 images')"></script>
 
 <script src="data_japanese.js"></script>
 <script src="data_japanese_drill.js" onerror="console.log('Optional drill cartridge')"></script>
@@ -1967,8 +1971,12 @@
 <script src="data_japanese_bushu.js" onerror="console.log('Optional bushu ext')"></script>
 <script src="data_math.js"></script>
 <script src="data_science.js"></script>
-<script src="data_extra1.js" onerror="console.log('Optional science extra')"></script>
+<script src="data_science_plant.js" onerror="console.log('Optional science plant')"></script>
 <script src="data_social.js"></script>
+<script src="data_social_industry.js" onerror="console.log('Optional social industry')"></script>
+<script src="data_social_chiri2.js" onerror="console.log('Optional social chiri2')"></script>
+<script src="data_social_civics2.js" onerror="console.log('Optional social civics2')"></script>
+<script src="data_social_history2.js" onerror="console.log('Optional social history2')"></script>
 
 <script>
 // ==========================================
@@ -2020,7 +2028,11 @@ const SUBJECT_CONFIG = {
       { key: "ALL", label: "すべて" },
       { key: "地理", label: "① 地理" },
       { key: "歴史", label: "② 歴史" },
-      { key: "公民", label: "③ 公民" }
+      { key: "公民", label: "③ 公民" },
+      { key: "工業", label: "④ 工業" },
+      { key: "地理②", label: "⑤ 地理②" },
+      { key: "公民②", label: "⑥ 公民②" },
+      { key: "歴史②", label: "⑦ 歴史②" }
     ]
   }
 };
@@ -2032,13 +2044,74 @@ function isUnregistered(sq) {
   return blank(sq.answer) && blank(sq.answerDisplay);
 }
 
+// SVGファイルパスをPNG base64に変換（AI採点用）
+async function svgUrlToPngPart(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const svgText = await res.text();
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const blobUrl = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = blobUrl;
+      });
+      const vbMatch = /viewBox\s*=\s*["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["']/i.exec(svgText);
+      const baseW = vbMatch ? parseFloat(vbMatch[1]) : (img.naturalWidth || 640);
+      const baseH = vbMatch ? parseFloat(vbMatch[2]) : (img.naturalHeight || 360);
+      const scale = Math.min(2, Math.max(1, 960 / Math.max(baseW, baseH)));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(baseW * scale));
+      c.height = Math.max(1, Math.round(baseH * scale));
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL("image/png");
+      const m = /^data:([^;,]+);base64,(.*)$/.exec(dataUrl);
+      return m ? { inlineData: { mimeType: m[1], data: m[2] } } : null;
+    } finally {
+      URL.revokeObjectURL(blobUrl);
+    }
+  } catch (e) {
+    return null;
+  }
+}
+
 // 問題の図をAIに渡す形式に変換
-function questionImageParts(q) {
-  const keys = [...new Set([...(q.problemImgIds || []), ...(q.extraImgIds || []), q.problemImgId, q.imgId])].filter(k => k && ALL_IMAGES[k]);
-  return keys.map(k => {
-    const m = /^data:([^;,]+);base64,(.*)$/.exec(ALL_IMAGES[k]);
+async function urlToInlineDataPart(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const dataUrl = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+    const m = /^data:([^;,]+);base64,(.*)$/.exec(String(dataUrl));
     return m ? { inlineData: { mimeType: m[1], data: m[2] } } : null;
-  }).filter(Boolean);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function questionImageParts(q) {
+  const keys = [...new Set([...(q.problemImgIds || []), ...(q.extraImgIds || []), q.problemImgId, q.imgId])].filter(k => k && ALL_IMAGES[k]);
+  const parts = await Promise.all(keys.map(async (k) => {
+    const src = ALL_IMAGES[k];
+    if (typeof src !== "string") return null;
+    const m = /^data:([^;,]+);base64,(.*)$/.exec(src);
+    if (m) return { inlineData: { mimeType: m[1], data: m[2] } };
+    if (/\.svg(\?.*)?$/i.test(src)) return await svgUrlToPngPart(src);
+    if (/\.(png|jpe?g|webp)(\?.*)?$/i.test(src)) return await urlToInlineDataPart(src);
+    return null;
+  }));
+  return parts.filter(Boolean);
 }
 
 function normalizeQuestion(q, subject) {
@@ -2071,17 +2144,28 @@ const DATA_BY_SUBJECT = {
   math: (window.MATH_QUESTIONS || []).map(q => normalizeQuestion(q, "math")),
   science: [
     ...(window.SCIENCE_QUESTIONS || []),
-    ...(window.SCIENCE_EXTRA || [])
+    ...(window.SCIENCE_EXTRA || []),
+    ...(window.SCIENCE_PLANT_QUESTIONS || [])
   ].map(q => normalizeQuestion(q, "science")),
-  social: (window.SOCIAL_QUESTIONS || []).map(q => normalizeQuestion(q, "social"))
+  social: [
+    ...(window.SOCIAL_QUESTIONS || []),
+    ...(window.SOCIAL_INDUSTRY_QUESTIONS || []),
+    ...(window.SOCIAL_CHIRI2_QUESTIONS || []),
+    ...(window.SOCIAL_CIVICS2_QUESTIONS || []),
+    ...(window.SOCIAL_HISTORY2_QUESTIONS || [])
+  ].map(q => normalizeQuestion(q, "social"))
 };
 
 const ALL_IMAGES = {
   ...(window.JAPANESE_IMAGES || {}),
   ...(window.MATH_IMAGES || {}),
   ...(window.SCIENCE_IMAGES || {}),
+  ...(window.SCIENCE_PLANT_IMAGES || {}),
   ...(window.SOCIAL_IMAGES || {}),
-  ...(window.IMG_SOCIAL || {})
+  ...(window.IMG_SOCIAL || {}),
+  ...(window.SOCIAL_CHIRI2_IMAGES || {}),
+  ...(window.SOCIAL_CIVICS2_IMAGES || {}),
+  ...(window.SOCIAL_HISTORY2_IMAGES || {})
 };
 
 // ==========================================
@@ -3944,16 +4028,15 @@ async function askAiGrade() {
 1. 【厳守】画像に実際に描かれていない文字・図・式・ミスを推測や想像で言及しないこと。${hasAnyImg ? "添付画像に実際に書いてあることだけを読み取り、読めない部分は「判別できません」と正直に伝えること。" : "今回は手書き画像の添付はありません。テキスト/選択解答だけで判定し、手書きメモについては絶対に言及しないこと。"}
 2. テキスト/選択解答も画像も空欄なら、誤答として決めつけず「未回答のため基本の考え方だけ説明する」と伝えること。
 3. 簡潔でテンポよく、次の内容を含めて説明してください：
-   - 最初に結論（合っている点・惜しい点・未回答の場合は考え方）
-   - 罠のネタばらし（なぜ間違えやすいか）
-   - なるほど原理（考え方・解き方）
-   - 関連知識・類題突破の鉄則
+${q.aiFeedback3Points
+  ? `   - 【良かった点】生徒の答えの中で合っている要素や着眼点（未回答なら「まだ未回答なので基本から確認」と記載）\n   - 【もう1歩の点】採点基準（必須因果・減点ポイント）と照らして足りない点やズレ\n   - 【1行の原理原則】初見問題でもそのまま使える核心の1行`
+  : `   - 最初に結論（合っている点・惜しい点・未回答の場合は考え方）\n   - 罠のネタばらし（なぜ間違えやすいか）\n   - なるほど原理（考え方・解き方）\n   - 関連知識・類題突破の鉄則`}
 4. 回答の一番最後の行に、システム判定用のタグを1つだけ必ず付けてください：
    - 正解または十分合格レベルなら：[AI_JUDGE:CORRECT]
    - 不正解・未回答・未到達なら：[AI_JUDGE:WRONG]`;
 
     const parts = [{ text: prompt }];
-    const figs = questionImageParts(q);
+    const figs = await questionImageParts(q);
     if (figs.length) {
       parts.push({ text: `次の${figs.length}枚は問題の図です（生徒の答案ではありません）。` }, ...figs);
       parts.push({ text: "図はここまでです。この後に画像があれば、それが生徒の手書き答案です。" });
@@ -4072,7 +4155,7 @@ ${lastAiGradeText ? `【参考：直前の採点コメント】${lastAiGradeText
       parts: [{ text: m.text }]
     }));
 
-    const figs = questionImageParts(q);
+    const figs = await questionImageParts(q);
     if (figs.length && contents.length) {
       contents[0] = { ...contents[0], parts: [{ text: "（参考：問題の図）" }, ...figs, ...contents[0].parts] };
     }
