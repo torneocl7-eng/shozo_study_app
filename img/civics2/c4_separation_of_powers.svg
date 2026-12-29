@@ -1,0 +1,55 @@
+<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c4B" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+          <marker id="c4R" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+          <marker id="c4A" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8C5A1E"/></marker>
+        </defs>
+        <rect width="760" height="364" fill="#FFFFFF"/>
+
+        <!-- Citizen arrows drawn behind labels/boxes -->
+        <line x1="380" y1="288" x2="380" y2="96" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+        <line x1="226" y1="288" x2="156" y2="253" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+        <line x1="534" y1="288" x2="604" y2="253" stroke="#8C5A1E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4A)"/>
+
+        <!-- Top: 国会 -->
+        <rect x="290" y="24" width="180" height="68" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="2"/>
+        <text x="380" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">国会（立法権）</text>
+        <text x="380" y="72" text-anchor="middle" font-size="10" fill="#5F666D">法律・予算・条約の承認</text>
+
+        <!-- Left: 内閣 -->
+        <rect x="44" y="182" width="180" height="68" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="2"/>
+        <text x="134" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#2E6F40">内閣（行政権）</text>
+        <text x="134" y="230" text-anchor="middle" font-size="10" fill="#5F666D">法律の執行・予算作成</text>
+
+        <!-- Right: 裁判所 -->
+        <rect x="536" y="182" width="180" height="68" rx="12" fill="#FAF1F1" stroke="#A63A3A" stroke-width="2"/>
+        <text x="626" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#A63A3A">裁判所（司法権）</text>
+        <text x="626" y="230" text-anchor="middle" font-size="10" fill="#5F666D">法にもとづく裁判・違憲審査</text>
+
+        <!-- Bidirectional arrows: 国会 <-> 内閣 -->
+        <path d="M290,74 L172,178" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <path d="M196,182 L314,82" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="78" y="96" width="144" height="40" rx="6" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="150" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">首相指名・内閣不信任</text>
+        <text x="150" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">衆議院の解散</text>
+
+        <!-- Bidirectional arrows: 国会 <-> 裁判所 -->
+        <path d="M470,74 L588,178" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <path d="M564,182 L446,82" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="538" y="96" width="148" height="40" rx="6" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="612" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">弾劾裁判所の設置</text>
+        <text x="612" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">違憲審査権（法律）</text>
+
+        <!-- Bidirectional arrows: 内閣 <-> 裁判所 -->
+        <line x1="226" y1="208" x2="532" y2="208" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c4B)"/>
+        <line x1="534" y1="228" x2="228" y2="228" stroke="#A63A3A" stroke-width="2.2" marker-end="url(#c4R)"/>
+        <rect x="292" y="182" width="176" height="22" rx="5" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="380" y="197" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2B4C7E">最高裁長官の指名・裁判官任命</text>
+        <rect x="292" y="233" width="176" height="22" rx="5" fill="#FFFFFF" stroke="#E2E0D8"/>
+        <text x="380" y="248" text-anchor="middle" font-size="9.4" font-weight="700" fill="#A63A3A">違憲審査権（命令・処分）</text>
+
+        <!-- Bottom: 国民 -->
+        <rect x="176" y="288" width="408" height="58" rx="12" fill="#FAF0E1" stroke="#B45309" stroke-width="2"/>
+        <text x="380" y="313" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8C5A1E">国民（主権者：全体を見張る最終ブレーキ）</text>
+        <text x="380" y="332" text-anchor="middle" font-size="10" fill="#1F2328">選挙（国会）　／　世論・請願（内閣）　／　最高裁裁判官の国民審査（裁判所）</text>
+      </svg>

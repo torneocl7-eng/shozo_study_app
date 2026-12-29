@@ -1,0 +1,26 @@
+<svg viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="480" height="290" fill="#FFFFFF"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(2) 暖流・寒流の性質比較（3指標）</text>
+  <rect x="24" y="42" width="432" height="32" rx="6" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="90" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">比較項目</text>
+  <text x="220" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#A63A3A">暖流（黒潮・対馬）</text>
+  <text x="372" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">寒流（親潮・リマン）</text>
+  <rect x="24" y="84" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">水温</text>
+  <rect x="154" y="99" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.82"/>
+  <text x="220" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">高い（蒸発大）</text>
+  <rect x="304" y="99" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.35"/>
+  <text x="372" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">低い（冷たく霧発生）</text>
+  <rect x="24" y="148" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">栄養塩（肥料）</text>
+  <rect x="154" y="163" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.28"/>
+  <text x="220" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">少なめ（澄んでいる）</text>
+  <rect x="304" y="163" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.86"/>
+  <text x="372" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">非常に豊富</text>
+  <rect x="24" y="212" width="432" height="54" rx="8" fill="#FDFCF9" stroke="#ECEAE3"/>
+  <text x="90" y="243" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">溶存酸素</text>
+  <rect x="154" y="227" width="132" height="24" rx="5" fill="#A63A3A" fill-opacity="0.28"/>
+  <text x="220" y="243" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">少なめ</text>
+  <rect x="304" y="227" width="136" height="24" rx="5" fill="#2B4C7E" fill-opacity="0.86"/>
+  <text x="372" y="243" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">豊富（低温ほど溶ける）</text>
+</svg>

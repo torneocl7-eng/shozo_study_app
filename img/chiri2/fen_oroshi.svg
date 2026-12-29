@@ -1,0 +1,31 @@
+<svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="arrO1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+    <marker id="arrO2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8C5A1E"/></marker>
+  </defs>
+  <rect width="560" height="290" fill="#FFFFFF"/>
+  <text x="280" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">おろし風・からっ風（なぜ関東の冬はカラカラか）</text>
+  <polygon points="36,224 148,224 236,102 276,102 362,224 524,224 524,256 36,256" fill="#E9E5D8" stroke="#8C8778" stroke-width="1.5"/>
+  <text x="256" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">三国・関東山地</text>
+  <text x="444" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#5F666D">関東平野（冬＝晴天・乾燥）</text>
+  <text x="90" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">日本海側（雪）</text>
+  <path d="M126,120 a18,18 0 0,1 32,-8 a20,20 0 0,1 36,2 a16,16 0 0,1 18,18 z" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+  <circle cx="148" cy="144" r="3" fill="#2B4C7E"/><circle cx="166" cy="156" r="3" fill="#2B4C7E"/>
+  <circle cx="184" cy="142" r="3" fill="#2B4C7E"/><circle cx="158" cy="172" r="3" fill="#2B4C7E"/>
+  <path d="M44,196 L112,194 Q158,176 226,92" fill="none" stroke="#2B4C7E" stroke-width="3.5" marker-end="url(#arrO1)"/>
+  <path d="M286,92 Q350,164 402,192 L506,192" fill="none" stroke="#8C5A1E" stroke-width="3.5" stroke-dasharray="7 4" marker-end="url(#arrO2)"/>
+  <rect x="26" y="42" width="176" height="44" rx="8" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="114" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">① 日本海側で水分を放出</text>
+  <text x="114" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">北西季節風が大雪を降らす</text>
+  <rect x="218" y="42" width="136" height="44" rx="8" fill="#FAF0E1" stroke="#D9A76A"/>
+  <text x="286" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C5A1E">② 山越え下降で昇温</text>
+  <text x="286" y="74" text-anchor="middle" font-size="9.5" fill="#1F2328">飽和水蒸気量が増え湿度急降下</text>
+  <rect x="368" y="42" width="168" height="44" rx="8" fill="#FFFFFF" stroke="#CBC8BE"/>
+  <text x="452" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">③ 赤城おろし・筑波おろし</text>
+  <text x="452" y="74" text-anchor="middle" font-size="9.5" fill="#5F666D">乾いた強風（からっ風）</text>
+  <rect x="368" y="114" width="166" height="58" rx="8" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="451" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">暮らし・農業の注意点と工夫</text>
+  <text x="451" y="146" text-anchor="middle" font-size="9.2" fill="#5F666D">・火災注意・屋敷林（防風林）</text>
+  <text x="451" y="160" text-anchor="middle" font-size="9.2" fill="#5F666D">・干し芋／こんにゃく乾燥に利用</text>
+  <text x="280" y="278" text-anchor="middle" font-size="10" fill="#5F666D">水分量が同じでも「気温が上がる→相対湿度が下がる」のが乾燥のメカニズム。</text>
+</svg>

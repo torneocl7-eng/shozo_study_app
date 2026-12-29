@@ -1,0 +1,52 @@
+<svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="gIn" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+    <marker id="gOut" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+    <marker id="rOut" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+    <marker id="rIn" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8C5A1E"/></marker>
+  </defs>
+  <rect width="680" height="280" fill="#FFFFFF"/>
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">昼と夜の気体の出入り（光合成と呼吸のバランス）</text>
+
+  <!-- Left panel: 昼 -->
+  <rect x="20" y="42" width="310" height="202" rx="12" fill="#FFFDF5" stroke="#E5D5A8" stroke-width="1.5"/>
+  <circle cx="58" cy="72" r="14" fill="#F59E0B"/>
+  <text x="175" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8C5A1E">昼（日光あり）</text>
+  <!-- Plant silhouette -->
+  <line x1="175" y1="218" x2="175" y2="122" stroke="#2E6F40" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="145" cy="148" rx="28" ry="12" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(-22 145 148)"/>
+  <ellipse cx="205" cy="148" rx="28" ry="12" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(22 205 148)"/>
+  <ellipse cx="148" cy="182" rx="24" ry="10" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(-12 148 182)"/>
+  <ellipse cx="202" cy="182" rx="24" ry="10" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(12 202 182)"/>
+  <!-- Photosynthesis (LARGE solid arrows) -->
+  <line x1="36" y1="128" x2="114" y2="138" stroke="#2E6F40" stroke-width="4.5" marker-end="url(#gIn)"/>
+  <text x="74" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2E6F40">CO₂（大）</text>
+  <line x1="236" y1="138" x2="314" y2="128" stroke="#2B4C7E" stroke-width="4.5" marker-end="url(#gOut)"/>
+  <text x="276" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">O₂（大）</text>
+  <!-- Respiration (SMALL dashed arrows) -->
+  <line x1="42" y1="194" x2="114" y2="188" stroke="#8C5A1E" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#rIn)"/>
+  <text x="76" y="210" text-anchor="middle" font-size="9.5" fill="#8C5A1E">O₂（小）</text>
+  <line x1="236" y1="188" x2="308" y2="194" stroke="#A63A3A" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#rOut)"/>
+  <text x="274" y="210" text-anchor="middle" font-size="9.5" fill="#A63A3A">CO₂（小）</text>
+  <text x="175" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#2E6F40">実線＝光合成 ／ 点線＝呼吸</text>
+
+  <!-- Right panel: 夜 -->
+  <rect x="350" y="42" width="310" height="202" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Crescent moon -->
+  <path d="M388,59 a13,13 0 1,0 10,20 a10,10 0 1,1 -10,-20 z" fill="#475569"/>
+  <text x="505" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">夜（日光なし）</text>
+  <!-- Plant silhouette -->
+  <line x1="505" y1="218" x2="505" y2="122" stroke="#2E6F40" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="475" cy="148" rx="28" ry="12" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(-22 475 148)"/>
+  <ellipse cx="535" cy="148" rx="28" ry="12" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(22 535 148)"/>
+  <ellipse cx="478" cy="182" rx="24" ry="10" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(-12 478 182)"/>
+  <ellipse cx="532" cy="182" rx="24" ry="10" fill="#6BBF73" stroke="#2E6F40" stroke-width="1.5" transform="rotate(12 532 182)"/>
+  <!-- Respiration ONLY -->
+  <line x1="372" y1="168" x2="444" y2="162" stroke="#8C5A1E" stroke-width="2.6" stroke-dasharray="4 3" marker-end="url(#rIn)"/>
+  <text x="406" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C5A1E">O₂ 吸収</text>
+  <line x1="566" y1="162" x2="638" y2="168" stroke="#A63A3A" stroke-width="2.6" stroke-dasharray="4 3" marker-end="url(#rOut)"/>
+  <text x="604" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">CO₂ 放出</text>
+  <text x="505" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">呼吸のみ（光合成はストップ）</text>
+
+  <text x="340" y="266" text-anchor="middle" font-size="10" fill="#5F666D">※植物は24時間ずっと呼吸をしており、昼は「光合成と呼吸の差し引き」が外に見える。</text>
+</svg>

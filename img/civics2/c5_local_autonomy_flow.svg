@@ -1,0 +1,44 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c5B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+        </defs>
+        <rect width="760" height="220" fill="#FFFFFF"/>
+
+        <!-- Step 1: 住民 -->
+        <rect x="24" y="64" width="128" height="90" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.8"/>
+        <text x="88" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">住民</text>
+        <text x="88" y="120" text-anchor="middle" font-size="9.5" fill="#5F666D">有権者が</text>
+        <text x="88" y="135" text-anchor="middle" font-size="9.5" fill="#5F666D">署名を集める</text>
+
+        <!-- Arrows to Step 2 -->
+        <line x1="152" y1="90" x2="212" y2="62" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+        <line x1="152" y1="128" x2="212" y2="152" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+
+        <!-- Step 2: 署名数 -->
+        <rect x="216" y="28" width="234" height="68" rx="10" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.5"/>
+        <text x="333" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">有権者の 1/50 以上の署名</text>
+        <text x="333" y="70" text-anchor="middle" font-size="10" fill="#1F2328">① 条例の制定・改廃（ルール作り）</text>
+        <text x="333" y="85" text-anchor="middle" font-size="10" fill="#1F2328">② 事務の監査請求（お金のチェック）</text>
+
+        <rect x="216" y="118" width="234" height="72" rx="10" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.5"/>
+        <text x="333" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">有権者の 1/3 以上の署名</text>
+        <text x="333" y="159" text-anchor="middle" font-size="10" fill="#1F2328">③ 議会の解散請求</text>
+        <text x="333" y="174" text-anchor="middle" font-size="10" fill="#1F2328">④ 首長・議員の解職（リコール）</text>
+
+        <!-- Arrows to Step 3 -->
+        <line x1="450" y1="62" x2="508" y2="62" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+        <line x1="450" y1="154" x2="508" y2="154" stroke="#2B4C7E" stroke-width="2.2" marker-end="url(#c5B)"/>
+
+        <!-- Step 3: 提出先 -->
+        <rect x="512" y="28" width="224" height="68" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="624" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">提出先（1/50）</text>
+        <text x="624" y="70" text-anchor="middle" font-size="10" fill="#5F666D">① → 首長（議会へ付議）</text>
+        <text x="624" y="85" text-anchor="middle" font-size="10" fill="#5F666D">② → 監査委員</text>
+
+        <rect x="512" y="118" width="224" height="72" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="624" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">提出先（1/3）</text>
+        <text x="624" y="159" text-anchor="middle" font-size="10" fill="#5F666D">③④ → 選挙管理委員会</text>
+        <text x="624" y="176" text-anchor="middle" font-size="9.5" fill="#8C5A1E">→ 住民投票で過半数が賛成で成立</text>
+
+        <text x="380" y="209" text-anchor="middle" font-size="9.6" fill="#5F666D">覚え方：ルール・監査は軽めの「1/50」、人をやめさせる・解散は重いので「1/3」！</text>
+      </svg>
