@@ -1,0 +1,45 @@
+<svg viewBox="0 0 580 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="280" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問1：絡まった回路（問題図）</text>
+
+  <!-- Battery on left -->
+  <line x1="68" y1="68" x2="68" y2="128" stroke="#1F2328" stroke-width="2.5"/>
+  <line x1="50" y1="128" x2="86" y2="128" stroke="#1F2328" stroke-width="3.5"/>
+  <line x1="58" y1="142" x2="78" y2="142" stroke="#1F2328" stroke-width="5.5"/>
+  <text x="40" y="132" text-anchor="end" font-size="11" font-weight="700" fill="#A63A3A">＋</text>
+  <text x="40" y="146" text-anchor="end" font-size="11" font-weight="700" fill="#2B4C7E">－</text>
+  <line x1="68" y1="142" x2="68" y2="218" stroke="#1F2328" stroke-width="2.5"/>
+
+  <!-- Top & bottom wires -->
+  <line x1="68" y1="68" x2="156" y2="68" stroke="#1F2328" stroke-width="2.5"/>
+  <line x1="68" y1="218" x2="508" y2="218" stroke="#1F2328" stroke-width="2.5"/>
+
+  <!-- Node P -->
+  <circle cx="156" cy="68" r="4.5" fill="#1F2328"/>
+  <text x="156" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">P</text>
+
+  <!-- Tangled crossover paths from P to A and B -->
+  <path d="M156,68 L216,68 L286,168 L334,168" fill="none" stroke="#1F2328" stroke-width="2.5"/>
+  <path d="M156,68 L156,168 L236,168 L266,112 L334,112" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M156,68 L156,168 L236,168 L266,112 L334,112" fill="none" stroke="#1F2328" stroke-width="2.5"/>
+
+  <!-- Bulbs B (upper) and A (lower) -->
+  <circle cx="334" cy="112" r="18" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="334" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">B</text>
+  <circle cx="334" cy="168" r="18" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="334" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">A</text>
+
+  <!-- Merge at Q -->
+  <path d="M352,112 L404,112 L404,168" fill="none" stroke="#1F2328" stroke-width="2.5"/>
+  <line x1="352" y1="168" x2="404" y2="168" stroke="#1F2328" stroke-width="2.5"/>
+  <circle cx="404" cy="140" r="4.5" fill="#1F2328"/>
+  <text x="392" y="144" text-anchor="end" font-size="10.5" font-weight="700" fill="#2B4C7E">Q</text>
+
+  <!-- Series Bulb C after Q -->
+  <line x1="404" y1="140" x2="508" y2="140" stroke="#1F2328" stroke-width="2.5"/>
+  <circle cx="456" cy="140" r="18" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="456" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">C</text>
+  <line x1="508" y1="140" x2="508" y2="218" stroke="#1F2328" stroke-width="2.5"/>
+
+  <text x="290" y="256" text-anchor="middle" font-size="10" fill="#5F666D">※立体交差している箇所はつながっていない。●は分岐点（P）・合流点（Q）。</text>
+</svg>

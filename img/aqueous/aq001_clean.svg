@@ -1,0 +1,31 @@
+<svg viewBox="0 0 580 236" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="236" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：酸性・中性・アルカリ性の3列対応表</text>
+
+  <!-- 3 columns -->
+  <rect x="28" y="46" width="166" height="162" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="111" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A63A3A">酸性（例：液A）</text>
+  <text x="111" y="100" text-anchor="middle" font-size="10.5" fill="#1F2328">青色リトマス → 赤</text>
+  <text x="111" y="124" text-anchor="middle" font-size="10.5" fill="#5F666D">赤色リトマス → 変化なし</text>
+  <rect x="66" y="142" width="90" height="24" rx="5" fill="#FEF08A" stroke="#D97706"/>
+  <text x="111" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">BTB：黄色</text>
+  <text x="111" y="190" text-anchor="middle" font-size="9.5" fill="#5F666D">代表：塩酸・炭酸水</text>
+
+  <rect x="207" y="46" width="166" height="162" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="290" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6F40">中性（例：液B）</text>
+  <text x="290" y="100" text-anchor="middle" font-size="10.5" fill="#5F666D">青色リトマス → 変化なし</text>
+  <text x="290" y="124" text-anchor="middle" font-size="10.5" fill="#5F666D">赤色リトマス → 変化なし</text>
+  <rect x="245" y="142" width="90" height="24" rx="5" fill="#86EFAC" stroke="#2E6F40"/>
+  <text x="290" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532D">BTB：緑色</text>
+  <text x="290" y="190" text-anchor="middle" font-size="9.5" fill="#5F666D">代表：水・食塩水</text>
+
+  <rect x="386" y="46" width="166" height="162" rx="10" fill="#EEF2F7" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="469" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B4C7E">アルカリ性（例：液C）</text>
+  <text x="469" y="100" text-anchor="middle" font-size="10.5" fill="#5F666D">青色リトマス → 変化なし</text>
+  <text x="469" y="124" text-anchor="middle" font-size="10.5" fill="#1F2328">赤色リトマス → 青</text>
+  <rect x="424" y="142" width="90" height="24" rx="5" fill="#93C5FD" stroke="#2B4C7E"/>
+  <text x="469" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">BTB：青色</text>
+  <text x="469" y="190" text-anchor="middle" font-size="9.5" fill="#5F666D">代表：石灰水・NaOH</text>
+
+  <text x="290" y="226" text-anchor="middle" font-size="9.6" fill="#5F666D">赤＝酸性側、緑＝中性基準、青＝アルカリ性側（リトマス紙の変化とBTBをセットで固定）。</text>
+</svg>

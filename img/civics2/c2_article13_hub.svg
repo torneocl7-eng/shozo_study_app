@@ -1,0 +1,73 @@
+<svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c2Green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+          <marker id="c2Blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+        </defs>
+        <rect width="760" height="286" fill="#FFFFFF"/>
+
+        <!-- Step headers -->
+        <text x="108" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#5F666D">① 時代変化（想定外）</text>
+        <text x="298" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2E6F40">② 憲法のハブ条文</text>
+        <text x="488" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">③ 新しい人権（枝）</text>
+        <text x="668" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">④ 具体化した法律</text>
+
+        <!-- Left: 1946 -->
+        <rect x="20" y="64" width="176" height="158" rx="12" fill="#F7F6F2" stroke="#CBC8BE" stroke-width="1.5"/>
+        <text x="108" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">1946年 憲法制定</text>
+        <text x="108" y="114" text-anchor="middle" font-size="10" fill="#5F666D">当時は想定外だった変化：</text>
+        <text x="108" y="138" text-anchor="middle" font-size="10.2" fill="#1F2328">・公害・環境破壊</text>
+        <text x="108" y="158" text-anchor="middle" font-size="10.2" fill="#1F2328">・スマホ・SNS・カメラ</text>
+        <text x="108" y="178" text-anchor="middle" font-size="10.2" fill="#1F2328">・行政の大量データ</text>
+        <text x="108" y="198" text-anchor="middle" font-size="10.2" fill="#1F2328">・医療・生き方の多様化</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="196" y1="143" x2="226" y2="143" stroke="#2E6F40" stroke-width="2.8" marker-end="url(#c2Green)"/>
+
+        <!-- Hub: Article 13 -->
+        <rect x="230" y="90" width="136" height="106" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="2.2"/>
+        <text x="298" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">憲法 第13条</text>
+        <text x="298" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">幸福追求権</text>
+        <text x="298" y="168" text-anchor="middle" font-size="9.5" fill="#5F666D">新しい問題を受け止める</text>
+        <text x="298" y="182" text-anchor="middle" font-size="9.5" fill="#5F666D">中心ハブ</text>
+
+        <!-- Branches to right (4 rows) -->
+        <path d="M366,112 L404,68" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,132 L404,118" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,154 L404,168" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+        <path d="M366,174 L404,218" stroke="#2B4C7E" stroke-width="2" marker-end="url(#c2Blue)"/>
+
+        <!-- 4 New Rights -->
+        <rect x="408" y="48" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">環境権（日照権含む）</text>
+
+        <rect x="408" y="98" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">プライバシー・肖像権</text>
+
+        <rect x="408" y="148" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">知る権利</text>
+
+        <rect x="408" y="198" width="160" height="40" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+        <text x="488" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">自己決定権</text>
+
+        <!-- Arrows to laws -->
+        <line x1="568" y1="68" x2="594" y2="68" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="118" x2="594" y2="118" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="168" x2="594" y2="168" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+        <line x1="568" y1="218" x2="594" y2="218" stroke="#5F666D" stroke-width="1.8" marker-end="url(#c2Blue)"/>
+
+        <!-- Laws -->
+        <rect x="598" y="48" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="72" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">環境基本法</text>
+
+        <rect x="598" y="98" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="122" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">個人情報保護法</text>
+
+        <rect x="598" y="148" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="172" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1F2328">情報公開法</text>
+
+        <rect x="598" y="198" width="142" height="40" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+        <text x="669" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">インフォームド・</text>
+        <text x="669" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">コンセント等</text>
+
+        <text x="380" y="268" text-anchor="middle" font-size="10" fill="#5F666D">憲法そのものを毎回書き換える前に、第13条を根拠として法律やルールで権利を具体化していく。</text>
+      </svg>

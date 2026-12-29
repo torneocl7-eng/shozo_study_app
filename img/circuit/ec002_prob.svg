@@ -1,0 +1,49 @@
+<svg viewBox="0 0 580 278" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="278" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問2：多段バイパスとスイッチ（問題図）</text>
+
+  <!-- Main loop -->
+  <rect x="74" y="72" width="432" height="156" fill="none" stroke="#1F2328" stroke-width="2.5"/>
+
+  <!-- Battery on left -->
+  <rect x="58" y="136" width="32" height="28" fill="#FFFFFF"/>
+  <line x1="56" y1="144" x2="92" y2="144" stroke="#1F2328" stroke-width="3.5"/>
+  <line x1="64" y1="158" x2="84" y2="158" stroke="#1F2328" stroke-width="5.5"/>
+  <text x="46" y="148" text-anchor="end" font-size="10.5" font-weight="700" fill="#A63A3A">＋</text>
+  <text x="46" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="#2B4C7E">－</text>
+
+  <!-- Switch S1 (main) -->
+  <rect x="114" y="58" width="50" height="28" fill="#FFFFFF"/>
+  <circle cx="120" cy="72" r="4" fill="#1F2328"/>
+  <circle cx="158" cy="72" r="4" fill="#1F2328"/>
+  <line x1="120" y1="72" x2="152" y2="54" stroke="#1F2328" stroke-width="2.5"/>
+  <text x="139" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">S1</text>
+
+  <!-- Bulb A & B -->
+  <circle cx="244" cy="72" r="20" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="244" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">A</text>
+  <circle cx="388" cy="72" r="20" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="388" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">B</text>
+
+  <!-- S2: Bypass around Bulb A -->
+  <path d="M194,72 L194,132 L294,132 L294,72" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+  <circle cx="194" cy="72" r="4" fill="#1F2328"/>
+  <circle cx="294" cy="72" r="4" fill="#1F2328"/>
+  <rect x="218" y="118" width="52" height="26" fill="#FFFFFF"/>
+  <circle cx="224" cy="132" r="4" fill="#1F2328"/>
+  <circle cx="264" cy="132" r="4" fill="#1F2328"/>
+  <line x1="224" y1="132" x2="256" y2="114" stroke="#A63A3A" stroke-width="2.4"/>
+  <text x="244" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">S2（Aバイパス）</text>
+
+  <!-- S3: Bypass around BOTH A and B (total short) -->
+  <path d="M174,72 L174,186 L456,186 L456,72" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+  <circle cx="174" cy="72" r="4" fill="#1F2328"/>
+  <circle cx="456" cy="72" r="4" fill="#1F2328"/>
+  <rect x="290" y="172" width="54" height="26" fill="#FFFFFF"/>
+  <circle cx="296" cy="186" r="4" fill="#1F2328"/>
+  <circle cx="338" cy="186" r="4" fill="#1F2328"/>
+  <line x1="296" y1="186" x2="330" y2="168" stroke="#A63A3A" stroke-width="2.4"/>
+  <text x="317" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">S3（A・B全体バイパス）</text>
+
+  <text x="290" y="256" text-anchor="middle" font-size="10" fill="#5F666D">S1＝主スイッチ ／ S2＝Aをまたぐバイパス ／ S3＝A・Bまとめてまたぐバイパス</text>
+</svg>

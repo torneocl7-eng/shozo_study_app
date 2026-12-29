@@ -1,0 +1,36 @@
+<svg viewBox="0 0 580 240" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="w3nB" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+    <marker id="w3nR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="580" height="240" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">水位ポンプモデル：4台の上り／下りポンプの差し引き</text>
+
+  <line x1="36" y1="184" x2="544" y2="184" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- ① +1 -->
+  <rect x="64" y="132" width="52" height="52" fill="#DBEAFE" stroke="#2B4C7E" stroke-width="2"/>
+  <line x1="90" y1="174" x2="90" y2="142" stroke="#2B4C7E" stroke-width="2.8" marker-end="url(#w3nB)"/>
+  <text x="90" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">①＋1</text>
+
+  <!-- ② -1 -->
+  <rect x="142" y="132" width="52" height="52" fill="#FEE2E2" stroke="#A63A3A" stroke-width="2"/>
+  <line x1="168" y1="142" x2="168" y2="174" stroke="#A63A3A" stroke-width="2.8" marker-end="url(#w3nR)"/>
+  <text x="168" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">②－1</text>
+
+  <!-- ③ +1 -->
+  <rect x="220" y="132" width="52" height="52" fill="#DBEAFE" stroke="#2B4C7E" stroke-width="2"/>
+  <line x1="246" y1="174" x2="246" y2="142" stroke="#2B4C7E" stroke-width="2.8" marker-end="url(#w3nB)"/>
+  <text x="246" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">③＋1</text>
+
+  <!-- ④ +1 -->
+  <rect x="298" y="132" width="52" height="52" fill="#DBEAFE" stroke="#2B4C7E" stroke-width="2"/>
+  <line x1="324" y1="174" x2="324" y2="142" stroke="#2B4C7E" stroke-width="2.8" marker-end="url(#w3nB)"/>
+  <text x="324" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">④＋1</text>
+
+  <text x="382" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2328">＝</text>
+  <rect x="412" y="80" width="94" height="104" fill="#FEF9C3" stroke="#B45309" stroke-width="2.2"/>
+  <text x="459" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#78350F">＋2段分</text>
+
+  <text x="290" y="218" text-anchor="middle" font-size="10" fill="#5F666D">逆向きポンプ②には逆方向の負担・発熱・劣化リスクもかかる（ただ暗いだけではない！）</text>
+</svg>

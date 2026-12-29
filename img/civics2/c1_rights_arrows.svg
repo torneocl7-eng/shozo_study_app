@@ -1,0 +1,62 @@
+<svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c1Blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2B4C7E"/></marker>
+          <marker id="c1Red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#A63A3A"/></marker>
+          <marker id="c1Green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+        </defs>
+        <rect width="760" height="350" fill="#FFFFFF"/>
+
+        <!-- Left / Right column headers -->
+        <rect x="28" y="20" width="128" height="36" rx="8" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.5"/>
+        <text x="92" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">個人（国民）</text>
+
+        <rect x="604" y="20" width="128" height="36" rx="8" fill="#F7F6F2" stroke="#5F666D" stroke-width="1.5"/>
+        <text x="668" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">国（権力）</text>
+
+        <!-- Row 1: 自由権 -->
+        <rect x="28" y="72" width="704" height="58" rx="10" fill="#FAF1F1" stroke="#E3C2C2"/>
+        <circle cx="92" cy="101" r="18" fill="#FFFFFF" stroke="#A63A3A" stroke-width="1.6"/>
+        <text x="92" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">個人</text>
+        <rect x="620" y="83" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国</text>
+        <!-- Arrow from 国 to 個人 blocked -->
+        <line x1="606" y1="101" x2="368" y2="101" stroke="#A63A3A" stroke-width="3.2" marker-end="url(#c1Red)"/>
+        <line x1="348" y1="81" x2="348" y2="121" stroke="#A63A3A" stroke-width="5"/>
+        <rect x="132" y="80" width="202" height="42" rx="7" fill="#FFFFFF" stroke="#E3C2C2"/>
+        <text x="233" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">① 自由権「邪魔しないで！」</text>
+        <text x="233" y="114" text-anchor="middle" font-size="9.5" fill="#5F666D">身体・精神（信教・表現）・経済の自由</text>
+        <text x="486" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">不当な干渉をブロック</text>
+
+        <!-- Row 2: 社会権 -->
+        <rect x="28" y="142" width="704" height="58" rx="10" fill="#EEF2F7" stroke="#C5D2E3"/>
+        <circle cx="92" cy="171" r="18" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.6"/>
+        <text x="92" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">個人</text>
+        <rect x="620" y="153" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国</text>
+        <line x1="126" y1="171" x2="604" y2="171" stroke="#2B4C7E" stroke-width="3.2" marker-end="url(#c1Blue)"/>
+        <rect x="156" y="150" width="416" height="42" rx="7" fill="#FFFFFF" stroke="#C5D2E3"/>
+        <text x="364" y="167" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2B4C7E">② 社会権「助けて・保障して！」（個人→国へ要求）</text>
+        <text x="364" y="184" text-anchor="middle" font-size="9" fill="#5F666D">生存権（生活保護）・教育を受ける権利（義務教育・教科書無償）・勤労/労働基本権</text>
+
+        <!-- Row 3: 請求権 -->
+        <rect x="28" y="212" width="704" height="58" rx="10" fill="#EEF2F7" stroke="#C5D2E3"/>
+        <circle cx="92" cy="241" r="18" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1.6"/>
+        <text x="92" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">個人</text>
+        <rect x="620" y="223" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国・裁判所</text>
+        <line x1="126" y1="241" x2="604" y2="241" stroke="#2B4C7E" stroke-width="3.2" marker-end="url(#c1Blue)"/>
+        <rect x="210" y="220" width="310" height="42" rx="7" fill="#FFFFFF" stroke="#C5D2E3"/>
+        <text x="365" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">③ 請求権「直して・救って！」（救済を求める）</text>
+        <text x="365" y="254" text-anchor="middle" font-size="9.5" fill="#5F666D">裁判を受ける権利・国家賠償請求権・請願権</text>
+
+        <!-- Row 4: 参政権 -->
+        <rect x="28" y="282" width="704" height="54" rx="10" fill="#F1F7F2" stroke="#BFD7C4"/>
+        <circle cx="92" cy="309" r="18" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.6"/>
+        <text x="92" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2E6F40">個人</text>
+        <rect x="620" y="291" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#5F666D" stroke-width="1.4"/>
+        <text x="668" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">国・政治</text>
+        <line x1="126" y1="309" x2="604" y2="309" stroke="#2E6F40" stroke-width="3.2" marker-end="url(#c1Green)"/>
+        <rect x="210" y="288" width="310" height="42" rx="7" fill="#FFFFFF" stroke="#BFD7C4"/>
+        <text x="365" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">④ 参政権「ルール作りに参加！」</text>
+        <text x="365" y="322" text-anchor="middle" font-size="9.5" fill="#5F666D">選挙権・被選挙権・国民審査・憲法改正の国民投票</text>
+      </svg>

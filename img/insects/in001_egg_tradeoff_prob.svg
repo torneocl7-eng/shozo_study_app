@@ -1,0 +1,33 @@
+<svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="560" height="340" fill="#FFFFFF"/>
+  <text x="280" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問1（問題図）：卵サイズ × 産卵数／1粒あたり生存率の枠組み</text>
+
+  <!-- Plot area -->
+  <rect x="86" y="54" width="400" height="224" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.4"/>
+  <!-- Grid -->
+  <line x1="86" y1="110" x2="486" y2="110" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="86" y1="166" x2="486" y2="166" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="86" y1="222" x2="486" y2="222" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="186" y1="54" x2="186" y2="278" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="286" y1="54" x2="286" y2="278" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="386" y1="54" x2="386" y2="278" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Axes -->
+  <line x1="86" y1="278" x2="496" y2="278" stroke="#1F2328" stroke-width="2.2"/>
+  <line x1="86" y1="278" x2="86" y2="44" stroke="#1F2328" stroke-width="2.2"/>
+
+  <!-- Labels -->
+  <text x="286" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">1粒の卵サイズ（1粒への投資量） →</text>
+  <text x="86" y="294" text-anchor="middle" font-size="9.5" fill="#475569">小</text>
+  <text x="486" y="294" text-anchor="middle" font-size="9.5" fill="#475569">大</text>
+
+  <text x="30" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328" transform="rotate(-90 30 166)">産卵数 ／ 生存率</text>
+  <text x="74" y="274" text-anchor="end" font-size="9.5" fill="#475569">低・少</text>
+  <text x="74" y="64" text-anchor="end" font-size="9.5" fill="#475569">高・多</text>
+
+  <!-- Empty curve placeholders -->
+  <text x="286" y="162" text-anchor="middle" font-size="11" fill="#64748B">ここに「産卵数」と「生存率」の</text>
+  <text x="286" y="180" text-anchor="middle" font-size="11" fill="#64748B">変化曲線をメモ欄に描いてみよう（？）</text>
+
+  <text x="280" y="328" text-anchor="middle" font-size="9.5" fill="#475569">※親が使える総エネルギーが同じとき、1粒のサイズが増えると産卵数と生存率はどう変わるか。</text>
+</svg>

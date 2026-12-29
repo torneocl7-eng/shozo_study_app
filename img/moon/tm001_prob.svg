@@ -1,0 +1,66 @@
+<svg viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="sunArr1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#D97706"/></marker>
+  </defs>
+  <rect width="580" height="300" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問1：太陽光と地球・月の円軌道（北極上空から見た図）</text>
+
+  <!-- Parallel sunlight rays from RIGHT -->
+  <line x1="540" y1="68" x2="466" y2="68" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr1)"/>
+  <line x1="540" y1="112" x2="466" y2="112" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr1)"/>
+  <line x1="540" y1="156" x2="466" y2="156" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr1)"/>
+  <line x1="540" y1="200" x2="466" y2="200" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr1)"/>
+  <line x1="540" y1="244" x2="466" y2="244" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr1)"/>
+  <text x="518" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D97706">太陽光 →</text>
+
+  <!-- Moon circular orbit -->
+  <circle cx="250" cy="156" r="102" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Earth in center: right half lit, left half dark -->
+  <circle cx="250" cy="156" r="24" fill="#334155" stroke="#1F2328" stroke-width="1.8"/>
+  <path d="M250,132 A24,24 0 0,1 250,180 Z" fill="#93C5FD"/>
+  <text x="250" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">地球</text>
+
+  <!-- 8 Moon positions ①〜⑧ (counterclockwise from right) -->
+  <!-- ① (0° right) -->
+  <circle cx="352" cy="156" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M352,143 A13,13 0 0,1 352,169 Z" fill="#FEF08A"/>
+  <text x="376" y="160" font-size="11" font-weight="700" fill="#1F2328">①</text>
+
+  <!-- ② (45° top-right) -->
+  <circle cx="322" cy="84" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M322,71 A13,13 0 0,1 322,97 Z" fill="#FEF08A"/>
+  <text x="342" y="76" font-size="11" font-weight="700" fill="#1F2328">②</text>
+
+  <!-- ③ (90° top) -->
+  <circle cx="250" cy="54" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M250,41 A13,13 0 0,1 250,67 Z" fill="#FEF08A"/>
+  <text x="250" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">③</text>
+
+  <!-- ④ (135° top-left) -->
+  <circle cx="178" cy="84" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M178,71 A13,13 0 0,1 178,97 Z" fill="#FEF08A"/>
+  <text x="158" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#1F2328">④</text>
+
+  <!-- ⑤ (180° left) -->
+  <circle cx="148" cy="156" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M148,143 A13,13 0 0,1 148,169 Z" fill="#FEF08A"/>
+  <text x="124" y="160" text-anchor="end" font-size="11" font-weight="700" fill="#1F2328">⑤</text>
+
+  <!-- ⑥ (225° bottom-left) -->
+  <circle cx="178" cy="228" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M178,215 A13,13 0 0,1 178,241 Z" fill="#FEF08A"/>
+  <text x="158" y="242" text-anchor="end" font-size="11" font-weight="700" fill="#1F2328">⑥</text>
+
+  <!-- ⑦ (270° bottom) -->
+  <circle cx="250" cy="258" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M250,245 A13,13 0 0,1 250,271 Z" fill="#FEF08A"/>
+  <text x="250" y="284" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">⑦</text>
+
+  <!-- ⑧ (315° bottom-right) -->
+  <circle cx="322" cy="228" r="13" fill="#475569" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M322,215 A13,13 0 0,1 322,241 Z" fill="#FEF08A"/>
+  <text x="342" y="242" font-size="11" font-weight="700" fill="#1F2328">⑧</text>
+
+  <text x="290" y="294" text-anchor="middle" font-size="9.5" fill="#5F666D">※地球の自転・月の公転はどちらも反時計回り。明るい側＝太陽光が当たる面。</text>
+</svg>

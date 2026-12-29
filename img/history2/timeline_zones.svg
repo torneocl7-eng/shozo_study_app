@@ -1,0 +1,46 @@
+<svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="htArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#5F666D"/></marker>
+  </defs>
+  <rect width="760" height="206" fill="#FFFFFF"/>
+  <text x="380" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">日本の時代ゾーン（年号なし：「権力のバトン」と「文化の空気」で並べる）</text>
+
+  <!-- 4 Era Bands -->
+  <rect x="20" y="44" width="170" height="114" rx="10" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.6"/>
+  <text x="105" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4C7E">古代</text>
+  <text x="105" y="88" text-anchor="middle" font-size="9.5" fill="#1F2328">飛鳥・奈良・平安</text>
+  <text x="105" y="109" text-anchor="middle" font-size="9.2" fill="#5F666D">主役：天皇・貴族</text>
+  <text x="105" y="126" text-anchor="middle" font-size="9.2" fill="#5F666D">大陸学ぶ → 国風へ</text>
+  <text x="105" y="143" text-anchor="middle" font-size="9.2" fill="#5F666D">律令・公地 → 荘園</text>
+
+  <line x1="191" y1="101" x2="205" y2="101" stroke="#5F666D" stroke-width="2" marker-end="url(#htArr)"/>
+
+  <rect x="208" y="44" width="170" height="114" rx="10" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.6"/>
+  <text x="293" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">中世</text>
+  <text x="293" y="88" text-anchor="middle" font-size="9.5" fill="#1F2328">鎌倉・室町・戦国</text>
+  <text x="293" y="109" text-anchor="middle" font-size="9.2" fill="#5F666D">主役：武士（幕府）</text>
+  <text x="293" y="126" text-anchor="middle" font-size="9.2" fill="#5F666D">力強さ・禅・わびさび</text>
+  <text x="293" y="143" text-anchor="middle" font-size="9.2" fill="#5F666D">御恩と奉公・元寇</text>
+
+  <line x1="379" y1="101" x2="393" y2="101" stroke="#5F666D" stroke-width="2" marker-end="url(#htArr)"/>
+
+  <rect x="396" y="44" width="170" height="114" rx="10" fill="#FAF0E1" stroke="#B45309" stroke-width="1.6"/>
+  <text x="481" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#8C5A1E">近世</text>
+  <text x="481" y="88" text-anchor="middle" font-size="9.5" fill="#1F2328">安土桃山・江戸</text>
+  <text x="481" y="109" text-anchor="middle" font-size="9.2" fill="#5F666D">主役：大名→町人・庶民</text>
+  <text x="481" y="126" text-anchor="middle" font-size="9.2" fill="#5F666D">豪華→元禄→化政</text>
+  <text x="481" y="143" text-anchor="middle" font-size="9.2" fill="#5F666D">統一・鎖国・三大改革</text>
+
+  <line x1="567" y1="101" x2="581" y2="101" stroke="#5F666D" stroke-width="2" marker-end="url(#htArr)"/>
+
+  <rect x="584" y="44" width="156" height="114" rx="10" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.6"/>
+  <text x="662" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#A63A3A">近代・現代</text>
+  <text x="662" y="88" text-anchor="middle" font-size="9.5" fill="#1F2328">明治・大正・昭和・今</text>
+  <text x="662" y="109" text-anchor="middle" font-size="9.2" fill="#5F666D">主役：政府→国民（主権）</text>
+  <text x="662" y="126" text-anchor="middle" font-size="9.2" fill="#5F666D">近代化・戦争・復興</text>
+  <text x="662" y="143" text-anchor="middle" font-size="9.2" fill="#5F666D">憲法・選挙・国際協調</text>
+
+  <!-- Bottom rule -->
+  <rect x="20" y="170" width="720" height="24" rx="6" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="380" y="186" text-anchor="middle" font-size="10" font-weight="600" fill="#1F2328">コツ：年号を思い出す前に「①だれの不満・変化か」「②それが無いと次が起きないか（因果の矢印）」を確認する！</text>
+</svg>

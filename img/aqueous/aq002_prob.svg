@@ -1,0 +1,53 @@
+<svg viewBox="0 0 580 264" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="264" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問2：5種類の水溶液（①〜⑤）の実験結果（問題図）</text>
+
+  <rect x="28" y="42" width="524" height="30" rx="5" fill="#E2E8F0"/>
+  <text x="74" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">液</text>
+  <text x="158" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">BTB</text>
+  <text x="262" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">加熱・蒸発</text>
+  <text x="382" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">石灰水/CO₂</text>
+  <text x="494" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">Al片・Fe片</text>
+
+  <!-- ① -->
+  <rect x="28" y="76" width="524" height="34" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <text x="74" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">①</text>
+  <text x="158" y="97" text-anchor="middle" font-size="10" fill="#92400E">黄</text>
+  <text x="262" y="97" text-anchor="middle" font-size="9.5" fill="#1F2328">刺激臭の気体・残渣なし</text>
+  <text x="382" y="97" text-anchor="middle" font-size="9.5" fill="#5F666D">—</text>
+  <text x="494" y="97" text-anchor="middle" font-size="9.5" fill="#A63A3A">Al・Feとも泡</text>
+
+  <!-- ② -->
+  <rect x="28" y="110" width="524" height="34" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="74" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">②</text>
+  <text x="158" y="131" text-anchor="middle" font-size="10" fill="#92400E">黄</text>
+  <text x="262" y="131" text-anchor="middle" font-size="9.5" fill="#1F2328">泡が出る・残渣なし</text>
+  <text x="382" y="131" text-anchor="middle" font-size="9.5" fill="#2B4C7E">出た気体が白濁</text>
+  <text x="494" y="131" text-anchor="middle" font-size="9.5" fill="#5F666D">変化なし</text>
+
+  <!-- ③ -->
+  <rect x="28" y="144" width="524" height="34" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <text x="74" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">③</text>
+  <text x="158" y="165" text-anchor="middle" font-size="10" fill="#2E6F40">緑</text>
+  <text x="262" y="165" text-anchor="middle" font-size="9.5" fill="#1F2328">白い固体が残る</text>
+  <text x="382" y="165" text-anchor="middle" font-size="9.5" fill="#5F666D">—</text>
+  <text x="494" y="165" text-anchor="middle" font-size="9.5" fill="#5F666D">変化なし</text>
+
+  <!-- ④ -->
+  <rect x="28" y="178" width="524" height="34" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="74" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">④</text>
+  <text x="158" y="199" text-anchor="middle" font-size="10" fill="#2B4C7E">青</text>
+  <text x="262" y="199" text-anchor="middle" font-size="9.5" fill="#1F2328">白い固体が少し残る</text>
+  <text x="382" y="199" text-anchor="middle" font-size="9.5" fill="#2B4C7E">CO₂吹込で白濁</text>
+  <text x="494" y="199" text-anchor="middle" font-size="9.5" fill="#5F666D">変化なし</text>
+
+  <!-- ⑤ -->
+  <rect x="28" y="212" width="524" height="34" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <text x="74" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">⑤</text>
+  <text x="158" y="233" text-anchor="middle" font-size="10" fill="#2B4C7E">青</text>
+  <text x="262" y="233" text-anchor="middle" font-size="9.5" fill="#1F2328">白い固体が残る</text>
+  <text x="382" y="233" text-anchor="middle" font-size="9.5" fill="#5F666D">白濁なし</text>
+  <text x="494" y="233" text-anchor="middle" font-size="9.5" fill="#A63A3A">Alのみ泡・Feなし</text>
+
+  <text x="290" y="259" text-anchor="middle" font-size="9.2" fill="#5F666D">※物質名（塩酸・炭酸水・食塩水・石灰水・水酸化ナトリウム水溶液）は伏せてある。</text>
+</svg>

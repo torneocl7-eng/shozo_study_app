@@ -1,0 +1,20 @@
+# バックアップ・開発用プレビュー・検証出力
+_backup_img_before_compress/
+preview_*.html
+scripts/verify_science_report.md
+
+# 元素材・未整理画像・一時ファイル
+*.pdf
+PXL_*
+Gemini_Generated_Image_*
+*.bak
+*.orig
+*.log
+*.tmp
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc

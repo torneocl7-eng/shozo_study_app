@@ -1,0 +1,42 @@
+<svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="600" height="350" fill="#FFFFFF"/>
+  <text x="300" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問4（構造図）：季節・越冬ステージ対応リングと哺乳類冬眠の比較</text>
+
+  <!-- Left: Seasonal overwinter ring -->
+  <circle cx="176" cy="186" r="108" fill="#F8FAFC" stroke="#1F2328" stroke-width="2"/>
+  <!-- Winter blue arc sector -->
+  <path d="M 176 186 L 284 186 A 108 108 0 0 1 176 294 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <line x1="68" y1="186" x2="284" y2="186" stroke="#1F2328" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="176" y1="78" x2="176" y2="294" stroke="#1F2328" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <text x="122" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">春</text>
+  <text x="122" y="154" text-anchor="middle" font-size="8.5" fill="#475569">活動・孵化</text>
+  <text x="230" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">夏</text>
+  <text x="230" y="154" text-anchor="middle" font-size="8.5" fill="#475569">成長・繁殖</text>
+  <text x="122" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">秋</text>
+  <text x="122" y="248" text-anchor="middle" font-size="8.5" fill="#475569">日長↓・休眠準備</text>
+  <text x="230" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">冬（越冬）</text>
+  <text x="230" y="243" text-anchor="middle" font-size="8.5" fill="#1E3A8A">代謝を下げて耐える</text>
+
+  <circle cx="176" cy="186" r="30" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="176" y="183" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F2328">種ごとに</text>
+  <text x="176" y="195" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F2328">固定の型</text>
+
+  <!-- Right: Comparison table boxes -->
+  <rect x="312" y="62" width="266" height="106" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="445" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">昆虫の越冬（変温動物・休眠）</text>
+  <text x="326" y="102" font-size="9" fill="#1E3A8A">・卵：カマキリ・バッタ（卵のう／土中）</text>
+  <text x="326" y="118" font-size="9" fill="#1E3A8A">・幼虫：カブトムシ（土中で低温回避）</text>
+  <text x="326" y="134" font-size="9" fill="#1E3A8A">・さなぎ：モンシロチョウ・アゲハ</text>
+  <text x="326" y="150" font-size="9" fill="#1E3A8A">・成虫：ナナホシテントウ（樹皮・落ち葉）</text>
+
+  <rect x="312" y="182" width="266" height="96" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="445" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">哺乳類の冬眠との違い</text>
+  <text x="326" y="222" font-size="9" fill="#7F1D1D">・昆虫は変温動物：外気温で体温が低下</text>
+  <text x="326" y="238" font-size="9" fill="#7F1D1D">・環境トリガー（日長・気温）で休眠開始</text>
+  <text x="326" y="254" font-size="9" fill="#7F1D1D">・恒温動物（哺乳類）は蓄えた脂肪を使い</text>
+  <text x="326" y="268" font-size="9" fill="#7F1D1D">　低い設定体温を能動的に維持・回復する</text>
+
+  <rect x="22" y="308" width="556" height="24" rx="4" fill="#F8FAFC" stroke="#1F2328" stroke-width="1"/>
+  <text x="300" y="324" text-anchor="middle" font-size="9.5" fill="#1F2328">鉄則：越冬ステージは種ごとに決まる。卵の大きさや卵のうの有無だけで変態様式や越冬型を断定しない！</text>
+</svg>

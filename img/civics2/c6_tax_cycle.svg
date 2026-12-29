@@ -1,0 +1,44 @@
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+        <defs>
+          <marker id="c6G" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+        </defs>
+        <rect width="760" height="250" fill="#FFFFFF"/>
+
+        <!-- Box 1: 集める -->
+        <rect x="28" y="64" width="204" height="114" rx="12" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.8"/>
+        <text x="130" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4C7E">① 集める（再分配）</text>
+        <text x="130" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">累進課税（所得税など）で</text>
+        <text x="130" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">高所得の人から多く集め、</text>
+        <text x="130" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">所得の差をやわらげる</text>
+        <text x="130" y="167" text-anchor="middle" font-size="9" fill="#5F666D">直接税・間接税（消費税）</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="234" y1="121" x2="272" y2="121" stroke="#2E6F40" stroke-width="2.6" marker-end="url(#c6G)"/>
+
+        <!-- Box 2: 使う -->
+        <rect x="278" y="64" width="204" height="114" rx="12" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.8"/>
+        <text x="380" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">② 使う（資源配分）</text>
+        <text x="380" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">民間だけでは作りにくい</text>
+        <text x="380" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">公共サービス（道路・学校・</text>
+        <text x="380" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">警察・消防）と社会保障</text>
+        <text x="380" y="167" text-anchor="middle" font-size="9" fill="#5F666D">暮らしの安全網を支える</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="484" y1="121" x2="522" y2="121" stroke="#2E6F40" stroke-width="2.6" marker-end="url(#c6G)"/>
+
+        <!-- Box 3: 調整する -->
+        <rect x="528" y="64" width="204" height="114" rx="12" fill="#FAF0E1" stroke="#B45309" stroke-width="1.8"/>
+        <text x="630" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#8C5A1E">③ 調整する（景気安定）</text>
+        <text x="630" y="114" text-anchor="middle" font-size="10.2" fill="#1F2328">不景気：減税・公共事業↑</text>
+        <text x="630" y="131" text-anchor="middle" font-size="10.2" fill="#1F2328">好景気：増税・支出↓</text>
+        <text x="630" y="148" text-anchor="middle" font-size="10.2" fill="#1F2328">景気の波をなだらかにする</text>
+        <text x="630" y="167" text-anchor="middle" font-size="9" fill="#5F666D">自動安定と財政政策</text>
+
+        <!-- Return cycle arrow -->
+        <path d="M630,178 L630,210 L130,210 L130,183" fill="none" stroke="#2E6F40" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#c6G)"/>
+        <rect x="284" y="198" width="192" height="22" rx="11" fill="#FFFFFF" stroke="#BFD7C4"/>
+        <text x="380" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2E6F40">社会が安定し、次の納税へ循環</text>
+
+        <text x="380" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">税金と財政が果たす「3つのエンジン」</text>
+        <text x="380" y="239" text-anchor="middle" font-size="9.5" fill="#5F666D">※国の借金（国債）に頼りすぎると将来世代への負担が増えるため、バランスが課題。</text>
+      </svg>

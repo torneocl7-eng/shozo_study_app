@@ -1,0 +1,18 @@
+<svg viewBox="0 0 580 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="220" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">水の量による比例計算と、物質ごとの傾きのちがい</text>
+
+  <rect x="28" y="48" width="256" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="156" y="72" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2B4C7E">物質甲（80℃→20℃の析出量）</text>
+  <text x="156" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">水 50g（0.5倍）：70g 析出</text>
+  <text x="156" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">水 100g（基準）：140g 析出</text>
+  <text x="156" y="154" text-anchor="middle" font-size="10.5" fill="#1F2328">水 200g（2倍）：280g 析出</text>
+
+  <rect x="296" y="48" width="256" height="140" rx="10" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="424" y="72" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2328">物質乙（食塩型）は冷却に弱い</text>
+  <text x="424" y="104" text-anchor="middle" font-size="10.2" fill="#1F2328">80℃：38g → 20℃：36g</text>
+  <text x="424" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">差はたった 2g！</text>
+  <text x="424" y="158" text-anchor="middle" font-size="9.5" fill="#5F666D">食塩を取り出すなら「水を蒸発」</text>
+
+  <text x="290" y="206" text-anchor="middle" font-size="9.6" fill="#5F666D">結晶を取り出せるかは「温度差 × 水の量 × 曲線の傾き」で決まる。</text>
+</svg>

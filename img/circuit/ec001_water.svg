@@ -1,0 +1,39 @@
+<svg viewBox="0 0 580 254" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="w1nArr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="580" height="254" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">水位ポンプモデル：落差をAB区間とCで分け合う</text>
+
+  <!-- Pump -->
+  <rect x="44" y="54" width="56" height="146" rx="10" fill="#DBEAFE" stroke="#2B4C7E" stroke-width="2"/>
+  <line x1="72" y1="184" x2="72" y2="72" stroke="#2B4C7E" stroke-width="3.5" marker-end="url(#w1nArr)"/>
+  <text x="72" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">ポンプ</text>
+
+  <!-- Top level -->
+  <rect x="100" y="54" width="380" height="16" fill="#93C5FD" stroke="#2B4C7E" stroke-width="1.4"/>
+  <text x="290" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">高水位（全体落差 1段分）</text>
+
+  <!-- Step 1: Parallel AB (smaller drop, split flow) -->
+  <rect x="160" y="70" width="22" height="52" fill="#93C5FD" stroke="#2B4C7E" stroke-width="1.3"/>
+  <circle cx="171" cy="96" r="15" fill="#FEF9C3" stroke="#8C5A1E" stroke-width="1.8"/>
+  <text x="171" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#8C5A1E">A</text>
+  <rect x="256" y="70" width="22" height="52" fill="#93C5FD" stroke="#2B4C7E" stroke-width="1.3"/>
+  <circle cx="267" cy="96" r="15" fill="#FEF9C3" stroke="#8C5A1E" stroke-width="1.8"/>
+  <text x="267" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#8C5A1E">B</text>
+
+  <!-- Mid level -->
+  <rect x="140" y="122" width="340" height="14" fill="#BFDBFE" stroke="#2B4C7E" stroke-width="1.4"/>
+  <text x="218" y="150" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2B4C7E">中水位（1/3落差・水量半分ずつ）</text>
+
+  <!-- Step 2: Series C (bigger drop, full flow) -->
+  <rect x="394" y="136" width="38" height="48" fill="#93C5FD" stroke="#2B4C7E" stroke-width="1.5"/>
+  <circle cx="413" cy="160" r="18" fill="#FDE047" stroke="#B45309" stroke-width="2.2"/>
+  <text x="413" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">C</text>
+  <text x="502" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">2/3落差・全水量</text>
+
+  <!-- Bottom level -->
+  <rect x="100" y="184" width="380" height="16" fill="#BFDBFE" stroke="#2B4C7E" stroke-width="1.4"/>
+
+  <text x="290" y="238" text-anchor="middle" font-size="10" fill="#5F666D">同じ電球3個なら、AB並列は合成抵抗1/2で落差1/3ずつ、Cは全水量＋落差2/3でいちばん明るい！</text>
+</svg>

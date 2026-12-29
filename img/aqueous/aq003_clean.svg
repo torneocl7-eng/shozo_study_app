@@ -1,0 +1,33 @@
+<svg viewBox="0 0 580 264" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="aq3Arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="580" height="264" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：80℃ → 20℃ に冷やしたときの析出量（水100g）</text>
+
+  <line x1="76" y1="216" x2="496" y2="216" stroke="#334155" stroke-width="1.8"/>
+  <line x1="76" y1="50" x2="76" y2="216" stroke="#334155" stroke-width="1.8"/>
+  <polyline points="76,203.4 176,189 276,158.4 376,117 476,63" fill="none" stroke="#A63A3A" stroke-width="2.6"/>
+
+  <!-- Cooling arrow horizontal -->
+  <line x1="476" y1="63" x2="184" y2="63" stroke="#2B4C7E" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#aq3Arr)"/>
+  <text x="330" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">冷却：80℃ → 20℃</text>
+
+  <!-- Vertical drop showing precipitate 140g -->
+  <rect x="166" y="63" width="20" height="126" fill="#FCA5A5" fill-opacity="0.45" stroke="#A63A3A" stroke-width="2"/>
+  <text x="158" y="130" text-anchor="end" font-size="10.5" font-weight="700" fill="#A63A3A">析出 140g</text>
+  <text x="158" y="146" text-anchor="end" font-size="9" fill="#A63A3A">(170−30)</text>
+
+  <!-- 20℃ limit -->
+  <circle cx="176" cy="189" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <text x="176" y="232" text-anchor="middle" font-size="9.5" fill="#475569">20℃（30g）</text>
+  <circle cx="476" cy="63" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <text x="476" y="232" text-anchor="middle" font-size="9.5" fill="#475569">80℃（170g）</text>
+
+  <!-- Right summary -->
+  <rect x="292" y="138" width="234" height="62" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="409" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">再結晶の引き算</text>
+  <text x="409" y="182" text-anchor="middle" font-size="10" fill="#1F2328">170g − 30g ＝ 140g 析出！</text>
+
+  <text x="290" y="252" text-anchor="middle" font-size="9.5" fill="#5F666D">高温で溶けた量と低温の限界量の「縦の差」が、そのまま結晶として出てくる。</text>
+</svg>

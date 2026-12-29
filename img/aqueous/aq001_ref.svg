@@ -1,0 +1,18 @@
+<svg viewBox="0 0 580 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="220" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">検証対比：同じ「中性」でも物質は1つに決まらない</text>
+
+  <rect x="34" y="48" width="234" height="134" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8"/>
+  <text x="151" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">純粋な水（蒸留水）</text>
+  <text x="151" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">リトマス：変化なし（中性）</text>
+  <text x="151" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2E6F40">蒸発後：何も残らない</text>
+  <text x="151" y="154" text-anchor="middle" font-size="10" fill="#5F666D">電流：ほとんど通さない</text>
+
+  <rect x="312" y="48" width="234" height="134" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+  <text x="429" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">食塩水（中性だが溶質あり）</text>
+  <text x="429" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">リトマス：変化なし（中性）</text>
+  <text x="429" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">蒸発後：白い固体（蒸発残渣）</text>
+  <text x="429" y="154" text-anchor="middle" font-size="10" fill="#5F666D">電流：よく通す</text>
+
+  <text x="290" y="204" text-anchor="middle" font-size="9.8" fill="#5F666D">指示薬は「液性のラベル」だけ！物質名の断定には蒸発残渣・気体・反応の確認が必須。</text>
+</svg>

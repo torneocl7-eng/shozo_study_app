@@ -1,0 +1,33 @@
+<svg viewBox="0 0 580 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="bp2R" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="580" height="250" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#A63A3A">整理後：黒＝通常経路 ／ 赤＝S2・S3バイパス経路</text>
+
+  <!-- Main loop (black) -->
+  <path d="M68,208 L68,68 L174,68" fill="none" stroke="#1F2328" stroke-width="3"/>
+  <path d="M456,68 L512,68 L512,208 L68,208" fill="none" stroke="#1F2328" stroke-width="3"/>
+  <line x1="174" y1="68" x2="456" y2="68" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Battery -->
+  <rect x="52" y="124" width="32" height="28" fill="#FFFFFF"/>
+  <line x1="50" y1="132" x2="86" y2="132" stroke="#1F2328" stroke-width="3.5"/>
+  <line x1="58" y1="146" x2="78" y2="146" stroke="#1F2328" stroke-width="5.5"/>
+
+  <!-- Bulbs -->
+  <circle cx="244" cy="68" r="19" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <text x="244" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">A</text>
+  <circle cx="388" cy="68" r="19" fill="#FEF9C3" stroke="#B45309" stroke-width="2"/>
+  <text x="388" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">B</text>
+
+  <!-- Red S2 loop (A short only) -->
+  <path d="M194,68 L194,122 L294,122 L294,72" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-dasharray="6 3" marker-end="url(#bp2R)"/>
+  <text x="244" y="138" text-anchor="middle" font-size="9.8" font-weight="700" fill="#DC2626">S2閉：Aのみ消・B強</text>
+
+  <!-- Red S3 loop (total short) -->
+  <path d="M174,68 L174,172 L456,172 L456,74" fill="none" stroke="#991B1B" stroke-width="4" marker-end="url(#bp2R)"/>
+  <text x="315" y="190" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">S3閉：A・B両方短絡（電池直結＝危険・発熱！）</text>
+
+  <text x="290" y="236" text-anchor="middle" font-size="10" fill="#5F666D">S1・S2だけ閉＝A消・B強 ／ S1・S3閉＝全体ショート（電球0個通過）</text>
+</svg>

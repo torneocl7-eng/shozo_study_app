@@ -1,0 +1,25 @@
+<svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="560" height="280" fill="#FFFFFF"/>
+  <text x="280" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問3（問題図）：体表の開口部（気門）の位置枠</text>
+
+  <!-- Abstract schematic box representing body wall (NOT an insect drawing) -->
+  <rect x="90" y="64" width="380" height="150" rx="12" fill="#F8FAFC" stroke="#1F2328" stroke-width="2"/>
+  <text x="280" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">体の外側（体表の壁）— 断面模式枠</text>
+
+  <!-- Tissue area placeholder -->
+  <rect x="130" y="108" width="300" height="78" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="280" y="152" text-anchor="middle" font-size="11" fill="#64748B">体の内部（組織・細胞）</text>
+
+  <!-- Spiracle openings on outer wall (no internal piping shown) -->
+  <rect x="82" y="114" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+  <rect x="82" y="164" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+  <rect x="462" y="114" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+  <rect x="462" y="164" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+
+  <text x="72" y="125" text-anchor="end" font-size="9.5" font-weight="700" fill="#1F2328">気門</text>
+  <text x="72" y="175" text-anchor="end" font-size="9.5" font-weight="700" fill="#1F2328">気門</text>
+  <text x="488" y="125" text-anchor="start" font-size="9.5" font-weight="700" fill="#1F2328">気門</text>
+  <text x="488" y="175" text-anchor="start" font-size="9.5" font-weight="700" fill="#1F2328">気門</text>
+
+  <text x="280" y="246" text-anchor="middle" font-size="9.5" fill="#475569">※気門から取り込まれた酸素は、体の内部へどのようなルートで届くか考えてみよう。</text>
+</svg>

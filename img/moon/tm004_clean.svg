@@ -1,0 +1,32 @@
+<svg viewBox="0 0 580 240" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="240" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：影のコーン（青）と食になる位置（赤囲み）</text>
+
+  <!-- Sun right -->
+  <circle cx="520" cy="122" r="32" fill="#FDE047" stroke="#D97706" stroke-width="2.4"/>
+  <text x="520" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">太陽</text>
+
+  <!-- Blue shadow cone from Moon A to Earth (Solar eclipse = narrow spot) -->
+  <polygon points="378,111 268,119 268,125 378,133" fill="#2B4C7E" fill-opacity="0.45"/>
+  <!-- Blue shadow cone behind Earth covering Moon B (Lunar eclipse = wide cone) -->
+  <polygon points="244,98 70,114 70,130 244,146" fill="#2B4C7E" fill-opacity="0.38"/>
+
+  <!-- Earth -->
+  <circle cx="244" cy="122" r="24" fill="#93C5FD" stroke="#1F2328" stroke-width="2"/>
+  <path d="M244,98 A24,24 0 0,0 244,146 Z" fill="#1E3A5F"/>
+  <text x="244" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">地球</text>
+
+  <!-- Moon A (日食) RED circle -->
+  <circle cx="378" cy="122" r="11" fill="#475569" stroke="#1F2328" stroke-width="1.6"/>
+  <circle cx="378" cy="122" r="18" fill="none" stroke="#A63A3A" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="378" y="88" text-anchor="middle" font-size="10.2" font-weight="700" fill="#A63A3A">A：日食（新月）</text>
+  <text x="322" y="164" text-anchor="middle" font-size="9" fill="#2B4C7E">細い本影＝一部だけ</text>
+
+  <!-- Moon B (月食) RED circle -->
+  <circle cx="110" cy="122" r="11" fill="#475569" stroke="#1F2328" stroke-width="1.6"/>
+  <circle cx="110" cy="122" r="18" fill="none" stroke="#A63A3A" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="110" y="88" text-anchor="middle" font-size="10.2" font-weight="700" fill="#A63A3A">B：月食（満月）</text>
+  <text x="110" y="164" text-anchor="middle" font-size="9" fill="#2B4C7E">地球の大きな影に入る</text>
+
+  <text x="290" y="216" text-anchor="middle" font-size="9.8" fill="#5F666D">日食＝「太陽―月―地球」 ／ 月食＝「太陽―地球―月」（青＝影のコーン）</text>
+</svg>

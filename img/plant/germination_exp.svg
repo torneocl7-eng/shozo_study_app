@@ -1,0 +1,64 @@
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="680" height="260" fill="#FFFFFF"/>
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">種子の発芽条件をしらべる対照実験（A〜D）</text>
+
+  <!-- Cup A: 水あり・空気あり・25℃ -->
+  <rect x="24" y="42" width="144" height="186" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+  <text x="96" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">A</text>
+  <!-- Cup outline -->
+  <path d="M56,92 L62,162 L130,162 L136,92" fill="#FFFFFF" stroke="#5F666D" stroke-width="2"/>
+  <!-- Wet cotton + shallow water -->
+  <rect x="62" y="142" width="68" height="19" rx="3" fill="#BFD7ED"/>
+  <line x1="62" y1="142" x2="130" y2="142" stroke="#4A7EB0" stroke-width="1.5"/>
+  <!-- Seeds sitting above water line (getting air!) -->
+  <ellipse cx="82" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <ellipse cx="109" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <text x="96" y="114" text-anchor="middle" font-size="9.5" fill="#2E6F40">空気あり</text>
+  <rect x="34" y="174" width="124" height="44" rx="6" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="96" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">水：あり（ぬれた綿）</text>
+  <text x="96" y="207" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">空気：あり ／ 25℃</text>
+
+  <!-- Cup B: 水なし・空気あり・25℃ -->
+  <rect x="186" y="42" width="144" height="186" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+  <text x="258" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">B</text>
+  <path d="M218,92 L224,162 L292,162 L298,92" fill="#FFFFFF" stroke="#5F666D" stroke-width="2"/>
+  <!-- Dry cotton -->
+  <rect x="224" y="142" width="68" height="19" rx="3" fill="#EFECE4"/>
+  <ellipse cx="244" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <ellipse cx="271" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <text x="258" y="114" text-anchor="middle" font-size="9.5" fill="#2E6F40">空気あり</text>
+  <rect x="196" y="174" width="124" height="44" rx="6" fill="#F7F6F2" stroke="#CBC8BE"/>
+  <text x="258" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">水：なし（かわいた綿）</text>
+  <text x="258" y="207" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">空気：あり ／ 25℃</text>
+
+  <!-- Cup C: 水中（空気なし）・25℃ -->
+  <rect x="348" y="42" width="144" height="186" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+  <text x="420" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">C</text>
+  <path d="M380,92 L386,162 L454,162 L460,92" fill="#FFFFFF" stroke="#5F666D" stroke-width="2"/>
+  <!-- Deep water submerging seeds completely -->
+  <rect x="383" y="102" width="74" height="59" rx="2" fill="#BFD7ED" fill-opacity="0.85"/>
+  <line x1="381" y1="102" x2="459" y2="102" stroke="#4A7EB0" stroke-width="1.8"/>
+  <ellipse cx="406" cy="152" rx="9" ry="6" fill="#A0784E" stroke="#6E4E2D" stroke-width="1.2"/>
+  <ellipse cx="433" cy="152" rx="9" ry="6" fill="#A0784E" stroke="#6E4E2D" stroke-width="1.2"/>
+  <text x="420" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A5F">水中にしずめる</text>
+  <rect x="358" y="174" width="124" height="44" rx="6" fill="#FAF0E1" stroke="#D9A76A"/>
+  <text x="420" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">水：あり（しずめる）</text>
+  <text x="420" y="207" text-anchor="middle" font-size="10" font-weight="700" fill="#8C5A1E">空気：なし ／ 25℃</text>
+
+  <!-- Cup D: 水あり・空気あり・5℃（冷蔵庫） -->
+  <rect x="510" y="42" width="144" height="186" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.5"/>
+  <text x="582" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#2B4C7E">D</text>
+  <path d="M542,92 L548,162 L616,162 L622,92" fill="#FFFFFF" stroke="#5F666D" stroke-width="2"/>
+  <rect x="548" y="142" width="68" height="19" rx="3" fill="#BFD7ED"/>
+  <line x1="548" y1="142" x2="616" y2="142" stroke="#4A7EB0" stroke-width="1.5"/>
+  <ellipse cx="568" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <ellipse cx="595" cy="137" rx="9" ry="6" fill="#C49A6C" stroke="#7A5630" stroke-width="1.2"/>
+  <!-- Fridge icon / cool badge -->
+  <rect x="556" y="100" width="52" height="18" rx="4" fill="#DCE9F5" stroke="#4A7EB0"/>
+  <text x="582" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A5F">冷蔵庫</text>
+  <rect x="520" y="174" width="124" height="44" rx="6" fill="#EEF2F7" stroke="#9DB8D9"/>
+  <text x="582" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">水：あり（ぬれた綿）</text>
+  <text x="582" y="207" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">空気：あり ／ 5℃</text>
+
+  <text x="340" y="248" text-anchor="middle" font-size="10" fill="#5F666D">ポイント：調べたい条件だけを「1つ」変え、ほかの条件はすべて同じにする。</text>
+</svg>

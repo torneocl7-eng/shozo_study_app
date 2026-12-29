@@ -1,0 +1,48 @@
+<svg viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="stMc_red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#B91C1C"/></marker>
+    <marker id="stMc_blk" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#1F2328"/></marker>
+  </defs>
+  <rect width="600" height="370" fill="#FFFFFF"/>
+  <text x="300" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">理解の絵（比喩図）：回転イスと映画館の4スクリーン</text>
+  <text x="300" y="41" text-anchor="middle" font-size="9.5" fill="#475569">※答案に書くときは比喩語ではなく「公転・自転・南中・太陽の反対側」など本番の言葉に言い換えること！</text>
+
+  <!-- Cinema room outer wall -->
+  <rect x="64" y="56" width="472" height="254" rx="10" fill="#F8FAFC" stroke="#1F2328" stroke-width="2.2"/>
+
+  <!-- 4 Screen walls -->
+  <rect x="190" y="56" width="220" height="26" fill="#E0F2FE" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="300" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">壁B：夏のスクリーン</text>
+
+  <rect x="190" y="284" width="220" height="26" fill="#E0E7FF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="300" y="301" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">壁D：冬のスクリーン</text>
+
+  <rect x="64" y="132" width="32" height="104" fill="#FEF3C7" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="80" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328" transform="rotate(-90 80 184)">壁C：秋</text>
+
+  <rect x="504" y="132" width="32" height="104" fill="#DCFCE7" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="520" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328" transform="rotate(90 520 184)">壁A：春</text>
+
+  <!-- Center Lamp = Sun -->
+  <circle cx="300" cy="183" r="24" fill="#FEF08A" stroke="#1F2328" stroke-width="2"/>
+  <text x="300" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">中央ランプ</text>
+  <text x="300" y="193" text-anchor="middle" font-size="8.5" fill="#713F12">＝太陽</text>
+
+  <!-- Track for rolling chair -->
+  <circle cx="300" cy="183" r="68" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M 350 137 A 68 68 0 0 0 326 121" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#stMc_blk)"/>
+  <text x="380" y="124" font-size="9" fill="#1F2328">イスの公転</text>
+
+  <!-- Rotating Chair (Earth) at Winter position -->
+  <circle cx="300" cy="251" r="16" fill="#93C5FD" stroke="#1F2328" stroke-width="1.8"/>
+  <text x="300" y="254" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F2328">回転イス</text>
+  <text x="342" y="254" font-size="8.5" fill="#1E3A8A">＝地球（背をランプに向ける時＝真夜中0時）</text>
+
+  <!-- Red sightline away from lamp -->
+  <line x1="300" y1="267" x2="300" y2="282" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#stMc_red)"/>
+
+  <!-- Correspondence banner -->
+  <rect x="20" y="324" width="560" height="34" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="300" y="338" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">壁（星座）は動かない！入れ替えるのは「回転イスの位置（公転）」と「向く方向（自転）」。</text>
+  <text x="300" y="351" text-anchor="middle" font-size="9" fill="#1E3A8A">本番の言葉：中央ランプ→太陽 ／ 回転イス→地球 ／ 壁の移動→公転・自転による見かけの運動。</text>
+</svg>

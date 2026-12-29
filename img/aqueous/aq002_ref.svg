@@ -1,0 +1,18 @@
+<svg viewBox="0 0 580 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="220" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">金属との反応と中和の注意点（濃度≠体積）</text>
+
+  <rect x="28" y="48" width="254" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="155" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2328">金属を溶かす反応（水素発生）</text>
+  <text x="155" y="102" text-anchor="middle" font-size="10.2" fill="#A63A3A">塩酸（強酸）：Al・Fe どちらも溶かす</text>
+  <text x="155" y="128" text-anchor="middle" font-size="10.2" fill="#2B4C7E">NaOH（強アルカリ）：Alだけ溶かす</text>
+  <text x="155" y="156" text-anchor="middle" font-size="9.5" fill="#5F666D">※どちらも出る気体は水素（燃える）</text>
+
+  <rect x="298" y="48" width="254" height="140" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="425" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">中和：同じ体積でも中性とは限らない</text>
+  <text x="425" y="104" text-anchor="middle" font-size="10.2" fill="#1F2328">塩酸 ＋ NaOH → 食塩 ＋ 水</text>
+  <text x="425" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">濃度が違えば「過不足」が出る！</text>
+  <text x="425" y="158" text-anchor="middle" font-size="9.5" fill="#5F666D">溶けている量（濃度×体積）で判定</text>
+
+  <text x="290" y="206" text-anchor="middle" font-size="9.6" fill="#5F666D">体積が同じ1:1でも、濃い塩酸＋薄いNaOHなら酸性になる。</text>
+</svg>

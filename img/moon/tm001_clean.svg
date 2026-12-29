@@ -1,0 +1,55 @@
+<svg viewBox="0 0 580 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="tm1Blk" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#1F2328"/></marker>
+    <marker id="tm1Red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="580" height="280" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：黒＝太陽光 ／ 赤＝地球からの視線 ／ 青＝影側</text>
+
+  <!-- Orbit -->
+  <circle cx="240" cy="148" r="96" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Sunlight (Black arrows from right) -->
+  <line x1="516" y1="86" x2="430" y2="86" stroke="#1F2328" stroke-width="2" marker-end="url(#tm1Blk)"/>
+  <line x1="516" y1="148" x2="430" y2="148" stroke="#1F2328" stroke-width="2" marker-end="url(#tm1Blk)"/>
+  <line x1="516" y1="210" x2="430" y2="210" stroke="#1F2328" stroke-width="2" marker-end="url(#tm1Blk)"/>
+  <text x="480" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">黒：太陽光</text>
+
+  <!-- Earth -->
+  <circle cx="240" cy="148" r="22" fill="#2B4C7E" stroke="#1F2328" stroke-width="1.6"/>
+  <path d="M240,126 A22,22 0 0,1 240,170 Z" fill="#93C5FD"/>
+
+  <!-- Red sightlines from Earth to ① ③ ⑤ ⑦ -->
+  <line x1="262" y1="148" x2="320" y2="148" stroke="#A63A3A" stroke-width="2" marker-end="url(#tm1Red)"/>
+  <line x1="240" y1="126" x2="240" y2="68" stroke="#A63A3A" stroke-width="2" marker-end="url(#tm1Red)"/>
+  <line x1="218" y1="148" x2="160" y2="148" stroke="#A63A3A" stroke-width="2" marker-end="url(#tm1Red)"/>
+  <line x1="240" y1="170" x2="240" y2="228" stroke="#A63A3A" stroke-width="2" marker-end="url(#tm1Red)"/>
+
+  <!-- ① 新月 -->
+  <circle cx="336" cy="148" r="13" fill="#2B4C7E" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M336,135 A13,13 0 0,1 336,161 Z" fill="#FEF08A"/>
+  <text x="380" y="152" font-size="10" font-weight="700" fill="#1F2328">① 新月</text>
+
+  <!-- ③ 上弦 -->
+  <circle cx="240" cy="52" r="13" fill="#2B4C7E" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M240,39 A13,13 0 0,1 240,65 Z" fill="#FEF08A"/>
+  <text x="278" y="48" font-size="10" font-weight="700" fill="#A63A3A">③ 上弦（夕方南）</text>
+
+  <!-- ⑤ 満月 -->
+  <circle cx="144" cy="148" r="13" fill="#2B4C7E" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M144,135 A13,13 0 0,1 144,161 Z" fill="#FEF08A"/>
+  <text x="96" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">⑤ 満月</text>
+
+  <!-- ⑦ 下弦 -->
+  <circle cx="240" cy="244" r="13" fill="#2B4C7E" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M240,231 A13,13 0 0,1 240,257 Z" fill="#FEF08A"/>
+  <text x="278" y="248" font-size="10" font-weight="700" fill="#2B4C7E">⑦ 下弦（明け方南）</text>
+
+  <!-- Legend -->
+  <rect x="406" y="182" width="154" height="58" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="483" y="200" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2328">黒：太陽光（右から）</text>
+  <text x="483" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">赤：観測者の視線</text>
+  <text x="483" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">青：月の影側</text>
+
+  <text x="290" y="272" text-anchor="middle" font-size="9.8" fill="#5F666D">光る面（太陽側）と見える面（地球側）の「重なり」が、地球から見た月の形になる。</text>
+</svg>

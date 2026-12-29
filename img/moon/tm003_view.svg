@@ -1,0 +1,28 @@
+<svg viewBox="0 0 580 226" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="226" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">同じ長さの棒の影の長さ比較（夏至 78° vs 冬至 30°）</text>
+
+  <!-- Left: 夏至 78° (short shadow: tan(78°) ≈ 4.7 => shadow = 80/4.7 ≈ 17px) -->
+  <rect x="28" y="44" width="248" height="156" rx="10" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="152" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">夏至（高度 78°：高い）</text>
+  <line x1="64" y1="168" x2="240" y2="168" stroke="#475569" stroke-width="2"/>
+  <line x1="140" y1="168" x2="140" y2="96" stroke="#1F2328" stroke-width="4"/>
+  <!-- Sun ray -->
+  <line x1="124" y1="84" x2="156" y2="168" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Short shadow -->
+  <line x1="140" y1="168" x2="156" y2="168" stroke="#1F2328" stroke-width="7"/>
+  <text x="152" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">影：とても短い（約0.2倍）</text>
+
+  <!-- Right: 冬至 30° (long shadow: tan(30°) ≈ 0.577 => shadow = 72/0.577 ≈ 125px) -->
+  <rect x="304" y="44" width="248" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="428" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">冬至（高度 30°：低い）</text>
+  <line x1="330" y1="168" x2="532" y2="168" stroke="#475569" stroke-width="2"/>
+  <line x1="364" y1="168" x2="364" y2="96" stroke="#1F2328" stroke-width="4"/>
+  <!-- Sun ray -->
+  <line x1="342" y1="82" x2="489" y2="168" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Long shadow -->
+  <line x1="364" y1="168" x2="489" y2="168" stroke="#1F2328" stroke-width="7"/>
+  <text x="428" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">影：とても長い（約1.7倍）</text>
+
+  <text x="290" y="216" text-anchor="middle" font-size="9.5" fill="#5F666D">※同じ長さの棒（例：1m）なら、冬至の影は夏至の影の約8倍以上も長い！</text>
+</svg>

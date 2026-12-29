@@ -1,0 +1,58 @@
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="inM_blk" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#1F2328"/></marker>
+    <marker id="inM_red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect width="600" height="330" fill="#FFFFFF"/>
+  <text x="300" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問2（構造図）：完全変態の「分業」と不完全変態の比較</text>
+
+  <!-- Complete Metamorphosis row -->
+  <rect x="22" y="46" width="556" height="114" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="38" y="68" font-size="11" font-weight="700" fill="#B91C1C">完全変態（4段階）— 役割・食性・生息域を完全分業！</text>
+
+  <rect x="38" y="80" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="86" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">① 卵</text>
+  <text x="86" y="122" text-anchor="middle" font-size="8.5" fill="#475569">防御・配置</text>
+
+  <line x1="134" y1="109" x2="170" y2="109" stroke="#B91C1C" stroke-width="2" marker-end="url(#inM_red)"/>
+
+  <rect x="172" y="80" width="110" height="58" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="227" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">② 幼虫</text>
+  <text x="227" y="122" text-anchor="middle" font-size="8.5" fill="#475569">食べる・成長に特化</text>
+
+  <line x1="282" y1="109" x2="318" y2="109" stroke="#B91C1C" stroke-width="2" marker-end="url(#inM_red)"/>
+
+  <rect x="320" y="80" width="110" height="58" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="375" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">③ さなぎ</text>
+  <text x="375" y="122" text-anchor="middle" font-size="8.5" fill="#1E3A8A">体を作り替える</text>
+
+  <line x1="430" y1="109" x2="466" y2="109" stroke="#B91C1C" stroke-width="2" marker-end="url(#inM_red)"/>
+
+  <rect x="468" y="80" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="516" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">④ 成虫</text>
+  <text x="516" y="122" text-anchor="middle" font-size="8.5" fill="#475569">移動・繁殖に特化</text>
+
+  <!-- Incomplete Metamorphosis row -->
+  <rect x="22" y="176" width="556" height="104" rx="8" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.6"/>
+  <text x="38" y="198" font-size="11" font-weight="700" fill="#1F2328">不完全変態（3段階）— さなぎなし・段階的に羽が発達</text>
+
+  <rect x="38" y="210" width="136" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="106" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">① 卵</text>
+  <text x="106" y="250" text-anchor="middle" font-size="8.5" fill="#475569">越冬期が長い例も多い</text>
+
+  <line x1="174" y1="237" x2="226" y2="237" stroke="#1F2328" stroke-width="2" marker-end="url(#inM_blk)"/>
+
+  <rect x="228" y="210" width="144" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="300" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">② 幼虫</text>
+  <text x="300" y="250" text-anchor="middle" font-size="8.5" fill="#475569">脱皮ごとに羽が成長</text>
+
+  <line x1="372" y1="237" x2="424" y2="237" stroke="#1F2328" stroke-width="2" marker-end="url(#inM_blk)"/>
+
+  <rect x="426" y="210" width="136" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="494" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">③ 成虫</text>
+  <text x="494" y="250" text-anchor="middle" font-size="8.5" fill="#475569">移動・繁殖</text>
+
+  <!-- Caution banner -->
+  <rect x="22" y="294" width="556" height="24" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="300" y="310" text-anchor="middle" font-size="9.5" fill="#1E3A8A">注意：変態の型（完全／不完全）と「卵の滞在期間・越冬ステージ」は1対1で縛られない！</text>
+</svg>

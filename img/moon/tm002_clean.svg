@@ -1,0 +1,35 @@
+<svg viewBox="0 0 580 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="tm2R" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="580" height="280" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：4時刻帯の接線（地平線）と南の向き</text>
+
+  <circle cx="260" cy="146" r="36" fill="#334155" stroke="#1F2328" stroke-width="1.8"/>
+  <path d="M260,110 A36,36 0 0,1 260,182 Z" fill="#93C5FD"/>
+
+  <!-- Tangents (Horizons) -->
+  <!-- A: 正午 12時 (right) -->
+  <line x1="296" y1="96" x2="296" y2="196" stroke="#2B4C7E" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <line x1="296" y1="146" x2="344" y2="146" stroke="#A63A3A" stroke-width="2.4" marker-end="url(#tm2R)"/>
+  <text x="366" y="142" font-size="10.5" font-weight="700" fill="#1F2328">A：正午（12時）</text>
+  <text x="366" y="158" font-size="9.2" fill="#5F666D">南＝右（太陽方向）</text>
+
+  <!-- B: 夕方 18時 (top) -->
+  <line x1="204" y1="110" x2="316" y2="110" stroke="#2B4C7E" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <line x1="260" y1="110" x2="260" y2="62" stroke="#A63A3A" stroke-width="2.4" marker-end="url(#tm2R)"/>
+  <text x="260" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">B：夕方（18時） 南＝上（上弦が南中）</text>
+
+  <!-- C: 真夜中 0時 (left) -->
+  <line x1="224" y1="96" x2="224" y2="196" stroke="#2B4C7E" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <line x1="224" y1="146" x2="176" y2="146" stroke="#A63A3A" stroke-width="2.4" marker-end="url(#tm2R)"/>
+  <text x="164" y="142" text-anchor="end" font-size="10.5" font-weight="700" fill="#1F2328">C：真夜中（0時）</text>
+  <text x="164" y="158" text-anchor="end" font-size="9.2" fill="#5F666D">南＝左（満月が南中）</text>
+
+  <!-- D: 明け方 6時 (bottom) -->
+  <line x1="204" y1="182" x2="316" y2="182" stroke="#2B4C7E" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <line x1="260" y1="182" x2="260" y2="230" stroke="#A63A3A" stroke-width="2.4" marker-end="url(#tm2R)"/>
+  <text x="260" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">D：明け方（6時） 南＝下（下弦が南中）</text>
+
+  <text x="290" y="270" text-anchor="middle" font-size="9.6" fill="#5F666D">点線＝地平線（接線）、赤矢印＝南の空（外側向き）。反時計回りに東→南→西と回る。</text>
+</svg>

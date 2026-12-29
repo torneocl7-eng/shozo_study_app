@@ -1,0 +1,24 @@
+<svg viewBox="0 0 480 264" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="arrM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#A63A3A"/></marker>
+    <marker id="arrD" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8C5A1E"/></marker>
+  </defs>
+  <rect width="480" height="264" fill="#FFFFFF"/>
+  <text x="240" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">夏（南東の季節風：太平洋側が多雨）</text>
+  <rect x="0" y="196" width="96" height="44" fill="#DCE7F3"/>
+  <rect x="384" y="196" width="96" height="44" fill="#C5D8EC"/>
+  <text x="48" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">日本海（西）</text>
+  <text x="432" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">太平洋（東）</text>
+  <polygon points="96,196 150,188 214,120 240,94 266,120 330,188 384,196 384,240 96,240" fill="#E9E5D8" stroke="#8C8778" stroke-width="1.5"/>
+  <text x="240" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">脊梁山脈</text>
+  <text x="240" y="186" text-anchor="middle" font-size="9.5" fill="#5F666D">（奥羽山脈・日本アルプス）</text>
+  <path d="M292,102 a18,18 0 0,1 32,-6 a20,20 0 0,1 34,2 a16,16 0 0,1 18,16 z" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/><line x1="308" y1="118" x2="303" y2="146" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/><line x1="328" y1="118" x2="323" y2="152" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/><line x1="348" y1="118" x2="343" y2="148" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M446,160 L376,158 Q336,154 298,112 L252,72" fill="none" stroke="#A63A3A" stroke-width="3.5" marker-end="url(#arrM)"/><path d="M226,72 Q188,108 148,148 L96,154" fill="none" stroke="#8C5A1E" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrD)"/>
+  <rect x="14" y="42" width="150" height="42" rx="7" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="89" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8C5A1E">風下：乾燥・高温</text>
+  <text x="89" y="76" text-anchor="middle" font-size="10.2" fill="#1F2328">（フェーン現象）</text>
+  <rect x="316" y="42" width="150" height="42" rx="7" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <text x="391" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#A63A3A">風上：上昇気流</text>
+  <text x="391" y="76" text-anchor="middle" font-size="10.2" fill="#1F2328">→ 雲・雨</text>
+  <text x="240" y="255" text-anchor="middle" font-size="9.8" fill="#5F666D">南東からの湿った空気が山にぶつかり、水分を太平洋側に落とす</text>
+</svg>

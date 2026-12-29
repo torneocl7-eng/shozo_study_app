@@ -1,0 +1,53 @@
+<svg viewBox="0 0 580 268" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="268" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問3：溶解度曲線（水100gに溶ける限界量・問題図）</text>
+
+  <!-- Gridlines -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="76" y1="193" x2="496" y2="193"/>
+    <line x1="76" y1="166" x2="496" y2="166"/>
+    <line x1="76" y1="139" x2="496" y2="139"/>
+    <line x1="76" y1="112" x2="496" y2="112"/>
+    <line x1="76" y1="85" x2="496" y2="85"/>
+    <line x1="76" y1="58" x2="496" y2="58"/>
+    <line x1="176" y1="58" x2="176" y2="220"/>
+    <line x1="276" y1="58" x2="276" y2="220"/>
+    <line x1="376" y1="58" x2="376" y2="220"/>
+    <line x1="476" y1="58" x2="476" y2="220"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="76" y1="220" x2="504" y2="220" stroke="#334155" stroke-width="1.8"/>
+  <line x1="76" y1="50" x2="76" y2="220" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Y labels (g/100g water) -->
+  <text x="68" y="224" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+  <text x="68" y="197" text-anchor="end" font-size="9.5" fill="#475569">30</text>
+  <text x="68" y="170" text-anchor="end" font-size="9.5" fill="#475569">60</text>
+  <text x="68" y="143" text-anchor="end" font-size="9.5" fill="#475569">90</text>
+  <text x="68" y="116" text-anchor="end" font-size="9.5" fill="#475569">120</text>
+  <text x="68" y="89" text-anchor="end" font-size="9.5" fill="#475569">150</text>
+  <text x="68" y="62" text-anchor="end" font-size="9.5" fill="#475569">180</text>
+  <text x="58" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">溶解度(g)</text>
+
+  <!-- X labels (℃) -->
+  <text x="76" y="236" text-anchor="middle" font-size="9.5" fill="#475569">0℃</text>
+  <text x="176" y="236" text-anchor="middle" font-size="9.5" fill="#475569">20℃</text>
+  <text x="276" y="236" text-anchor="middle" font-size="9.5" fill="#475569">40℃</text>
+  <text x="376" y="236" text-anchor="middle" font-size="9.5" fill="#475569">60℃</text>
+  <text x="476" y="236" text-anchor="middle" font-size="9.5" fill="#475569">80℃</text>
+  <text x="526" y="224" font-size="9.5" font-weight="700" fill="#334155">温度</text>
+
+  <!-- Curve 物質甲 (KNO3-type: 20℃=30g, 60℃=110g, 80℃=170g) -->
+  <polyline points="76,207.4 176,193 276,162.4 376,121 476,67" fill="none" stroke="#A63A3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="176" cy="193" r="3.5" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <circle cx="376" cy="121" r="3.5" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <circle cx="476" cy="67" r="3.5" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <text x="492" y="70" font-size="10.5" font-weight="700" fill="#A63A3A">物質甲</text>
+
+  <!-- Curve 物質乙 (NaCl-type: 20℃=36g, 80℃=38g) -->
+  <polyline points="76,188.5 176,187.6 276,187.2 376,186.7 476,185.8" fill="none" stroke="#2B4C7E" stroke-width="2.8"/>
+  <text x="492" y="190" font-size="10.5" font-weight="700" fill="#2B4C7E">物質乙</text>
+
+  <text x="290" y="256" text-anchor="middle" font-size="9.4" fill="#5F666D">※水100g基準。物質甲：20℃＝30g、60℃＝110g、80℃＝170g ／ 物質乙：20℃＝36g、80℃＝38g。</text>
+</svg>

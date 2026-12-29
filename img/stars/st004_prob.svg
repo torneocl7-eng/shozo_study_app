@@ -1,0 +1,41 @@
+<svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="540" height="340" fill="#FFFFFF"/>
+  <text x="270" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問4（問題図）：オリオン座の2D正面図（見かけの並び）</text>
+
+  <rect x="90" y="46" width="360" height="252" rx="8" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.6"/>
+
+  <!-- Orion hourglass wireframe -->
+  <line x1="196" y1="96" x2="342" y2="108" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="196" y1="96" x2="242" y2="174" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="342" y1="108" x2="296" y2="162" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="242" y1="174" x2="269" y2="168" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="269" y1="168" x2="296" y2="162" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="242" y1="174" x2="206" y2="254" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="296" y1="162" x2="338" y2="246" stroke="#1F2328" stroke-width="1.2"/>
+  <line x1="206" y1="254" x2="338" y2="246" stroke="#1F2328" stroke-width="1.2"/>
+
+  <!-- Stars (2D only, no distance/depth) -->
+  <!-- Betelgeuse (reddish) -->
+  <circle cx="196" cy="96" r="8" fill="#EA580C" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="182" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#1F2328">ベテルギウス（赤）</text>
+
+  <!-- Bellatrix -->
+  <circle cx="342" cy="108" r="5" fill="#93C5FD" stroke="#1F2328" stroke-width="1.2"/>
+  <text x="354" y="112" font-size="9.5" fill="#334155">ベラトリックス</text>
+
+  <!-- Belt (三ツ星) -->
+  <circle cx="242" cy="174" r="5.5" fill="#DBEAFE" stroke="#1F2328" stroke-width="1.2"/>
+  <circle cx="269" cy="168" r="5.5" fill="#DBEAFE" stroke="#1F2328" stroke-width="1.2"/>
+  <circle cx="296" cy="162" r="5.5" fill="#DBEAFE" stroke="#1F2328" stroke-width="1.2"/>
+  <text x="312" y="176" font-size="9.5" font-weight="700" fill="#1F2328">三ツ星</text>
+
+  <!-- Saiph -->
+  <circle cx="206" cy="254" r="5" fill="#93C5FD" stroke="#1F2328" stroke-width="1.2"/>
+  <text x="192" y="258" text-anchor="end" font-size="9.5" fill="#334155">サイフ</text>
+
+  <!-- Rigel (blue-white) -->
+  <circle cx="338" cy="246" r="8" fill="#3B82F6" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="354" y="250" font-size="10.5" font-weight="700" fill="#1F2328">リゲル（青白）</text>
+
+  <text x="270" y="320" text-anchor="middle" font-size="9.5" fill="#475569">※地球から見上げた正面の配置のみを示している（奥行きは描いていない）。</text>
+</svg>

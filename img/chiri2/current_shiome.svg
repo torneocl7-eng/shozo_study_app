@@ -1,0 +1,29 @@
+<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="arrChain" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B4C7E"/></marker>
+  </defs>
+  <rect width="480" height="260" fill="#FFFFFF"/>
+  <text x="240" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">(3) 潮目（潮境）で好漁場ができる因果</text>
+  <rect x="24" y="46" width="194" height="58" rx="9" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+  <text x="121" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">寒流（親潮）</text>
+  <text x="121" y="86" text-anchor="middle" font-size="9.8" fill="#1F2328">栄養塩・溶存酸素を大量に供給</text>
+  <rect x="262" y="46" width="194" height="58" rx="9" fill="#FAF1F1" stroke="#A63A3A" stroke-width="1.4"/>
+  <text x="359" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">暖流（黒潮）</text>
+  <text x="359" y="86" text-anchor="middle" font-size="9.8" fill="#1F2328">あたたかい水温＋太陽光で育ちやすい</text>
+  <path d="M121,104 L196,128" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <path d="M359,104 L284,128" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <rect x="116" y="132" width="248" height="36" rx="8" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.4"/>
+  <text x="240" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#2E6F40">植物プランクトンが爆発的に増加</text>
+  <path d="M240,168 L240,186" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <rect x="34" y="190" width="124" height="44" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="96" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">動物プランクトン</text>
+  <text x="96" y="224" text-anchor="middle" font-size="9" fill="#5F666D">が集まる</text>
+  <path d="M158,212 L176,212" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <rect x="180" y="190" width="120" height="44" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="240" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">イワシ・サンマなど</text>
+  <text x="240" y="224" text-anchor="middle" font-size="9" fill="#5F666D">小魚が大群に</text>
+  <path d="M300,212 L318,212" stroke="#2B4C7E" stroke-width="2" marker-end="url(#arrChain)"/>
+  <rect x="322" y="190" width="124" height="44" rx="8" fill="#EEF2F7" stroke="#2B4C7E"/>
+  <text x="384" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2B4C7E">カツオ・マグロなど</text>
+  <text x="384" y="224" text-anchor="middle" font-size="9" fill="#1F2328">大型回遊魚が集結！</text>
+</svg>

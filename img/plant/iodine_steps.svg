@@ -1,0 +1,50 @@
+<svg viewBox="0 0 700 224" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="stArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#5F666D"/></marker>
+  </defs>
+  <rect width="700" height="224" fill="#FFFFFF"/>
+  <text x="350" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">葉のデンプンを調べる手順（ヨウ素液反応の4ステップ）</text>
+
+  <!-- Step 1 -->
+  <rect x="18" y="46" width="144" height="148" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.4"/>
+  <text x="90" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">① お湯で煮る</text>
+  <rect x="60" y="84" width="60" height="58" rx="4" fill="#DCE9F5" stroke="#475569" stroke-width="1.8"/>
+  <ellipse cx="90" cy="116" rx="18" ry="8" fill="#4E9F58" stroke="#2E6F40" stroke-width="1.2"/>
+  <text x="90" y="162" text-anchor="middle" font-size="9.5" fill="#1F2328">葉をやわらかくし、</text>
+  <text x="90" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">はたらきを止める</text>
+
+  <line x1="164" y1="120" x2="184" y2="120" stroke="#5F666D" stroke-width="2" marker-end="url(#stArr)"/>
+
+  <!-- Step 2: Highlighted water bath (湯せん) -->
+  <rect x="188" y="46" width="154" height="148" rx="10" fill="#FAF0E1" stroke="#B45309" stroke-width="2"/>
+  <text x="265" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#8C5A1E">② 湯せんで脱色</text>
+  <!-- Outer beaker of hot water -->
+  <rect x="231" y="82" width="68" height="62" rx="4" fill="#DCE9F5" stroke="#475569" stroke-width="1.8"/>
+  <!-- Inner test tube with ethanol -->
+  <rect x="252" y="74" width="26" height="56" rx="10" fill="#FFFFFF" stroke="#8C5A1E" stroke-width="1.8"/>
+  <ellipse cx="265" cy="110" rx="8" ry="12" fill="#A7D7B0" stroke="#2E6F40" stroke-width="1"/>
+  <text x="265" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8C5A1E">エタノールは直接</text>
+  <text x="265" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8C5A1E">火にかけず「湯せん」</text>
+
+  <line x1="344" y1="120" x2="364" y2="120" stroke="#5F666D" stroke-width="2" marker-end="url(#stArr)"/>
+
+  <!-- Step 3 -->
+  <rect x="368" y="46" width="144" height="148" rx="10" fill="#FDFCF9" stroke="#CBC8BE" stroke-width="1.4"/>
+  <text x="440" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">③ 水で洗う</text>
+  <rect x="410" y="84" width="60" height="58" rx="4" fill="#EEF6FC" stroke="#475569" stroke-width="1.8"/>
+  <ellipse cx="440" cy="116" rx="18" ry="8" fill="#F3F0D7" stroke="#A3A07C" stroke-width="1.2"/>
+  <text x="440" y="162" text-anchor="middle" font-size="9.5" fill="#1F2328">白くぬけた葉を</text>
+  <text x="440" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">やさしくすすぐ</text>
+
+  <line x1="514" y1="120" x2="534" y2="120" stroke="#5F666D" stroke-width="2" marker-end="url(#stArr)"/>
+
+  <!-- Step 4 -->
+  <rect x="538" y="46" width="144" height="148" rx="10" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.4"/>
+  <text x="610" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">④ ヨウ素液</text>
+  <rect x="580" y="96" width="60" height="34" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+  <ellipse cx="610" cy="113" rx="18" ry="8" fill="#7C6BB8" stroke="#4C3A8A" stroke-width="1.2"/>
+  <text x="610" y="162" text-anchor="middle" font-size="9.5" fill="#1F2328">デンプンがあれば</text>
+  <text x="610" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">青むらさき色に変化</text>
+
+  <text x="350" y="212" text-anchor="middle" font-size="9.8" fill="#5F666D">注目：②でなぜ「湯せん」にするのかを考えよう。</text>
+</svg>

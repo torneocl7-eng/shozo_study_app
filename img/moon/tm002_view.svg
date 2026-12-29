@@ -1,0 +1,35 @@
+<svg viewBox="0 0 580 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="230" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">出・南中・沈の時計盤早見表（すべて6時間間隔）</text>
+
+  <!-- Table headers -->
+  <rect x="30" y="44" width="520" height="30" rx="6" fill="#E2E8F0"/>
+  <text x="115" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">月の形</text>
+  <text x="245" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">東からの出</text>
+  <text x="365" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#A63A3A">南中（一番高い）</text>
+  <text x="485" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">西への沈</text>
+
+  <rect x="30" y="80" width="520" height="34" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="115" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">新月</text>
+  <text x="245" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">6時ごろ</text>
+  <text x="365" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">12時ごろ</text>
+  <text x="485" y="102" text-anchor="middle" font-size="10.5" fill="#1F2328">18時ごろ</text>
+
+  <rect x="30" y="114" width="520" height="34" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="115" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">上弦の月</text>
+  <text x="245" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">12時ごろ</text>
+  <text x="365" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">18時ごろ</text>
+  <text x="485" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A63A3A">0時ごろ</text>
+
+  <rect x="30" y="148" width="520" height="34" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="115" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">満月</text>
+  <text x="245" y="170" text-anchor="middle" font-size="10.5" fill="#1F2328">18時ごろ</text>
+  <text x="365" y="170" text-anchor="middle" font-size="10.5" fill="#1F2328">0時ごろ</text>
+  <text x="485" y="170" text-anchor="middle" font-size="10.5" fill="#1F2328">6時ごろ</text>
+
+  <rect x="30" y="182" width="520" height="34" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="115" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">下弦の月</text>
+  <text x="245" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">0時ごろ</text>
+  <text x="365" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">6時ごろ</text>
+  <text x="485" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B4C7E">12時ごろ</text>
+</svg>

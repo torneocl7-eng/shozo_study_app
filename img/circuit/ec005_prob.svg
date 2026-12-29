@@ -1,0 +1,46 @@
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="600" height="260" fill="#FFFFFF"/>
+  <text x="300" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問5：回路X・Yと明るさの経過時間グラフ</text>
+
+  <!-- Left: Mini schematic X & Y (no spoilers!) -->
+  <rect x="20" y="42" width="210" height="92" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="125" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#A63A3A">回路X：電池2個（直列）＋電球1</text>
+  <rect x="44" y="74" width="162" height="44" fill="none" stroke="#1F2328" stroke-width="2"/>
+  <circle cx="125" cy="74" r="10" fill="#FEF9C3" stroke="#1F2328" stroke-width="1.8"/>
+  <rect x="92" y="108" width="66" height="20" fill="#FFFFFF"/>
+  <line x1="100" y1="112" x2="100" y2="124" stroke="#1F2328" stroke-width="4"/>
+  <line x1="112" y1="107" x2="112" y2="129" stroke="#1F2328" stroke-width="2.2"/>
+  <line x1="138" y1="112" x2="138" y2="124" stroke="#1F2328" stroke-width="4"/>
+  <line x1="150" y1="107" x2="150" y2="129" stroke="#1F2328" stroke-width="2.2"/>
+
+  <rect x="20" y="148" width="210" height="96" rx="8" fill="#FDFCF9" stroke="#CBC8BE"/>
+  <text x="125" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#2B4C7E">回路Y：電池2個（並列）＋電球1</text>
+  <rect x="44" y="180" width="162" height="50" fill="none" stroke="#1F2328" stroke-width="2"/>
+  <circle cx="125" cy="180" r="10" fill="#FEF9C3" stroke="#1F2328" stroke-width="1.8"/>
+  <path d="M84,230 L84,212 L166,212 L166,230" fill="none" stroke="#1F2328" stroke-width="1.8"/>
+  <rect x="112" y="203" width="26" height="18" fill="#FDFCF9"/>
+  <line x1="118" y1="207" x2="118" y2="217" stroke="#1F2328" stroke-width="3.6"/>
+  <line x1="128" y1="203" x2="128" y2="221" stroke="#1F2328" stroke-width="2"/>
+  <rect x="112" y="221" width="26" height="18" fill="#FDFCF9"/>
+  <line x1="118" y1="225" x2="118" y2="235" stroke="#1F2328" stroke-width="3.6"/>
+  <line x1="128" y1="221" x2="128" y2="239" stroke="#1F2328" stroke-width="2"/>
+
+  <!-- Right: Clean brightness vs time graph (ALL SPOILER ANNOTATIONS REMOVED) -->
+  <rect x="256" y="42" width="324" height="202" rx="8" fill="#F8FAFC" stroke="#CBC8BE"/>
+  <line x1="296" y1="212" x2="554" y2="212" stroke="#334155" stroke-width="1.8"/>
+  <line x1="296" y1="64" x2="296" y2="212" stroke="#334155" stroke-width="1.8"/>
+  <text x="278" y="138" text-anchor="middle" font-size="9.5" fill="#334155">明るさ</text>
+  <text x="425" y="232" text-anchor="middle" font-size="9.5" fill="#334155">経過時間（時間）</text>
+  <text x="296" y="224" text-anchor="middle" font-size="8.5" fill="#5F666D">0h</text>
+  <text x="360" y="224" text-anchor="middle" font-size="8.5" fill="#5F666D">2h</text>
+  <text x="424" y="224" text-anchor="middle" font-size="8.5" fill="#5F666D">4h</text>
+  <text x="488" y="224" text-anchor="middle" font-size="8.5" fill="#5F666D">8h</text>
+  <text x="542" y="224" text-anchor="middle" font-size="8.5" fill="#5F666D">12h</text>
+
+  <!-- Pure lines X and Y only (no crossover marker or spoiler label!) -->
+  <polyline points="296,76 350,80 374,118 400,208" fill="none" stroke="#A63A3A" stroke-width="3"/>
+  <text x="322" y="72" font-size="10.5" font-weight="700" fill="#A63A3A">X</text>
+
+  <polyline points="296,138 480,142 522,166 544,208" fill="none" stroke="#2B4C7E" stroke-width="3"/>
+  <text x="466" y="132" font-size="10.5" font-weight="700" fill="#2B4C7E">Y</text>
+</svg>

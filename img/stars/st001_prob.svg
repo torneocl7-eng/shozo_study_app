@@ -1,0 +1,57 @@
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="st1p_blk" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#1F2328"/></marker>
+    <marker id="st1p_red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect width="600" height="360" fill="#FFFFFF"/>
+  <text x="300" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問1（問題図）：公転軌道と位置A〜D・外周スクリーン枠</text>
+
+  <!-- Orbit -->
+  <circle cx="300" cy="182" r="88" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path d="M 364 120 A 88 88 0 0 0 338 102" fill="none" stroke="#1F2328" stroke-width="1.6" marker-end="url(#st1p_blk)"/>
+  <text x="394" y="108" font-size="9.5" fill="#1F2328">公転・自転：反時計回り</text>
+
+  <!-- Sun -->
+  <circle cx="300" cy="182" r="20" fill="#FEF08A" stroke="#1F2328" stroke-width="1.8"/>
+  <text x="300" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">太陽</text>
+
+  <!-- Empty outer screen frames (no season/constellation names) -->
+  <rect x="215" y="42" width="170" height="34" rx="5" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="300" y="63" text-anchor="middle" font-size="10" fill="#475569">スクリーン枠（？）</text>
+
+  <rect x="215" y="294" width="170" height="34" rx="5" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="300" y="315" text-anchor="middle" font-size="10" fill="#475569">スクリーン枠（？）</text>
+
+  <rect x="24" y="152" width="136" height="60" rx="5" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="92" y="186" text-anchor="middle" font-size="10" fill="#475569">スクリーン枠（？）</text>
+
+  <rect x="440" y="152" width="136" height="60" rx="5" fill="#F8FAFC" stroke="#1F2328" stroke-width="1.4"/>
+  <text x="508" y="186" text-anchor="middle" font-size="10" fill="#475569">スクリーン枠（？）</text>
+
+  <!-- Positions A, B, C, D -->
+  <!-- A (Right) -->
+  <circle cx="388" cy="182" r="14" fill="#93C5FD" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M388,168 A14,14 0 0,0 388,196 Z" fill="#FFFFFF"/>
+  <text x="414" y="186" font-size="11.5" font-weight="700" fill="#1F2328">A</text>
+
+  <!-- B (Top) -->
+  <circle cx="300" cy="94" r="14" fill="#93C5FD" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M286,94 A14,14 0 0,0 314,94 Z" fill="#FFFFFF"/>
+  <text x="326" y="98" font-size="11.5" font-weight="700" fill="#1F2328">B</text>
+
+  <!-- C (Left) -->
+  <circle cx="212" cy="182" r="14" fill="#93C5FD" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M212,168 A14,14 0 0,1 212,196 Z" fill="#FFFFFF"/>
+  <text x="184" y="186" font-size="11.5" font-weight="700" fill="#1F2328">C</text>
+
+  <!-- D (Bottom) -->
+  <circle cx="300" cy="270" r="14" fill="#93C5FD" stroke="#1F2328" stroke-width="1.5"/>
+  <path d="M286,270 A14,14 0 0,1 314,270 Z" fill="#FFFFFF"/>
+  <text x="326" y="274" font-size="11.5" font-weight="700" fill="#1F2328">D</text>
+
+  <!-- 20:00 indicator arrow at D (no answer hint) -->
+  <line x1="288" y1="277" x2="250" y2="299" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#st1p_red)"/>
+  <text x="242" y="294" text-anchor="end" font-size="9.5" font-weight="700" fill="#B91C1C">20時</text>
+
+  <text x="300" y="346" text-anchor="middle" font-size="9.5" fill="#475569">※青い半円は地球の夜側。位置A〜Dと20時の視線方向を考えてみよう。</text>
+</svg>

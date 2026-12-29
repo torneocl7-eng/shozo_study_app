@@ -1,0 +1,59 @@
+<svg viewBox="0 0 460 310" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="460" height="310" fill="#FFFFFF"/>
+  <text x="230" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">トウモロコシの茎の横断面（模式図）</text>
+
+  <!-- Outer epidermis -->
+  <circle cx="230" cy="162" r="108" fill="#DCEAD9" stroke="#2E6F40" stroke-width="5"/>
+  <circle cx="230" cy="162" r="97" fill="#F9F7F0" stroke="#A3B89E" stroke-width="1"/>
+
+  <!-- Scattered vascular bundles across entire cross-section -->
+  <!-- Inner = red (道管), outer side slightly facing outside = blue (師管) -->
+  <g fill="#E06C75" stroke="#A63A3A" stroke-width="1">
+    <circle cx="230" cy="158" r="7"/>
+    <circle cx="195" cy="142" r="6.5"/>
+    <circle cx="268" cy="140" r="6.5"/>
+    <circle cx="204" cy="192" r="6.5"/>
+    <circle cx="258" cy="190" r="6.5"/>
+    <circle cx="230" cy="112" r="6"/>
+    <circle cx="164" cy="166" r="6"/>
+    <circle cx="294" cy="164" r="6"/>
+    <circle cx="230" cy="218" r="6"/>
+    <circle cx="182" cy="108" r="5"/>
+    <circle cx="278" cy="106" r="5"/>
+    <circle cx="174" cy="214" r="5"/>
+    <circle cx="286" cy="214" r="5"/>
+    <circle cx="208" cy="86" r="4.5"/>
+    <circle cx="256" cy="84" r="4.5"/>
+    <circle cx="148" cy="134" r="4.5"/>
+    <circle cx="312" cy="136" r="4.5"/>
+    <circle cx="150" cy="194" r="4.5"/>
+    <circle cx="310" cy="192" r="4.5"/>
+    <circle cx="204" cy="238" r="4.5"/>
+    <circle cx="258" cy="238" r="4.5"/>
+  </g>
+  <g fill="#93B7DF" stroke="#2B4C7E" stroke-width="0.9">
+    <circle cx="230" cy="149" r="3.5"/>
+    <circle cx="190" cy="134" r="3.2"/>
+    <circle cx="274" cy="132" r="3.2"/>
+    <circle cx="199" cy="200" r="3.2"/>
+    <circle cx="264" cy="198" r="3.2"/>
+    <circle cx="230" cy="103" r="3"/>
+    <circle cx="156" cy="166" r="3"/>
+    <circle cx="302" cy="164" r="3"/>
+    <circle cx="230" cy="226" r="3"/>
+    <circle cx="176" cy="101" r="2.6"/>
+    <circle cx="284" cy="99" r="2.6"/>
+    <circle cx="168" cy="220" r="2.6"/>
+    <circle cx="292" cy="220" r="2.6"/>
+    <circle cx="205" cy="79" r="2.4"/>
+    <circle cx="259" cy="77" r="2.4"/>
+    <circle cx="142" cy="131" r="2.4"/>
+    <circle cx="318" cy="133" r="2.4"/>
+    <circle cx="144" cy="197" r="2.4"/>
+    <circle cx="316" cy="195" r="2.4"/>
+    <circle cx="201" cy="244" r="2.4"/>
+    <circle cx="261" cy="244" r="2.4"/>
+  </g>
+
+  <text x="230" y="294" text-anchor="middle" font-size="10" fill="#5F666D">維管束が断面全体に散らばって並んでいる</text>
+</svg>

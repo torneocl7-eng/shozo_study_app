@@ -1,0 +1,50 @@
+<svg viewBox="0 0 580 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="sunArr2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#D97706"/></marker>
+  </defs>
+  <rect width="580" height="280" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問2：地球上の観測点（A〜D）と月軌道（問題図）</text>
+
+  <!-- Sunlight from right -->
+  <line x1="538" y1="86" x2="466" y2="86" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr2)"/>
+  <line x1="538" y1="146" x2="466" y2="146" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr2)"/>
+  <line x1="538" y1="206" x2="466" y2="206" stroke="#D97706" stroke-width="2" marker-end="url(#sunArr2)"/>
+  <text x="512" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#D97706">太陽光 →</text>
+
+  <!-- Orbit -->
+  <circle cx="260" cy="146" r="96" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Earth -->
+  <circle cx="260" cy="146" r="34" fill="#334155" stroke="#1F2328" stroke-width="1.8"/>
+  <path d="M260,112 A34,34 0 0,1 260,180 Z" fill="#93C5FD"/>
+  <text x="260" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">地球</text>
+
+  <!-- 4 Observer dots A(right), B(top), C(left), D(bottom) — NO time spoilers! -->
+  <circle cx="294" cy="146" r="6" fill="#A63A3A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="312" y="150" font-size="11.5" font-weight="700" fill="#A63A3A">A</text>
+  <circle cx="260" cy="112" r="6" fill="#A63A3A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="260" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">B</text>
+  <circle cx="226" cy="146" r="6" fill="#A63A3A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="208" y="150" text-anchor="end" font-size="11.5" font-weight="700" fill="#A63A3A">C</text>
+  <circle cx="260" cy="180" r="6" fill="#A63A3A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="260" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A3A">D</text>
+
+  <!-- 4 Moon dots (no phase names!) -->
+  <circle cx="356" cy="146" r="12" fill="#475569" stroke="#1F2328" stroke-width="1.4"/>
+  <path d="M356,134 A12,12 0 0,1 356,158 Z" fill="#FEF08A"/>
+  <text x="380" y="150" font-size="11" font-weight="700" fill="#1F2328">①</text>
+
+  <circle cx="260" cy="50" r="12" fill="#475569" stroke="#1F2328" stroke-width="1.4"/>
+  <path d="M260,38 A12,12 0 0,1 260,62 Z" fill="#FEF08A"/>
+  <text x="260" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">③</text>
+
+  <circle cx="164" cy="146" r="12" fill="#475569" stroke="#1F2328" stroke-width="1.4"/>
+  <path d="M164,134 A12,12 0 0,1 164,158 Z" fill="#FEF08A"/>
+  <text x="140" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#1F2328">⑤</text>
+
+  <circle cx="260" cy="242" r="12" fill="#475569" stroke="#1F2328" stroke-width="1.4"/>
+  <path d="M260,230 A12,12 0 0,1 260,254 Z" fill="#FEF08A"/>
+  <text x="260" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">⑦</text>
+
+  <text x="290" y="276" text-anchor="middle" font-size="9.5" fill="#5F666D">※A〜Dは地球の自転（反時計回り）で移動する観測者の4つの位置。</text>
+</svg>

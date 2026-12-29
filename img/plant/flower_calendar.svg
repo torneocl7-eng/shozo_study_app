@@ -1,0 +1,47 @@
+<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="680" height="264" fill="#FFFFFF"/>
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">季節の移り変わりと花暦（気温・昼の長さ）</text>
+
+  <!-- 4 Season Columns -->
+  <rect x="44" y="42" width="152" height="156" rx="8" fill="#FFF1F2" stroke="#FBCFE8"/>
+  <text x="120" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#9D174D">春（3〜5月）</text>
+  <text x="120" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">サクラ・アブラナ</text>
+  <text x="120" y="190" text-anchor="middle" font-size="9.5" fill="#1F2328">ホウレンソウ</text>
+
+  <rect x="200" y="42" width="152" height="156" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="276" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">夏（6〜8月）</text>
+  <text x="276" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">ヒマワリ・ヘチマ</text>
+  <text x="276" y="190" text-anchor="middle" font-size="9.5" fill="#1F2328">アサガオ（咲き始め）</text>
+
+  <rect x="356" y="42" width="152" height="156" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="432" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">秋（9〜11月）</text>
+  <text x="432" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">コスモス・キク</text>
+  <text x="432" y="190" text-anchor="middle" font-size="9.5" fill="#1F2328">ススキ</text>
+
+  <rect x="512" y="42" width="144" height="156" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="584" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">冬（12〜2月）</text>
+  <text x="584" y="176" text-anchor="middle" font-size="9.5" fill="#1F2328">ウメ（遅冬〜早春）</text>
+  <text x="584" y="190" text-anchor="middle" font-size="9.5" fill="#1F2328">冬芽で寒さを耐える</text>
+
+  <!-- Daylight length bars (behind temp curve) -->
+  <rect x="92" y="110" width="56" height="46" rx="3" fill="#FCD34D" fill-opacity="0.5"/>
+  <rect x="248" y="76" width="56" height="80" rx="3" fill="#FCD34D" fill-opacity="0.55"/>
+  <rect x="404" y="112" width="56" height="44" rx="3" fill="#FCD34D" fill-opacity="0.5"/>
+  <rect x="556" y="132" width="56" height="24" rx="3" fill="#FCD34D" fill-opacity="0.45"/>
+
+  <!-- Temperature curve -->
+  <polyline points="80,142 120,124 276,84 432,118 584,148" fill="none" stroke="#A63A3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="120" cy="124" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <circle cx="276" cy="84" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <circle cx="432" cy="118" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+  <circle cx="584" cy="148" r="4" fill="#FFFFFF" stroke="#A63A3A" stroke-width="2"/>
+
+  <!-- Legend -->
+  <rect x="120" y="210" width="440" height="26" rx="6" fill="#F7F6F2" stroke="#E2E0D8"/>
+  <line x1="148" y1="223" x2="176" y2="223" stroke="#A63A3A" stroke-width="3"/>
+  <text x="184" y="227" font-size="10" fill="#1F2328">気温の変化</text>
+  <rect x="280" y="217" width="22" height="12" rx="2" fill="#FCD34D" fill-opacity="0.7"/>
+  <text x="310" y="227" font-size="10" fill="#1F2328">昼の長さ（長日・短日のサイン）</text>
+
+  <text x="340" y="254" text-anchor="middle" font-size="9.5" fill="#5F666D">ヒント：アサガオ・コスモスは「夜が長くなると」花芽をつくりやすい（短日植物）。</text>
+</svg>

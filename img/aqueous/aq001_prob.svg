@@ -1,0 +1,46 @@
+<svg viewBox="0 0 580 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="250" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問1：未知の液A・B・Cの試験結果（問題図）</text>
+
+  <!-- Table headers -->
+  <rect x="44" y="44" width="492" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="116" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">未知の液</text>
+  <text x="242" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">青色リトマス紙</text>
+  <text x="366" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">赤色リトマス紙</text>
+  <text x="480" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2328">BTB溶液</text>
+
+  <!-- Row A: blue->red, red->no change, BTB masked -->
+  <rect x="44" y="84" width="492" height="44" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <circle cx="116" cy="106" r="15" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+  <text x="116" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">液A</text>
+  <rect x="206" y="96" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="242" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">赤に変化</text>
+  <rect x="330" y="96" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="366" y="110" text-anchor="middle" font-size="10" fill="#475569">変化なし</text>
+  <rect x="450" y="96" width="60" height="20" rx="4" fill="#CBD5E1" stroke="#64748B"/>
+  <text x="480" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">？色</text>
+
+  <!-- Row B: no change, no change, BTB masked -->
+  <rect x="44" y="132" width="492" height="44" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <circle cx="116" cy="154" r="15" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+  <text x="116" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">液B</text>
+  <rect x="206" y="144" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="242" y="158" text-anchor="middle" font-size="10" fill="#475569">変化なし</text>
+  <rect x="330" y="144" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="366" y="158" text-anchor="middle" font-size="10" fill="#475569">変化なし</text>
+  <rect x="450" y="144" width="60" height="20" rx="4" fill="#CBD5E1" stroke="#64748B"/>
+  <text x="480" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">？色</text>
+
+  <!-- Row C: no change, red->blue, BTB masked -->
+  <rect x="44" y="180" width="492" height="44" fill="#FDFCF9" stroke="#CBD5E1"/>
+  <circle cx="116" cy="202" r="15" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+  <text x="116" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">液C</text>
+  <rect x="206" y="192" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="242" y="206" text-anchor="middle" font-size="10" fill="#475569">変化なし</text>
+  <rect x="330" y="192" width="72" height="20" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="366" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">青に変化</text>
+  <rect x="450" y="192" width="60" height="20" rx="4" fill="#CBD5E1" stroke="#64748B"/>
+  <text x="480" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">？色</text>
+
+  <text x="290" y="242" text-anchor="middle" font-size="9.6" fill="#5F666D">※BTB溶液の色は伏せてある。リトマス紙の変化から液性を整理しよう。</text>
+</svg>

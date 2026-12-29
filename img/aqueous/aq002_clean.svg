@@ -1,0 +1,45 @@
+<svg viewBox="0 0 580 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="250" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：5種類の水溶液の判別ルート（二分木）</text>
+
+  <!-- Root -->
+  <rect x="210" y="38" width="160" height="28" rx="6" fill="#E2E8F0" stroke="#475569"/>
+  <text x="290" y="56" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1F2328">① BTB溶液で液性を分類</text>
+
+  <!-- Acidic -->
+  <line x1="250" y1="66" x2="105" y2="94" stroke="#A63A3A" stroke-width="1.8"/>
+  <rect x="34" y="94" width="142" height="26" rx="6" fill="#FEF2F2" stroke="#A63A3A"/>
+  <text x="105" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#A63A3A">黄（酸性）：①・②</text>
+  <line x1="78" y1="120" x2="62" y2="152" stroke="#A63A3A" stroke-width="1.4"/>
+  <line x1="132" y1="120" x2="148" y2="152" stroke="#A63A3A" stroke-width="1.4"/>
+  <rect x="18" y="152" width="84" height="44" rx="6" fill="#FFFFFF" stroke="#A63A3A"/>
+  <text x="60" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">① 塩酸</text>
+  <text x="60" y="186" text-anchor="middle" font-size="8.6" fill="#5F666D">Al・Fe溶ける</text>
+  <rect x="110" y="152" width="84" height="44" rx="6" fill="#FFFFFF" stroke="#A63A3A"/>
+  <text x="152" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A63A3A">② 炭酸水</text>
+  <text x="152" y="186" text-anchor="middle" font-size="8.6" fill="#5F666D">CO₂発生</text>
+
+  <!-- Neutral -->
+  <line x1="290" y1="66" x2="290" y2="94" stroke="#2E6F40" stroke-width="1.8"/>
+  <rect x="219" y="94" width="142" height="26" rx="6" fill="#F0FDF4" stroke="#2E6F40"/>
+  <text x="290" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#2E6F40">緑（中性）：③</text>
+  <line x1="290" y1="120" x2="290" y2="152" stroke="#2E6F40" stroke-width="1.4"/>
+  <rect x="234" y="152" width="112" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F40"/>
+  <text x="290" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2E6F40">③ 食塩水</text>
+  <text x="290" y="186" text-anchor="middle" font-size="8.6" fill="#5F666D">蒸発で白い残渣</text>
+
+  <!-- Alkaline -->
+  <line x1="330" y1="66" x2="475" y2="94" stroke="#2B4C7E" stroke-width="1.8"/>
+  <rect x="404" y="94" width="142" height="26" rx="6" fill="#EEF2F7" stroke="#2B4C7E"/>
+  <text x="475" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#2B4C7E">青（アルカリ）：④・⑤</text>
+  <line x1="448" y1="120" x2="432" y2="152" stroke="#2B4C7E" stroke-width="1.4"/>
+  <line x1="502" y1="120" x2="518" y2="152" stroke="#2B4C7E" stroke-width="1.4"/>
+  <rect x="380" y="152" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#2B4C7E"/>
+  <text x="425" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">④ 石灰水</text>
+  <text x="425" y="186" text-anchor="middle" font-size="8.6" fill="#5F666D">CO₂で白濁</text>
+  <rect x="476" y="152" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#2B4C7E"/>
+  <text x="521" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">⑤ NaOH水溶液</text>
+  <text x="521" y="186" text-anchor="middle" font-size="8.6" fill="#5F666D">Alのみ溶かす</text>
+
+  <text x="290" y="230" text-anchor="middle" font-size="9.6" fill="#5F666D">手順：①液性（BTB）→ ②気体・CO₂・残渣 → ③金属反応で5種類すべて1本に確定！</text>
+</svg>

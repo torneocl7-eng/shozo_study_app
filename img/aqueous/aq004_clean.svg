@@ -1,0 +1,31 @@
+<svg viewBox="0 0 580 242" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="242" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：ろ過装置の正しい作法（3つの固定ルール）</text>
+
+  <!-- Funnel & Receiving Beaker with stem touching inner wall -->
+  <polygon points="154,74 234,74 198,132 190,132" fill="#EEF2F7" stroke="#475569" stroke-width="2"/>
+  <!-- Liquid BELOW top edge of filter paper -->
+  <polygon points="168,94 220,94 197,128 191,128" fill="#93C5FD"/>
+  <!-- Filter paper edge -->
+  <line x1="160" y1="80" x2="228" y2="80" stroke="#A63A3A" stroke-width="1.6" stroke-dasharray="4 2"/>
+  <!-- Stem touching right inner wall of beaker -->
+  <line x1="196" y1="132" x2="218" y2="176" stroke="#475569" stroke-width="2.4"/>
+  <rect x="148" y="152" width="76" height="58" fill="none" stroke="#475569" stroke-width="2"/>
+  <!-- Glass rod guiding liquid -->
+  <line x1="112" y1="54" x2="176" y2="108" stroke="#2B4C7E" stroke-width="3"/>
+
+  <!-- 3 callout boxes on right -->
+  <rect x="272" y="54" width="278" height="44" rx="7" fill="#EEF2F7" stroke="#93C5FD"/>
+  <text x="411" y="72" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2B4C7E">① ガラス棒に液を伝わせて注ぐ</text>
+  <text x="411" y="88" text-anchor="middle" font-size="9" fill="#5F666D">飛び散り・ろ紙の破れを防ぐ</text>
+
+  <rect x="272" y="108" width="278" height="44" rx="7" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="411" y="126" text-anchor="middle" font-size="10.2" font-weight="700" fill="#A63A3A">② 液面はろ紙の上端より低く保つ</text>
+  <text x="411" y="142" text-anchor="middle" font-size="9" fill="#5F666D">あふれると未ろ過の液が漏れて濁る</text>
+
+  <rect x="272" y="162" width="278" height="44" rx="7" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="411" y="180" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2E6F40">③ ろうとの脚をビーカーの壁につける</text>
+  <text x="411" y="196" text-anchor="middle" font-size="9" fill="#5F666D">ろ液が静かに流れ、はね返りを防ぐ</text>
+
+  <text x="290" y="230" text-anchor="middle" font-size="9.5" fill="#5F666D">※ろ紙が破れていたり、液面がろ紙の上端を越えると、ろ液が濁る。</text>
+</svg>

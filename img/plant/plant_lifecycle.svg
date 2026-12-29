@@ -1,0 +1,53 @@
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="lcArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6F40"/></marker>
+  </defs>
+  <rect width="700" height="220" fill="#FFFFFF"/>
+  <text x="350" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328">植物の1年のリレー（どこが1つ止まると次が止まる？）</text>
+
+  <!-- 5 Nodes -->
+  <rect x="18" y="58" width="114" height="90" rx="10" fill="#FAF0E1" stroke="#B45309" stroke-width="1.6"/>
+  <text x="75" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#8C5A1E">① 発芽</text>
+  <text x="75" y="106" text-anchor="middle" font-size="9.5" fill="#1F2328">水・空気・温度</text>
+  <text x="75" y="122" text-anchor="middle" font-size="9.5" fill="#5F666D">種子の養分で</text>
+  <text x="75" y="136" text-anchor="middle" font-size="9.5" fill="#5F666D">芽・根が出る</text>
+
+  <line x1="133" y1="103" x2="152" y2="103" stroke="#2E6F40" stroke-width="2.2" marker-end="url(#lcArr)"/>
+
+  <rect x="156" y="58" width="114" height="90" rx="10" fill="#EEF2F7" stroke="#2B4C7E" stroke-width="1.6"/>
+  <text x="213" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#2B4C7E">② 流通</text>
+  <text x="213" y="106" text-anchor="middle" font-size="9.5" fill="#1F2328">道管・師管・蒸散</text>
+  <text x="213" y="122" text-anchor="middle" font-size="9.5" fill="#5F666D">水と養分を</text>
+  <text x="213" y="136" text-anchor="middle" font-size="9.5" fill="#5F666D">全身へ運ぶ</text>
+
+  <line x1="271" y1="103" x2="290" y2="103" stroke="#2E6F40" stroke-width="2.2" marker-end="url(#lcArr)"/>
+
+  <rect x="294" y="58" width="114" height="90" rx="10" fill="#F1F7F2" stroke="#2E6F40" stroke-width="1.6"/>
+  <text x="351" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">③ 光合成・呼吸</text>
+  <text x="351" y="106" text-anchor="middle" font-size="9.5" fill="#1F2328">光・水・CO₂</text>
+  <text x="351" y="122" text-anchor="middle" font-size="9.5" fill="#5F666D">自分で養分を</text>
+  <text x="351" y="136" text-anchor="middle" font-size="9.5" fill="#5F666D">つくり成長する</text>
+
+  <line x1="409" y1="103" x2="428" y2="103" stroke="#2E6F40" stroke-width="2.2" marker-end="url(#lcArr)"/>
+
+  <rect x="432" y="58" width="114" height="90" rx="10" fill="#FFF1F2" stroke="#A63A3A" stroke-width="1.6"/>
+  <text x="489" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">④ 受粉</text>
+  <text x="489" y="106" text-anchor="middle" font-size="9.5" fill="#1F2328">虫媒・風媒</text>
+  <text x="489" y="122" text-anchor="middle" font-size="9.5" fill="#5F666D">花粉をめしべの</text>
+  <text x="489" y="136" text-anchor="middle" font-size="9.5" fill="#5F666D">柱頭へ届ける</text>
+
+  <line x1="547" y1="103" x2="566" y2="103" stroke="#2E6F40" stroke-width="2.2" marker-end="url(#lcArr)"/>
+
+  <rect x="570" y="58" width="112" height="90" rx="10" fill="#F7F6F2" stroke="#5F666D" stroke-width="1.6"/>
+  <text x="626" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">⑤ 種子形成</text>
+  <text x="626" y="106" text-anchor="middle" font-size="9.5" fill="#1F2328">子房→果実</text>
+  <text x="626" y="122" text-anchor="middle" font-size="9.5" fill="#5F666D">はいしゅ→種子</text>
+  <text x="626" y="136" text-anchor="middle" font-size="9.5" fill="#5F666D">次の世代へ</text>
+
+  <!-- Return arrow from ⑤ back to ① -->
+  <path d="M626,149 L626,184 L75,184 L75,152" fill="none" stroke="#2E6F40" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#lcArr)"/>
+  <rect x="275" y="173" width="150" height="22" rx="6" fill="#FFFFFF" stroke="#2E6F40"/>
+  <text x="350" y="188" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2E6F40">種子からまた①へ戻る</text>
+
+  <text x="350" y="210" text-anchor="middle" font-size="9.5" fill="#5F666D">どれか1つを選んで「①止まるしくみ → ②次の段階 → ③最終結果」の3段因果で説明しよう。</text>
+</svg>

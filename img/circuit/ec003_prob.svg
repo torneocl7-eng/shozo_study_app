@@ -1,0 +1,35 @@
+<svg viewBox="0 0 580 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <rect width="580" height="250" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">大問3：4個の乾電池と電球A（問題図）</text>
+
+  <rect x="64" y="68" width="452" height="122" fill="none" stroke="#1F2328" stroke-width="2.5"/>
+  <circle cx="290" cy="68" r="22" fill="#FFFDF5" stroke="#1F2328" stroke-width="2.2"/>
+  <text x="290" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">A</text>
+
+  <!-- 4 Batteries along bottom: ①(+right), ②(+LEFT=rev), ③(+right), ④(+right) -->
+  <!-- ① -->
+  <rect x="108" y="170" width="42" height="40" fill="#FFFFFF"/>
+  <line x1="118" y1="178" x2="118" y2="202" stroke="#1F2328" stroke-width="5.5"/>
+  <line x1="136" y1="170" x2="136" y2="210" stroke="#1F2328" stroke-width="3"/>
+  <text x="127" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5F666D">①</text>
+
+  <!-- ② REVERSED -->
+  <rect x="210" y="170" width="42" height="40" fill="#FFFFFF"/>
+  <line x1="220" y1="170" x2="220" y2="210" stroke="#1F2328" stroke-width="3"/>
+  <line x1="238" y1="178" x2="238" y2="202" stroke="#1F2328" stroke-width="5.5"/>
+  <text x="229" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5F666D">②</text>
+
+  <!-- ③ -->
+  <rect x="312" y="170" width="42" height="40" fill="#FFFFFF"/>
+  <line x1="322" y1="178" x2="322" y2="202" stroke="#1F2328" stroke-width="5.5"/>
+  <line x1="340" y1="170" x2="340" y2="210" stroke="#1F2328" stroke-width="3"/>
+  <text x="331" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5F666D">③</text>
+
+  <!-- ④ -->
+  <rect x="414" y="170" width="42" height="40" fill="#FFFFFF"/>
+  <line x1="424" y1="178" x2="424" y2="202" stroke="#1F2328" stroke-width="5.5"/>
+  <line x1="442" y1="170" x2="442" y2="210" stroke="#1F2328" stroke-width="3"/>
+  <text x="433" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5F666D">④</text>
+
+  <text x="290" y="234" text-anchor="middle" font-size="10" fill="#5F666D">長い線＝＋極 ／ 太く短い線＝－極。4本すべての向きを確認してから計算しよう！</text>
+</svg>

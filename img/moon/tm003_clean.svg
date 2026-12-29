@@ -1,0 +1,33 @@
+<svg viewBox="0 0 580 246" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="tm3R" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A63A3A"/></marker>
+  </defs>
+  <rect width="580" height="246" fill="#FFFFFF"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B4C7E">整理後：7日で反時計回り約90°進む（1日約12°・約50分遅れ）</text>
+
+  <circle cx="190" cy="134" r="76" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="190" cy="134" r="18" fill="#93C5FD" stroke="#1F2328" stroke-width="1.6"/>
+
+  <!-- Red sightline angle 90 deg -->
+  <line x1="190" y1="134" x2="190" y2="58" stroke="#A63A3A" stroke-width="2.2"/>
+  <line x1="190" y1="134" x2="114" y2="134" stroke="#A63A3A" stroke-width="2.2"/>
+  <path d="M190,112 A22,22 0 0,0 168,134" fill="none" stroke="#A63A3A" stroke-width="2"/>
+  <text x="158" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="#A63A3A">約90°</text>
+
+  <!-- Curved red arrow along orbit -->
+  <path d="M180,58 A76,76 0 0,0 116,120" fill="none" stroke="#A63A3A" stroke-width="3" marker-end="url(#tm3R)"/>
+
+  <circle cx="190" cy="58" r="10" fill="#FEF08A" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="210" y="54" font-size="10" font-weight="700" fill="#1F2328">今日</text>
+  <circle cx="114" cy="134" r="10" fill="#FEF08A" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="80" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">7日後</text>
+
+  <!-- Right summary box -->
+  <rect x="308" y="64" width="244" height="132" rx="10" fill="#EEF2F7" stroke="#C5D2E3"/>
+  <text x="430" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B4C7E">1日の公転ズレの計算</text>
+  <text x="430" y="118" text-anchor="middle" font-size="10.5" fill="#1F2328">360° ÷ 29.5日 ≒ 約12.2°／日</text>
+  <text x="430" y="142" text-anchor="middle" font-size="10.5" fill="#1F2328">地球が12.2°追いつく時間</text>
+  <text x="430" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#A63A3A">≒ 毎日 約50分 遅くなる！</text>
+
+  <text x="290" y="232" text-anchor="middle" font-size="9.8" fill="#5F666D">同じ時刻に見ると、月は毎日「西→東（反時計回り）」へ約12°ずれて見える。</text>
+</svg>

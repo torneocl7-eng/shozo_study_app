@@ -1,0 +1,29 @@
+<svg viewBox="0 0 580 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="w2nR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#991B1B"/></marker>
+  </defs>
+  <rect width="580" height="250" fill="#F8FAFC"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">水位ポンプモデル：Aバイパス(S2)と全体バイパス(S3)</text>
+
+  <rect x="40" y="54" width="52" height="142" rx="10" fill="#DBEAFE" stroke="#2B4C7E" stroke-width="2"/>
+  <text x="66" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B4C7E">ポンプ</text>
+
+  <!-- Upper water channel -->
+  <rect x="92" y="54" width="420" height="16" fill="#93C5FD" stroke="#2B4C7E" stroke-width="1.4"/>
+  <!-- Waterwheel A & B -->
+  <circle cx="220" cy="62" r="15" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+  <text x="220" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">A</text>
+  <circle cx="380" cy="62" r="15" fill="#FEF9C3" stroke="#B45309" stroke-width="1.8"/>
+  <text x="380" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">B</text>
+
+  <!-- Bypass S2 (skips A only) -->
+  <path d="M168,70 L168,118 L272,118 L272,74" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#w2nR)"/>
+  <text x="220" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#DC2626">S2：Aだけスキップ</text>
+
+  <!-- Bypass S3 (skips both A and B) -->
+  <path d="M132,70 L132,164 L468,164 L468,76" fill="none" stroke="#991B1B" stroke-width="4" marker-end="url(#w2nR)"/>
+  <text x="300" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">S3：水車ゼロの直通水路（段差ゼロ・激流ショート）</text>
+
+  <rect x="92" y="190" width="420" height="12" fill="#BFDBFE" stroke="#2B4C7E" stroke-width="1.2"/>
+  <text x="290" y="228" text-anchor="middle" font-size="10" fill="#5F666D">S2は「Aの両端の段差だけゼロ」、S3は「A・Bまとめてスキップ＝全体ショート」。</text>
+</svg>

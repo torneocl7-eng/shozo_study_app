@@ -1,0 +1,55 @@
+<svg viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="inT_red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect width="580" height="320" fill="#FFFFFF"/>
+  <text x="290" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B91C1C">大問3（解説図）：気門 → 気管の直接分岐ルートと体サイズ限界</text>
+
+  <!-- Abstract schematic box -->
+  <rect x="86" y="58" width="408" height="170" rx="12" fill="#F8FAFC" stroke="#1F2328" stroke-width="2"/>
+  <text x="290" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2328">酸素の直接配達ルート（赤血球・肺を使わない）</text>
+
+  <!-- Spiracles -->
+  <rect x="78" y="106" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+  <rect x="78" y="168" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+  <rect x="486" y="106" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+  <rect x="486" y="168" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+
+  <!-- Branching red trachea pipes -->
+  <line x1="94" y1="113" x2="180" y2="113" stroke="#B91C1C" stroke-width="3.2"/>
+  <line x1="180" y1="113" x2="238" y2="96" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+  <line x1="180" y1="113" x2="246" y2="128" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+
+  <line x1="94" y1="175" x2="180" y2="175" stroke="#B91C1C" stroke-width="3.2"/>
+  <line x1="180" y1="175" x2="246" y2="158" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+  <line x1="180" y1="175" x2="238" y2="196" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+
+  <line x1="486" y1="113" x2="400" y2="113" stroke="#B91C1C" stroke-width="3.2"/>
+  <line x1="400" y1="113" x2="342" y2="96" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+  <line x1="400" y1="113" x2="334" y2="128" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+
+  <line x1="486" y1="175" x2="400" y2="175" stroke="#B91C1C" stroke-width="3.2"/>
+  <line x1="400" y1="175" x2="334" y2="158" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+  <line x1="400" y1="175" x2="342" y2="196" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#inT_red)"/>
+
+  <!-- Center tissues -->
+  <rect x="252" y="92" width="76" height="114" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="290" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">体の中心部</text>
+  <text x="290" y="153" text-anchor="middle" font-size="8.5" fill="#1E3A8A">（組織・細胞）</text>
+  <text x="290" y="176" text-anchor="middle" font-size="8" fill="#1D4ED8">体積↑で拡散が</text>
+  <text x="290" y="188" text-anchor="middle" font-size="8" fill="#1D4ED8">追いつかなくなる</text>
+
+  <text x="68" y="116" text-anchor="end" font-size="9.5" font-weight="700" fill="#B91C1C">気門</text>
+  <text x="138" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C">気管（分岐）</text>
+
+  <!-- Summary comparison boxes -->
+  <rect x="22" y="242" width="260" height="58" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+  <text x="152" y="261" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">サイズ制約（現代に巨大昆虫がいない理由）</text>
+  <text x="152" y="277" text-anchor="middle" font-size="8.8" fill="#7F1D1D">気管の受動拡散だけでは体の奥まで</text>
+  <text x="152" y="290" text-anchor="middle" font-size="8.8" fill="#7F1D1D">十分な酸素が届かない（酸素濃度にも依存）。</text>
+
+  <rect x="298" y="242" width="260" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="428" y="261" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">水中・多湿のリスク</text>
+  <text x="428" y="277" text-anchor="middle" font-size="8.8" fill="#1E3A8A">気門が水でふさがると窒息する。</text>
+  <text x="428" y="290" text-anchor="middle" font-size="8.8" fill="#1E3A8A">水生昆虫は呼吸管・えら・空気膜で適応。</text>
+</svg>
