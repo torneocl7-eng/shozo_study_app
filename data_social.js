@@ -791,17 +791,21 @@ window.SOCIAL_QUESTIONS = [
         "label": "1",
         "prompt": "寺は駅から見てどの方向にありますか、漢字で書きなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "rubric": []
+        "answer": "北西",
+        "answerDisplay": "北西",
+        "rubric": [
+          "上が北であることを基準に、駅から左上の寺（卍）の方位を「北西」と答えていること。"
+        ]
       },
       {
         "label": "2",
         "prompt": "次のア～オの土地利用のうち、地図に記号化されていないものがあります。それはどれですか、その番号を書きなさい。\nア 畑\nイ 果樹園\nウ 桑畑\nエ 茶畑\nオ 広葉樹林",
         "type": "single",
-        "answer": "",
-        "answerDisplay": "",
-        "rubric": [],
+        "answer": "ウ",
+        "answerDisplay": "ウ（桑畑）",
+        "rubric": [
+          "正解：ウ（桑畑）。※元画像の解像度が低いため、原本の解答とあわせて確認してください。"
+        ],
         "options": [
           "ア",
           "イ",
