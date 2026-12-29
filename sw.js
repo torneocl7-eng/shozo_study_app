@@ -1,5 +1,5 @@
 // 宇大附中 4教科ドリル Service Worker（オフライン演習対応・ネット接続時は最新化）
-const CACHE_NAME = "udai-drill-v1";
+const CACHE_NAME = "udai-drill-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const ASSETS_TO_CACHE = [
   "./data_japanese_drill.js",
   "./data_japanese_kanji_ext.js",
   "./data_japanese_vocab_ext.js",
+  "./data_japanese_bushu.js",
   "./data_math.js",
   "./data_science.js",
   "./data_social.js",

@@ -6,76 +6,115 @@
 <title>宇大附中 入試直前 4教科弱点突破ドリル</title>
 <style>
   :root {
-    --primary: #1d4ed8;
-    --primary-light: #eff6ff;
-    --header-start: #0f172a;
-    --header-end: #1e3a8a;
-    --accent: #0f766e;
-    --accent-light: #f0fdfa;
-    --warn: #b45309;
-    --warn-bg: #fffbeb;
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
-    --ok: #15803d;
-    --ok-bg: #f0fdf4;
-    --purple: #6d28d9;
-    --purple-bg: #f5f3ff;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
+    /* Legacy vars (overridden by launch theme script - intentionally decoupled) */
+    --primary: #2B4C7E;
+    --primary-light: #EEF2F7;
+    --header-start: #FFFFFF;
+    --header-end: #FFFFFF;
+    --accent: #2B4C7E;
+    --accent-light: #EEF2F7;
+    --warn: #5F666D;
+    --warn-bg: #F3F2ED;
+    --danger: #A63A3A;
+    --danger-bg: #FAF1F1;
+    --ok: #2E6F40;
+    --ok-bg: #F1F7F2;
+    --purple: #2B4C7E;
+    --purple-bg: #F4F6F9;
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --text: #1F2328;
+    --muted: #5F666D;
+    --border: #E2E0D8;
+
+    /* Fixed UI tokens (immune to JS theme rotation) */
+    --ui-bg: #F7F6F2;
+    --ui-card: #FFFFFF;
+    --ui-subtle: #F3F2ED;
+    --ui-border: #E2E0D8;
+    --ui-border-strong: #CBC8BE;
+    --ui-text: #1F2328;
+    --ui-muted: #5F666D;
+    --ui-accent: #2B4C7E;
+    --ui-accent-hover: #233F69;
+    --ui-accent-soft: #EEF2F7;
+    --ui-accent-border: #C5D2E3;
+    --ui-ok: #2E6F40;
+    --ui-ok-bg: #F1F7F2;
+    --ui-ok-border: #BFD7C4;
+    --ui-ng: #A63A3A;
+    --ui-ng-bg: #FAF1F1;
+    --ui-ng-border: #E3C2C2;
+    --ui-radius: 14px;
+    --ui-radius-sm: 10px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     margin: 0;
-    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, BlinkMacSystemFont, "Yu Gothic", sans-serif;
+    background: var(--ui-bg);
+    color: var(--ui-text);
     line-height: 1.7;
-    padding-bottom: 80px;
+    padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* ========================================
+     Header (calm, minimal, low noise)
+     ======================================== */
   header {
-    background: linear-gradient(135deg, var(--header-start), var(--header-end));
-    color: #fff;
-    padding: 10px 16px;
+    background: var(--ui-card);
+    color: var(--ui-text);
+    padding: 12px 16px 10px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(15,23,42,0.22);
+    border-bottom: 1px solid var(--ui-border);
   }
   .header-top {
+    max-width: 960px;
+    margin: 0 auto 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
   }
   .app-title {
-    font-size: 1.05rem;
-    font-weight: 800;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ui-text);
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
   .badge-days {
-    background: #f59e0b;
-    color: #1e293b;
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border: 1px solid var(--ui-accent-border);
     font-size: 0.74rem;
-    font-weight: 800;
-    padding: 2px 8px;
+    font-weight: 600;
+    padding: 2px 10px;
     border-radius: 999px;
+    white-space: nowrap;
   }
   .badge-queue {
-    background: #ef4444;
-    color: #fff;
+    background: var(--ui-ng-bg);
+    color: var(--ui-ng);
+    border: 1px solid var(--ui-ng-border);
     font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 8px;
+    font-weight: 600;
+    padding: 2px 10px;
     border-radius: 999px;
     display: none;
+    white-space: nowrap;
   }
   .header-actions {
     display: flex;
@@ -84,91 +123,181 @@
     flex-wrap: wrap;
   }
   .btn-hdr {
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.35);
-    color: #fff;
-    padding: 5px 10px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    padding: 6px 12px;
+    min-height: 36px;
     border-radius: 8px;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .btn-hdr:hover {
+    background: var(--ui-subtle);
+    border-color: var(--ui-border-strong);
+  }
+  .btn-hdr:active {
+    transform: translateY(1px);
   }
   .btn-hdr.ai-ready {
-    background: #10b981;
-    border-color: #34d399;
-    color: #064e3b;
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent-border);
+    color: var(--ui-accent);
   }
   .btn-hdr.btn-finish {
-    background: #f59e0b;
-    border-color: #fbbf24;
-    color: #1e293b;
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #FFFFFF;
   }
-  .summary-section {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
+  .btn-hdr.btn-finish:hover {
+    background: var(--ui-accent-hover);
+    border-color: var(--ui-accent-hover);
+  }
+
+  /* Subject Tabs (unified indigo, no per-subject colors) */
+  .subj-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .subj-btn {
+    padding: 8px 6px;
+    min-height: 40px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--ui-subtle);
+    color: var(--ui-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .subj-btn:hover {
+    color: var(--ui-text);
+    background: #ECEAE3;
+  }
+  .subj-btn:active {
+    transform: translateY(1px);
+  }
+  .subj-btn.active {
+    background: var(--ui-accent);
+    color: #FFFFFF;
+    border-color: var(--ui-accent);
+  }
+
+  /* ========================================
+     Layout & Stats Bar
+     ======================================== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 10px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ui-accent);
+    line-height: 1.3;
+  }
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: var(--ui-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ========================================
+     Summary & Progress Bars (calm flat bars)
+     ======================================== */
+  .summary-section {
+    background: var(--ui-subtle) !important;
+    border: 1px solid var(--ui-border) !important;
+    border-radius: 12px;
+    padding: 14px 16px;
     margin-bottom: 12px;
   }
   .summary-sec-title {
-    font-weight: 800;
-    font-size: 0.94rem;
-    color: #0f172a;
-    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ui-text);
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
   }
+  .summary-sec-title span[style] {
+    color: var(--ui-muted) !important;
+  }
   .summary-kpi-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .summary-kpi {
-    background: #fff;
-    border: 1px solid #e2e8f0;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 10px;
-    padding: 8px 6px;
+    padding: 10px 8px;
     text-align: center;
   }
   .summary-kpi-num {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--primary);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--ui-accent);
   }
   .summary-kpi-lbl {
     font-size: 0.72rem;
-    color: var(--muted);
-    font-weight: 700;
+    color: var(--ui-muted);
+    font-weight: 500;
   }
   .summary-subj-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.78rem;
+    font-weight: 500;
   }
   .summary-pill {
-    background: #fff;
-    border: 1px solid #cbd5e1;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 999px;
     padding: 3px 10px;
-    color: #334155;
+    color: var(--ui-text);
   }
   .prog-bar-outer {
     width: 100%;
-    height: 16px;
-    background: #e2e8f0;
+    height: 10px;
+    background: #E7E5DE;
     border-radius: 999px;
     overflow: hidden;
-    margin: 6px 0 10px 0;
+    margin: 8px 0 12px 0;
   }
   .prog-bar-inner {
     height: 100%;
-    background: linear-gradient(90deg, #10b981, #059669);
+    background: var(--ui-accent);
     border-radius: 999px;
     transition: width 0.35s ease;
   }
@@ -177,106 +306,78 @@
     grid-template-columns: 74px 1fr 98px;
     gap: 8px;
     align-items: center;
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ui-text);
     margin-bottom: 6px;
   }
   .prog-mini-outer {
-    height: 10px;
-    background: #e2e8f0;
+    height: 8px;
+    background: #E7E5DE;
     border-radius: 999px;
     overflow: hidden;
   }
   .prog-mini-inner {
     height: 100%;
-    background: var(--primary);
+    background: var(--ui-accent);
     border-radius: 999px;
   }
   .finish-done-banner {
     display: none;
-    background: var(--ok-bg);
-    color: var(--ok);
-    border: 1.5px solid #86efac;
+    background: var(--ui-ok-bg);
+    color: var(--ui-ok);
+    border: 1px solid var(--ui-ok-border);
     border-radius: 10px;
     padding: 10px 12px;
-    font-weight: 800;
-    font-size: 0.9rem;
+    font-weight: 600;
+    font-size: 0.88rem;
     margin-top: 10px;
     text-align: center;
   }
 
-  .subj-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-  }
-  .subj-btn {
-    padding: 7px 4px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(255,255,255,0.1);
-    color: #e2e8f0;
-    font-size: 0.86rem;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.15s;
-  }
-  .subj-btn.active {
-    background: #ffffff;
-    color: var(--header-end);
-    border-color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 12px;
-  }
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .stat-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 7px 8px;
-    text-align: center;
-  }
-  .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
-  .stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  /* ========================================
+     Filter Panel
+     ======================================== */
   .filter-panel {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
   }
   .tab-row {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--ui-subtle);
   }
   .tab-btn {
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    color: var(--text);
-    padding: 5px 11px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-card);
+    color: var(--ui-muted);
+    padding: 6px 12px;
+    min-height: 36px;
     border-radius: 999px;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
+    font-family: inherit;
     white-space: nowrap;
     cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+  }
+  .tab-btn:hover {
+    color: var(--ui-text);
+    background: var(--ui-subtle);
+  }
+  .tab-btn:active {
+    transform: translateY(1px);
   }
   .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
+    background: var(--ui-accent);
+    color: #FFFFFF;
+    border-color: var(--ui-accent);
   }
   .mode-row {
     display: flex;
@@ -287,57 +388,93 @@
   }
   select.q-select {
     padding: 7px 10px;
+    min-height: 38px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 0.85rem;
-    font-weight: 700;
-    background: #fff;
+    border: 1px solid var(--ui-border);
+    font-size: 0.84rem;
+    font-weight: 500;
+    font-family: inherit;
+    color: var(--ui-text);
+    background: var(--ui-card);
     max-width: 100%;
   }
+  select.q-select:focus {
+    outline: none;
+    border-color: var(--ui-accent);
+  }
+
+  /* ========================================
+     Question Card
+     ======================================== */
   .q-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 2px 6px rgba(15,23,42,0.05);
-    margin-bottom: 14px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 20px;
+    margin-bottom: 16px;
   }
   .q-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
   .tag {
     font-size: 0.74rem;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 6px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-subtle);
+    color: var(--ui-muted);
   }
-  .tag-cat { background: #dbeafe; color: #1e40af; }
-  .tag-src { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-  .tag-sim { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-  .tag-lv  { background: #dcfce7; color: #166534; }
-  .tag-retry { background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; }
+  .tag-cat {
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border-color: var(--ui-accent-border);
+  }
+  .tag-src,
+  .q-meta .tag-src[style] {
+    background: var(--ui-subtle) !important;
+    color: var(--ui-muted) !important;
+    border-color: var(--ui-border) !important;
+  }
+  .tag-sim {
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border-color: var(--ui-accent-border);
+  }
+  .tag-lv {
+    background: var(--ui-card);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+  }
+  .tag-retry {
+    background: var(--ui-ng-bg);
+    color: var(--ui-ng);
+    border-color: var(--ui-ng-border);
+  }
   .q-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin: 4px 0 10px 0;
-    color: #0f172a;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 4px 0 12px 0;
+    color: var(--ui-text);
   }
   .q-body {
     font-size: 1rem;
     white-space: pre-wrap;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
+    color: var(--ui-text);
+    line-height: 1.8;
   }
   .diagram-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 10px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border) !important;
+    border-radius: 12px;
+    padding: 12px;
     text-align: center;
-    margin: 10px 0 14px 0;
+    margin: 12px 0 16px 0;
   }
   .diagram-box img {
     max-width: 100%;
@@ -346,31 +483,39 @@
   }
   .diagram-cap {
     font-size: 0.76rem;
-    color: var(--muted);
-    margin-top: 4px;
+    color: var(--ui-muted);
+    margin-top: 6px;
   }
+
+  /* Sub-questions & Option buttons */
   .sub-q {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 14px 16px;
     margin-bottom: 12px;
   }
+  .sub-q:last-child {
+    margin-bottom: 0;
+  }
   .sub-prompt {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.96rem;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     white-space: pre-wrap;
+    color: var(--ui-text);
   }
   .type-hint {
     display: inline-block;
     font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--primary);
-    background: var(--primary-light);
-    padding: 1px 7px;
-    border-radius: 4px;
-    margin-left: 6px;
+    font-weight: 500;
+    color: var(--ui-accent);
+    background: var(--ui-accent-soft);
+    border: 1px solid var(--ui-accent-border);
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
   }
   .opt-grid {
     display: flex;
@@ -378,48 +523,59 @@
     gap: 8px;
   }
   .opt-btn {
-    min-width: 58px;
-    padding: 10px 16px;
-    font-size: 1rem;
-    font-weight: 800;
-    border: 2px solid #cbd5e1;
+    min-width: 68px;
+    min-height: 48px;
+    padding: 11px 18px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: 1.5px solid var(--ui-border-strong);
     border-radius: 10px;
-    background: #fff;
-    color: #0f172a;
+    background: var(--ui-card);
+    color: var(--ui-text);
     cursor: pointer;
     position: relative;
-    transition: all 0.12s;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+  }
+  .opt-btn:hover {
+    border-color: var(--ui-accent);
+    background: var(--ui-subtle);
+  }
+  .opt-btn:active {
+    transform: translateY(1.5px);
   }
   .opt-btn.selected {
-    border-color: var(--primary);
-    background: #dbeafe;
-    color: #1e3a8a;
+    border-color: var(--ui-accent);
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
   }
   .opt-btn.correct-ans {
-    border-color: var(--ok);
-    background: #dcfce7;
-    color: #14532d;
+    border-color: var(--ui-ok);
+    background: var(--ui-ok-bg);
+    color: var(--ui-ok);
   }
   .opt-btn.wrong-ans {
-    border-color: var(--danger);
-    background: #fee2e2;
-    color: #7f1d1d;
+    border-color: var(--ui-ng);
+    background: var(--ui-ng-bg);
+    color: var(--ui-ng);
   }
   .order-badge {
     position: absolute;
     top: -8px;
     right: -8px;
-    background: #1d4ed8;
-    color: #fff;
+    background: var(--ui-accent);
+    color: #FFFFFF;
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 700;
   }
+
+  /* Text Input & Mic */
   .input-with-mic {
     display: flex;
     gap: 8px;
@@ -427,45 +583,53 @@
   }
   .text-input {
     flex: 1;
-    padding: 11px 12px;
-    font-size: 1.02rem;
-    border: 2px solid #cbd5e1;
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 1.5px solid var(--ui-border-strong);
     border-radius: 10px;
-    background: #fff;
+    background: var(--ui-card);
+    color: var(--ui-text);
     font-family: inherit;
+    transition: border-color 0.12s ease;
   }
   .text-input:focus {
     outline: none;
-    border-color: var(--primary);
+    border-color: var(--ui-accent);
   }
   .btn-mic {
     flex: 0 0 46px;
-    border: 2px solid #cbd5e1;
+    border: 1.5px solid var(--ui-border-strong);
     border-radius: 10px;
-    background: #f8fafc;
-    font-size: 1.15rem;
+    background: var(--ui-card);
+    font-size: 1.1rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .btn-mic:active {
+    transform: translateY(1px);
   }
   .btn-mic.listening {
-    background: #fee2e2;
-    border-color: #dc2626;
+    background: var(--ui-ng-bg);
+    border-color: var(--ui-ng);
     animation: pulseMic 1s infinite;
   }
   .mic-status-msg {
     font-size: 0.76rem;
-    color: var(--danger);
+    color: var(--ui-ng);
     margin-top: 4px;
-    font-weight: 700;
+    font-weight: 600;
   }
   @keyframes pulseMic {
     0% { transform: scale(1); }
-    50% { transform: scale(1.06); }
+    50% { transform: scale(1.04); }
     100% { transform: scale(1); }
   }
+
+  /* Kanji Pad */
   .kanji-grid-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -476,10 +640,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: #fff;
-    border: 1.5px solid #94a3b8;
-    border-radius: 10px;
-    padding: 8px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 12px;
+    padding: 10px;
   }
   .kanji-cell-hdr {
     width: 100%;
@@ -487,50 +651,55 @@
     justify-content: space-between;
     align-items: center;
     font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--muted);
-    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--ui-muted);
+    margin-bottom: 6px;
   }
   canvas.kanji-pad {
     width: 190px;
     height: 190px;
-    border: 2px solid #334155;
-    background-color: #ffffff;
+    border: 1.5px solid var(--ui-text);
+    border-radius: 6px;
+    background-color: #FFFFFF;
     background-image:
-      linear-gradient(to right, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%),
-      linear-gradient(to bottom, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%);
+      linear-gradient(to right, transparent 49.5%, #E2E0D8 49.5%, #E2E0D8 50.5%, transparent 50.5%),
+      linear-gradient(to bottom, transparent 49.5%, #E2E0D8 49.5%, #E2E0D8 50.5%, transparent 50.5%);
     touch-action: none;
     cursor: crosshair;
   }
   .kanji-cell-btns {
     display: flex;
     gap: 6px;
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .kanji-eval-box {
     margin-top: 8px;
     padding: 8px 10px;
     border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #78350f;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: var(--ui-subtle);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
   }
+
+  /* ========================================
+     Scratchpad Canvas Card
+     ======================================== */
   .canvas-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 14px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
   }
   .canvas-toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .tool-group {
     display: flex;
@@ -539,94 +708,153 @@
     align-items: center;
   }
   .tool-btn {
-    padding: 6px 10px;
+    padding: 6px 11px;
+    min-height: 36px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #f8fafc;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-card);
+    color: var(--ui-text);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .tool-btn:hover {
+    background: var(--ui-subtle);
+    border-color: var(--ui-border-strong);
+  }
+  .tool-btn:active {
+    transform: translateY(1px);
   }
   .tool-btn.active {
-    background: #1e293b;
-    color: #fff;
-    border-color: #1e293b;
+    background: var(--ui-text);
+    color: #FFFFFF;
+    border-color: var(--ui-text);
   }
   .tool-btn.pen-lock-on {
-    background: #0f766e;
-    color: #fff;
-    border-color: #0f766e;
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border-color: var(--ui-accent-border);
   }
   .color-dot {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px #94a3b8;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px var(--ui-border-strong);
     cursor: pointer;
   }
-  .color-dot.active { box-shadow: 0 0 0 3px #1d4ed8; }
+  .color-dot.active {
+    box-shadow: 0 0 0 2.5px var(--ui-accent);
+  }
   .canvas-wrap {
-    border: 2px solid #94a3b8;
+    border: 1px solid var(--ui-border-strong);
     border-radius: 10px;
     overflow: hidden;
-    background: #ffffff;
+    background: #FFFFFF;
     position: relative;
   }
   canvas#scratchpad {
     display: block;
     width: 100%;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     background-image:
-      linear-gradient(to right, #e2e8f0 1px, transparent 1px),
-      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+      linear-gradient(to right, #EFECE6 1px, transparent 1px),
+      linear-gradient(to bottom, #EFECE6 1px, transparent 1px);
     background-size: 24px 24px;
   }
+
+  /* ========================================
+     Primary Action Buttons
+     ======================================== */
   .action-row {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .btn-main {
     flex: 1;
-    min-width: 160px;
+    min-width: 180px;
+    min-height: 50px;
     padding: 13px 18px;
-    font-size: 1rem;
-    font-weight: 800;
-    border: none;
+    font-size: 0.96rem;
+    font-weight: 700;
+    font-family: inherit;
+    border: 1.5px solid transparent;
     border-radius: 12px;
     cursor: pointer;
     text-align: center;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
   }
-  .btn-check { background: var(--primary); color: #fff; }
-  .btn-ai    { background: linear-gradient(135deg, #0f766e, #059669); color: #fff; }
+  .btn-main:active {
+    transform: translateY(1.5px);
+  }
+  .btn-check {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #FFFFFF;
+  }
+  .btn-check:hover {
+    background: var(--ui-accent-hover);
+    border-color: var(--ui-accent-hover);
+  }
+  .btn-ai {
+    background: var(--ui-card);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+  }
+  .btn-ai:hover {
+    background: var(--ui-accent-soft);
+  }
+
+  /* ========================================
+     Explanation & Feedback Panel
+     ======================================== */
   .exp-panel {
     display: none;
-    background: var(--card);
-    border: 2px solid #93c5fd;
-    border-radius: 14px;
-    padding: 16px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 20px;
     margin-bottom: 16px;
   }
-  .exp-panel.show { display: block; }
-  .exp-panel.ai-mode { border-color: #5eead4; }
-  .result-banner {
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 1.05rem;
-    margin-bottom: 12px;
+  .exp-panel.show {
+    display: block;
   }
-  .res-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
-  .res-ng { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
-  .res-text { background: var(--primary-light); color: #1e3a8a; border: 1px solid #93c5fd; }
-  .self-grade-box {
-    background: #eff6ff;
-    border: 1.5px solid #93c5fd;
+  .exp-panel.ai-mode {
+    border-color: var(--ui-accent-border);
+  }
+  .result-banner {
+    padding: 12px 16px;
     border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+  }
+  .res-ok {
+    background: var(--ui-ok-bg);
+    color: var(--ui-ok);
+    border-color: var(--ui-ok-border);
+  }
+  .res-ng {
+    background: var(--ui-ng-bg);
+    color: var(--ui-ng);
+    border-color: var(--ui-ng-border);
+  }
+  .res-text {
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border-color: var(--ui-accent-border);
+  }
+  .self-grade-box {
+    background: var(--ui-subtle);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -638,28 +866,46 @@
     gap: 8px;
   }
   .sg-btn {
-    padding: 6px 14px;
+    padding: 8px 16px;
+    min-height: 40px;
     border-radius: 8px;
-    border: 2px solid #cbd5e1;
-    background: #fff;
-    font-weight: 800;
+    border: 1.5px solid var(--ui-border-strong);
+    background: var(--ui-card);
+    color: var(--ui-text);
+    font-weight: 600;
     font-size: 0.86rem;
+    font-family: inherit;
     cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
   }
-  .sg-btn.active-ok { background: #dcfce7; border-color: #15803d; color: #14532d; }
-  .sg-btn.active-ng { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .sg-btn:active {
+    transform: translateY(1px);
+  }
+  .sg-btn.active-ok {
+    background: var(--ui-ok-bg);
+    border-color: var(--ui-ok);
+    color: var(--ui-ok);
+  }
+  .sg-btn.active-ng {
+    background: var(--ui-ng-bg);
+    border-color: var(--ui-ng);
+    color: var(--ui-ng);
+  }
   .ans-box {
-    background: #f8fafc;
-    border-left: 4px solid var(--primary);
-    padding: 10px 12px;
+    background: var(--ui-subtle);
+    border-left: 3px solid var(--ui-accent);
+    padding: 12px 14px;
     margin-bottom: 12px;
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 10px 10px 0;
+  }
+  .ans-box span[style*="#1e3a8a"] {
+    color: var(--ui-accent) !important;
   }
   .rubric-list {
     margin: 8px 0 0 0;
-    padding: 8px 10px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
+    padding: 10px 12px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 8px;
     font-size: 0.88rem;
   }
@@ -668,38 +914,60 @@
     align-items: flex-start;
     gap: 8px;
     margin-bottom: 4px;
-    font-weight: 700;
-    color: #78350f;
+    font-weight: 500;
+    color: var(--ui-text);
   }
   .exp-sec {
     border-radius: 10px;
-    padding: 13px 14px;
-    margin-bottom: 11px;
-    font-size: 0.96rem;
-    white-space: pre-wrap;
-    line-height: 1.75;
-  }
-  .exp-trap { background: #fef2f2; border: 1px solid #fecaca; }
-  .exp-prin { background: #f0fdf4; border: 1px solid #bbf7d0; }
-  .exp-iron { background: #fffbeb; border: 1px solid #fde68a; font-weight: 700; }
-  .exp-rel  { background: var(--purple-bg); border: 1px solid #ddd6fe; }
-  .exp-sec-title {
-    font-weight: 800;
+    padding: 14px 16px;
+    margin-bottom: 10px;
     font-size: 0.95rem;
+    white-space: pre-wrap;
+    line-height: 1.78;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+  }
+  .exp-trap {
+    border-left: 3px solid var(--ui-ng);
+  }
+  .exp-prin {
+    border-left: 3px solid var(--ui-accent);
+  }
+  .exp-iron {
+    border-left: 3px solid var(--ui-accent);
+    font-weight: 600;
+  }
+  .exp-rel {
+    border-left: 3px solid var(--ui-border-strong);
+  }
+  .exp-sec-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ui-text);
     margin-bottom: 6px;
     display: block;
   }
+  #pairSwitchArea .btn-main[style] {
+    background: var(--ui-accent-soft) !important;
+    color: var(--ui-accent) !important;
+    border: 1px solid var(--ui-accent-border) !important;
+  }
+
+  /* ========================================
+     AI Tutor Chat Block
+     ======================================== */
   .ai-box {
-    background: #f0fdfa;
-    border: 1.5px solid #5eead4;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 14px 16px;
     margin-top: 6px;
   }
   .ai-header-row {
-    font-weight: 800;
-    color: #0f766e;
-    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--ui-accent);
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -707,14 +975,15 @@
     gap: 6px;
   }
   .ai-resp {
-    background: #fff;
-    border: 1px solid #ccfbf1;
-    border-radius: 8px;
-    padding: 10px 12px;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
     font-size: 0.95rem;
     white-space: pre-wrap;
     margin-bottom: 10px;
-    line-height: 1.7;
+    line-height: 1.75;
+    color: var(--ui-text);
   }
   .ai-speak-bar {
     display: flex;
@@ -731,112 +1000,583 @@
     margin-bottom: 10px;
   }
   .chat-msg {
-    padding: 9px 13px;
+    padding: 10px 14px;
     border-radius: 10px;
     font-size: 0.92rem;
     white-space: pre-wrap;
     max-width: 92%;
   }
-  .chat-user { background: #dbeafe; color: #1e3a8a; align-self: flex-end; font-weight: 700; }
-  .chat-bot  { background: #ffffff; border: 1px solid #99f6e4; align-self: flex-start; }
+  .chat-user {
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    border: 1px solid var(--ui-accent-border);
+    align-self: flex-end;
+    font-weight: 600;
+  }
+  .chat-bot {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    align-self: flex-start;
+  }
   .chat-input-row {
     display: flex;
     gap: 8px;
     align-items: flex-end;
   }
+  .chat-input-row .btn-hdr[style] {
+    background: var(--ui-accent) !important;
+    border-color: var(--ui-accent) !important;
+    color: #FFFFFF !important;
+  }
   .chat-textarea {
     flex: 1;
-    min-height: 42px;
+    min-height: 44px;
     max-height: 48vh;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-radius: 10px;
-    border: 1.5px solid #94a3b8;
-    font-size: 0.95rem;
+    border: 1.5px solid var(--ui-border-strong);
+    font-size: 0.94rem;
     font-family: inherit;
     line-height: 1.5;
+    color: var(--ui-text);
+    background: var(--ui-card);
     resize: none;
     overflow-y: auto;
   }
   .chat-textarea:focus {
     outline: none;
-    border-color: #0f766e;
+    border-color: var(--ui-accent);
   }
   .quick-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .chip {
-    background: #fff;
-    border: 1px solid #5eead4;
-    color: #0f766e;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-accent);
     border-radius: 999px;
-    padding: 4px 10px;
+    padding: 5px 12px;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
   }
+  .chip:hover {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent-border);
+  }
+  .chip:active {
+    transform: translateY(1px);
+  }
+
+  /* ========================================
+     Mastery Evaluation Buttons (tappable + gentle press)
+     ======================================== */
   .bottom-mastery-box {
-    background: #f1f5f9;
-    border: 2px solid #cbd5e1;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
     border-radius: 12px;
-    padding: 14px;
-    margin-top: 16px;
+    padding: 16px;
+    margin-top: 18px;
     text-align: center;
   }
   .mastery-grid-4 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 10px;
+    gap: 10px;
+    margin-top: 12px;
   }
   .m-btn {
-    padding: 11px 6px;
+    min-height: 62px;
+    padding: 12px 8px;
     border-radius: 10px;
-    border: 2px solid var(--border);
-    background: #fff;
-    font-weight: 800;
-    font-size: 0.85rem;
+    border: 1.5px solid var(--ui-border-strong) !important;
+    background: var(--ui-card) !important;
+    color: var(--ui-text) !important;
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-family: inherit;
     cursor: pointer;
-    line-height: 1.35;
+    line-height: 1.4;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
   }
-  .m-btn:active { transform: scale(0.98); }
+  .m-btn small {
+    font-weight: 500;
+    font-size: 0.72rem;
+    color: var(--ui-muted);
+  }
+  .m-btn:hover {
+    background: var(--ui-subtle) !important;
+    border-color: var(--ui-accent) !important;
+  }
+  .m-btn:active {
+    transform: translateY(1.5px);
+  }
+  .m-btn[onclick*="high"] {
+    border-color: var(--ui-ng-border) !important;
+    color: var(--ui-ng) !important;
+    background: var(--ui-card) !important;
+  }
+  .m-btn[onclick*="high"]:hover {
+    background: var(--ui-ng-bg) !important;
+  }
+  .m-btn[onclick*="mid"] {
+    border-color: var(--ui-accent-border) !important;
+    color: var(--ui-accent) !important;
+    background: var(--ui-card) !important;
+  }
+  .m-btn[onclick*="mid"]:hover {
+    background: var(--ui-accent-soft) !important;
+  }
+  .m-btn[onclick*="low"] {
+    border-color: var(--ui-ok-border) !important;
+    color: var(--ui-ok) !important;
+    background: var(--ui-ok-bg) !important;
+  }
+  .m-btn[onclick*="low"]:hover {
+    border-color: var(--ui-ok) !important;
+  }
+
+  /* ========================================
+     Modals & Charts
+     ======================================== */
   .modal-bg {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15,23,42,0.6);
+    background: rgba(31, 35, 40, 0.45);
     z-index: 200;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 16px;
   }
-  .modal-bg.show { display: flex; }
+  .modal-bg.show {
+    display: flex;
+  }
   .modal-card {
-    background: #fff;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
     border-radius: 14px;
     max-width: 760px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 18px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+    padding: 22px;
+    box-shadow: 0 6px 20px rgba(31, 35, 40, 0.12);
+  }
+  .modal-card h3 {
+    color: var(--ui-text);
+    font-weight: 700;
+  }
+  .modal-card .btn-hdr[style] {
+    background: var(--ui-accent) !important;
+    border-color: var(--ui-accent) !important;
+    color: #FFFFFF !important;
+  }
+  .modal-card .tool-btn[style*="eff6ff"],
+  .modal-card .tool-btn[style*="f0fdf4"] {
+    background: var(--ui-subtle) !important;
+    border-color: var(--ui-border-strong) !important;
+    color: var(--ui-text) !important;
   }
   .chart-wrap {
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 10px;
-    background: #f8fafc;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--ui-bg);
     margin-bottom: 14px;
   }
+
   @media (max-width: 640px) {
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .mastery-grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .subj-btn { font-size: 0.8rem; padding: 6px 2px; }
+    .container {
+      padding: 12px;
+    }
+    .q-card {
+      padding: 16px;
+    }
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .mastery-grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .subj-btn {
+      font-size: 0.82rem;
+      padding: 7px 4px;
+    }
+    .summary-kpi-grid {
+      gap: 6px;
+    }
+  }
+
+  /* ========================================
+     Weakness Lesson (4-Step Kamishibai)
+     ======================================== */
+  .header-actions {
+    max-width: 100%;
+  }
+  .btn-hdr {
+    white-space: nowrap;
+  }
+  .btn-hdr.btn-weakness {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent-border);
+    color: var(--ui-accent);
+  }
+  .btn-hdr.btn-weakness:hover {
+    background: #E2E9F2;
+  }
+  .quick-note-box {
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  .quick-note-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .quick-note-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 8px;
+    background: var(--ui-card);
+    color: var(--ui-text);
+    font-size: 0.86rem;
+    font-family: inherit;
+  }
+  .quick-note-input:focus {
+    outline: none;
+    border-color: var(--ui-accent);
+  }
+  .wk-modal-card {
+    max-width: 720px;
+  }
+  .wk-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .wk-hdr-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ui-text);
+  }
+  .wk-sub {
+    font-size: 0.82rem;
+    color: var(--ui-muted);
+    margin: 0 0 12px 0;
+  }
+  .wk-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wk-rank-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .wk-rank-item.priority {
+    border-left: 3px solid var(--ui-accent);
+  }
+  .wk-rank-info {
+    flex: 1;
+    min-width: 180px;
+  }
+  .wk-rank-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ui-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .wk-rank-meta {
+    font-size: 0.78rem;
+    color: var(--ui-muted);
+    margin-top: 3px;
+  }
+  .wk-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-card);
+    color: var(--ui-muted);
+    white-space: nowrap;
+  }
+  .wk-badge.priority {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent-border);
+    color: var(--ui-accent);
+  }
+  .wk-badge.unsettled {
+    background: var(--ui-ng-bg);
+    border-color: var(--ui-ng-border);
+    color: var(--ui-ng);
+  }
+  .wk-manual-box {
+    background: var(--ui-subtle);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .wk-manual-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .wk-manual-row .q-select {
+    flex: 1;
+    min-width: 190px;
+  }
+  .wk-step-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .wk-step-pill {
+    padding: 7px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-bg);
+    color: var(--ui-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .wk-step-pill.active {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #FFFFFF;
+  }
+  .wk-step-pill.done {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent-border);
+    color: var(--ui-accent);
+  }
+  .wk-stage {
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .wk-stage-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ui-accent);
+    margin: 0 0 10px 0;
+  }
+  .wk-stage-body {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--ui-text);
+    white-space: pre-wrap;
+  }
+  .wk-contrast-box {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-left: 3px solid var(--ui-accent);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .wk-quiz-box {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .wk-quiz-q {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    color: var(--ui-text);
+  }
+  .wk-quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wk-quiz-btn {
+    text-align: left;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ui-border-strong);
+    background: var(--ui-card);
+    color: var(--ui-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .wk-quiz-btn:hover {
+    border-color: var(--ui-accent);
+    background: var(--ui-subtle);
+  }
+  .wk-quiz-btn:active {
+    transform: translateY(1px);
+  }
+  .wk-quiz-btn.is-correct {
+    border-color: var(--ui-ok);
+    background: var(--ui-ok-bg);
+    color: var(--ui-ok);
+  }
+  .wk-quiz-btn.is-wrong {
+    border-color: var(--ui-ng);
+    background: var(--ui-ng-bg);
+    color: var(--ui-ng);
+  }
+  .wk-quiz-fb {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-subtle);
+    white-space: pre-wrap;
+  }
+  .wk-quiz-fb.ok {
+    background: var(--ui-ok-bg);
+    border-color: var(--ui-ok-border);
+    color: var(--ui-ok);
+  }
+  .wk-quiz-fb.ng {
+    background: var(--ui-ng-bg);
+    border-color: var(--ui-ng-border);
+    color: var(--ui-ng);
+  }
+  .wk-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .wk-note-box {
+    background: var(--ui-subtle);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .wk-note-textarea {
+    width: 100%;
+    min-height: 62px;
+    padding: 8px 10px;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 8px;
+    background: var(--ui-card);
+    color: var(--ui-text);
+    font-size: 0.88rem;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: vertical;
+    margin-top: 6px;
+  }
+  .wk-note-textarea:focus {
+    outline: none;
+    border-color: var(--ui-accent);
+  }
+  .wk-chat-box {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .wk-chat-log {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .wk-chat-msg {
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    max-width: 92%;
+  }
+  .wk-chat-user {
+    align-self: flex-end;
+    background: var(--ui-accent-soft);
+    border: 1px solid var(--ui-accent-border);
+    color: var(--ui-accent);
+    font-weight: 600;
+  }
+  .wk-chat-bot {
+    align-self: flex-start;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+  }
+  @media (max-width: 768px) {
+    .header-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .btn-hdr {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+    }
+  }
+  @media (max-width: 640px) {
+    .wk-step-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .quick-note-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 </style>
-<meta name="theme-color" content="#1e3a8a">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iOTYiIGZpbGw9InVybCgjYmcpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIyMTAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjExMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmYmJmMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWuh+Wkp+mZhDwvdGV4dD4KICA8dGV4dCB4PSIyNTYiIHk9IjM0MCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iODgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj405pWZ56eRPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iNDI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5M2M1ZmQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFpeippuebtOWJjeODieODquODqzwvdGV4dD4KPC9zdmc+">
 </head>
@@ -851,6 +1591,7 @@
     </div>
     <div class="header-actions">
       <button class="btn-hdr" onclick="openAnalytics()">📊 学習記録・グラフ</button>
+      <button class="btn-hdr btn-weakness" id="weaknessBtn" onclick="openWeaknessModal()">🧩 弱点補講</button>
       <button class="btn-hdr" id="aiStatusBtn" onclick="openSettings()">⚙️ AI先生設定</button>
       <button class="btn-hdr btn-finish" onclick="openFinishSummary()">🏁 終了</button>
     </div>
@@ -984,6 +1725,90 @@
         <button class="m-btn" style="border-color:#fca5a5; color:#b91c1c;" onclick="recordMastery('high')">❌ まだ不安<br><small>3問後に再出題＋高頻度</small></button>
         <button class="m-btn" style="border-color:#93c5fd; color:#1d4ed8;" onclick="recordMastery('mid')">△ ほぼOK<br><small>中頻度でときどき出題</small></button>
         <button class="m-btn" style="border-color:#86efac; color:#15803d;" onclick="recordMastery('low')">◎ 完璧！<br><small>低頻度（定着済み）</small></button>
+      </div>
+      <div class="quick-note-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.78rem; font-weight:600; color:var(--ui-muted);">気づき・誤答メモ（弱点補講に連携）</span>
+          <span id="quickNoteSavedMsg" style="font-size:0.74rem; color:var(--ui-ok); font-weight:600;"></span>
+        </div>
+        <div class="quick-note-row">
+          <input type="text" id="quickMistakeNote" class="quick-note-input" placeholder="例：左と右を逆にした／距離の単位でミス">
+          <button type="button" class="tool-btn" onclick="saveQuickMistakeNote()">メモ保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Weakness Lesson (4-Step Kamishibai) Modal -->
+<div class="modal-bg" id="weaknessModal">
+  <div class="modal-card wk-modal-card">
+    <div class="wk-hdr">
+      <h3 class="wk-hdr-title" id="wkModalTitle">🧩 AI弱点補講（4ステップ紙芝居）</h3>
+      <button type="button" class="tool-btn" onclick="closeWeaknessModal()">✕ 閉じる</button>
+    </div>
+
+    <!-- Picker View -->
+    <div id="wkPickerView">
+      <p class="wk-sub">ミス回数・連続ミス・正誤履歴から弱点単元を自動集計しています（2回以上のミス／低評価を優先表示）。</p>
+      <div class="wk-rank-list" id="wkRankList"></div>
+      <div class="wk-manual-box">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--ui-text);">全単元から手動で選ぶ</div>
+        <div class="wk-manual-row">
+          <select id="wkUnitSelect" class="q-select"></select>
+          <button type="button" class="btn-hdr btn-finish" onclick="startWeaknessLessonFromSelect()">4ステップ補講を作成</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Step Kamishibai View -->
+    <div id="wkLessonView" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span class="wk-badge priority" id="wkActiveUnitBadge"></span>
+          <span class="wk-badge" id="wkSourceBadge"></span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="tool-btn" onclick="regenerateCurrentWeaknessLesson()">🔄 作り直す</button>
+          <button type="button" class="tool-btn" onclick="showWeaknessPicker()">← 一覧へ</button>
+        </div>
+      </div>
+
+      <div class="wk-step-bar" id="wkStepBar">
+        <button type="button" class="wk-step-pill" data-step="1" onclick="goWeaknessStep(1)">STEP 1<br>ツカミ</button>
+        <button type="button" class="wk-step-pill" data-step="2" onclick="goWeaknessStep(2)">STEP 2<br>なぜ＆クイズ</button>
+        <button type="button" class="wk-step-pill" data-step="3" onclick="goWeaknessStep(3)">STEP 3<br>ひっかけ解体</button>
+        <button type="button" class="wk-step-pill" data-step="4" onclick="goWeaknessStep(4)">STEP 4<br>仕上げの1問</button>
+      </div>
+
+      <div class="wk-stage" id="wkStage"></div>
+
+      <div class="wk-nav-row">
+        <button type="button" class="tool-btn" id="wkPrevBtn" onclick="prevWeaknessStep()">◀ 前のステップ</button>
+        <span id="wkNavHint" style="font-size:0.78rem; color:var(--ui-muted); font-weight:600;"></span>
+        <button type="button" class="btn-hdr btn-finish" id="wkNextBtn" onclick="nextWeaknessStep()">次のステップ ▶</button>
+      </div>
+
+      <!-- Follow-up Chat per Step -->
+      <div class="wk-chat-box">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--ui-accent);">このステップに疑問・質問（回数制限なし）</div>
+        <div class="wk-chat-log" id="wkChatLog"></div>
+        <div class="quick-note-row">
+          <input type="text" id="wkChatInput" class="quick-note-input" placeholder="例：もっと身近なたとえで教えて！／どこがひっかけ？" onkeydown="handleWeaknessChatKey(event)">
+          <button type="button" class="btn-hdr btn-finish" id="wkChatSendBtn" onclick="sendWeaknessFollowup()">送信</button>
+        </div>
+      </div>
+
+      <!-- Editable Mistake / Insight Note -->
+      <div class="wk-note-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.82rem; font-weight:700; color:var(--ui-text);">気づき・誤答メモ（単元＆直近ミス問題に保存）</span>
+          <span id="wkNoteSavedMsg" style="font-size:0.74rem; color:var(--ui-ok); font-weight:600;"></span>
+        </div>
+        <textarea id="wkNoteTextarea" class="wk-note-textarea" placeholder="間違えた理由や次に気をつけることをメモ（次回の補講生成に自動で反映されます）"></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <button type="button" class="tool-btn" onclick="saveWeaknessNote()">メモを保存</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1139,6 +1964,7 @@
 <script src="data_japanese_drill.js" onerror="console.log('Optional drill cartridge')"></script>
 <script src="data_japanese_kanji_ext.js" onerror="console.log('Optional kanji ext')"></script>
 <script src="data_japanese_vocab_ext.js" onerror="console.log('Optional vocab ext')"></script>
+<script src="data_japanese_bushu.js" onerror="console.log('Optional bushu ext')"></script>
 <script src="data_math.js"></script>
 <script src="data_science.js"></script>
 <script src="data_extra1.js" onerror="console.log('Optional science extra')"></script>
@@ -1208,7 +2034,7 @@ function isUnregistered(sq) {
 
 // 問題の図をAIに渡す形式に変換
 function questionImageParts(q) {
-  const keys = [...new Set([...(q.problemImgIds || []), q.problemImgId, q.imgId])].filter(k => k && ALL_IMAGES[k]);
+  const keys = [...new Set([...(q.problemImgIds || []), ...(q.extraImgIds || []), q.problemImgId, q.imgId])].filter(k => k && ALL_IMAGES[k]);
   return keys.map(k => {
     const m = /^data:([^;,]+);base64,(.*)$/.exec(ALL_IMAGES[k]);
     return m ? { inlineData: { mimeType: m[1], data: m[2] } } : null;
@@ -1239,7 +2065,8 @@ const DATA_BY_SUBJECT = {
     ...(window.JAPANESE_QUESTIONS || []),
     ...(window.JAPANESE_DRILL_QUESTIONS || []),
     ...(window.JAPANESE_KANJI_EXT_QUESTIONS || []),
-    ...(window.JAPANESE_VOCAB_EXT_QUESTIONS || [])
+    ...(window.JAPANESE_VOCAB_EXT_QUESTIONS || []),
+    ...(window.JAPANESE_BUSHU_QUESTIONS || [])
   ].map(q => normalizeQuestion(q, "japanese")),
   math: (window.MATH_QUESTIONS || []).map(q => normalizeQuestion(q, "math")),
   science: [
@@ -1676,13 +2503,15 @@ async function renderQuestion() {
   const p = progressMap[q.id];
   const freqLabel = !p ? "初挑戦" : (p.freq === "high" ? "❌ まだ不安" : (p.freq === "mid" ? "△ ほぼOK" : "◎ 完璧"));
 
-  const probImgKeys = Array.isArray(q.problemImgIds) && q.problemImgIds.length
+  const baseProbImgKeys = Array.isArray(q.problemImgIds) && q.problemImgIds.length
     ? q.problemImgIds.filter(k => ALL_IMAGES[k])
     : (() => {
         // Science uses imgId as problem diagrams; other subjects (e.g. social) use imgId as post-grading summary diagrams unless problemImgId is explicitly set
         const singleKey = q.problemImgId || (q.subject === "science" ? q.imgId : null) || null;
         return (singleKey && ALL_IMAGES[singleKey]) ? [singleKey] : [];
       })();
+  const extraKeys = Array.isArray(q.extraImgIds) ? q.extraImgIds.filter(k => ALL_IMAGES[k]) : [];
+  const probImgKeys = [...new Set([...baseProbImgKeys, ...extraKeys])];
   const hasProbImg = probImgKeys.length > 0;
   document.getElementById("traceImgBtn").style.display = hasProbImg ? "inline-block" : "none";
 
@@ -2129,6 +2958,10 @@ function setSelfGrade(isOk) {
     okBtn.classList.toggle("active-ok", isOk);
     ngBtn.classList.toggle("active-ng", !isOk);
   }
+  const q = filteredList[currentIdx];
+  if (q && typeof recordMistakeEvent === "function") {
+    recordMistakeEvent(q, isOk ? "correct" : "wrong", formatCurrentUserAnswer(q), "self_grade");
+  }
 }
 
 // Blue button: preinstalled answer & 4-pillar explanation ONLY
@@ -2306,6 +3139,10 @@ function gradeAnswer() {
   isCurrentGraded = true;
   expPanel.classList.remove("ai-mode");
   expPanel.classList.add("show");
+  if (typeof syncQuickMistakeNote === "function") syncQuickMistakeNote(q);
+  if (autoTotal > 0 && !hasFreeText && typeof recordMistakeEvent === "function") {
+    recordMistakeEvent(q, currentGradedCorrect ? "correct" : "wrong", formatCurrentUserAnswer(q), "grade");
+  }
   expPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -2366,6 +3203,11 @@ function recordMastery(freqLevel) {
 
   // 「まだ不安」は次回まっさらな状態で解き直す
   if (freqLevel === "high") saveSketch(q.id, null, 280);
+
+  if (typeof recordMistakeEvent === "function") {
+    const mOutcome = freqLevel === "high" ? "wrong" : (freqLevel === "mid" ? "fuzzy" : "perfect");
+    recordMistakeEvent(q, mOutcome, formatCurrentUserAnswer(q), "mastery");
+  }
 
   updateStats();
   nextQ();
@@ -3160,11 +4002,20 @@ async function askAiGrade() {
         banner.className = "result-banner res-ng";
         banner.textContent = "💪 AI判定：おしい！（下の解説を読んで、わからなければ壁打ちしよう）";
       }
+      if (typeof recordMistakeEvent === "function") {
+        const aiSummary = cleanReply.replace(/\s+/g, " ").slice(0, 140);
+        recordMistakeEvent(q, judgeOk ? "correct" : "wrong", formatCurrentUserAnswer(q), "ai_grade", judgeOk ? "" : `AIメモ: ${aiSummary}`);
+      }
     } else {
       isCurrentGraded = false;
       banner.className = "result-banner res-text";
       banner.textContent = "🧑‍🏫 AI先生の解説（正誤を判定できなかったので、正答率には入れません）";
+      if (typeof recordMistakeEvent === "function") {
+        const aiSummary = cleanReply.replace(/\s+/g, " ").slice(0, 140);
+        recordMistakeEvent(q, "fuzzy", formatCurrentUserAnswer(q), "ai_grade", `AIメモ: ${aiSummary}`);
+      }
     }
+    if (typeof syncQuickMistakeNote === "function") syncQuickMistakeNote(q);
 
     if (autoSpeakEnabled) speakText(cleanReply);
   } catch (err) {
@@ -3366,6 +4217,1012 @@ initDB().then(() => {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 });
+
+// ==========================================
+// 13. AI Weakness Lesson (4-Step Kamishibai + Follow-up Chat)
+// ==========================================
+const MISTAKE_NOTES_KEY = "udai_mistake_notes_v1";
+const WEAKNESS_LESSONS_KEY = "udai_weakness_lessons_v1";
+
+let activeWeaknessLesson = null;
+let isWeaknessGenerating = false;
+let isWeaknessChatSending = false;
+
+function loadMistakeStore() {
+  try {
+    const raw = localStorage.getItem(MISTAKE_NOTES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        byQuestion: parsed && typeof parsed.byQuestion === "object" ? parsed.byQuestion : {},
+        byUnit: parsed && typeof parsed.byUnit === "object" ? parsed.byUnit : {}
+      };
+    }
+  } catch (e) {}
+  return { byQuestion: {}, byUnit: {} };
+}
+
+function saveMistakeStore(store) {
+  try {
+    localStorage.setItem(MISTAKE_NOTES_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+
+function loadLessonsStore() {
+  try {
+    const raw = localStorage.getItem(WEAKNESS_LESSONS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        lessons: parsed && typeof parsed.lessons === "object" ? parsed.lessons : {},
+        history: Array.isArray(parsed && parsed.history) ? parsed.history : []
+      };
+    }
+  } catch (e) {}
+  return { lessons: {}, history: [] };
+}
+
+function saveLessonsStore(store) {
+  try {
+    localStorage.setItem(WEAKNESS_LESSONS_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+
+function getUnitSubCat(q) {
+  const s = (q.subCat || q.subCategory || q.category || "その他").trim();
+  return s || "その他";
+}
+
+function makeUnitKey(subject, subCat) {
+  return `${subject}::${subCat}`;
+}
+
+function findQuestionById(id) {
+  for (const subj of Object.keys(DATA_BY_SUBJECT)) {
+    const hit = (DATA_BY_SUBJECT[subj] || []).find(item => item.id === id);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function formatCurrentUserAnswer(q) {
+  if (!q || !Array.isArray(q.subQuestions)) return "";
+  return q.subQuestions.map((sq, idx) => {
+    const u = userSelections[idx];
+    let val = "";
+    if (sq.type === "kanji_write") {
+      const ctrls = kanjiPadControllers[idx] || [];
+      const cnt = ctrls.filter(c => c.strokes.length > 0).length;
+      val = cnt > 0 ? `手書き${cnt}文字` : "未記入";
+    } else if (Array.isArray(u)) {
+      val = u.length ? u.join("・") : "未選択";
+    } else {
+      val = String(u || "").trim() || "未入力";
+    }
+    return `${sq.label || "(" + (idx + 1) + ")"}:${val}`;
+  }).join(" / ");
+}
+
+function recordMistakeEvent(q, outcome, userAnswerText = "", source = "grade", aiMemo = "") {
+  if (!q || !q.id) return;
+  const store = loadMistakeStore();
+  const subCat = getUnitSubCat(q);
+  const now = Date.now();
+  const prev = store.byQuestion[q.id] || {
+    subject: q.subject,
+    subCat,
+    lastWrongAt: 0,
+    lastUserAnswer: "",
+    note: "",
+    aiMemo: "",
+    events: []
+  };
+
+  prev.subject = q.subject;
+  prev.subCat = subCat;
+  if (userAnswerText) prev.lastUserAnswer = userAnswerText;
+  if (aiMemo) prev.aiMemo = aiMemo;
+  if (outcome === "wrong" || outcome === "fuzzy") {
+    prev.lastWrongAt = now;
+  }
+  const evList = Array.isArray(prev.events) ? prev.events : [];
+  evList.push({ at: now, outcome, userAnswer: userAnswerText || "", source });
+  prev.events = evList.slice(-20);
+  store.byQuestion[q.id] = prev;
+  saveMistakeStore(store);
+}
+
+function syncQuickMistakeNote(q) {
+  const input = document.getElementById("quickMistakeNote");
+  const msg = document.getElementById("quickNoteSavedMsg");
+  if (!input || !q) return;
+  const store = loadMistakeStore();
+  const qRec = store.byQuestion[q.id];
+  const uRec = store.byUnit[makeUnitKey(q.subject, getUnitSubCat(q))];
+  input.value = (qRec && qRec.note) || (uRec && uRec.note) || "";
+  if (msg) msg.textContent = "";
+}
+
+function saveQuickMistakeNote() {
+  if (filteredList.length === 0) return;
+  const q = filteredList[currentIdx];
+  const input = document.getElementById("quickMistakeNote");
+  const msg = document.getElementById("quickNoteSavedMsg");
+  if (!q || !input) return;
+  const text = input.value.trim();
+  const subCat = getUnitSubCat(q);
+  const uKey = makeUnitKey(q.subject, subCat);
+  const store = loadMistakeStore();
+
+  const qRec = store.byQuestion[q.id] || {
+    subject: q.subject,
+    subCat,
+    lastWrongAt: 0,
+    lastUserAnswer: formatCurrentUserAnswer(q),
+    note: "",
+    aiMemo: "",
+    events: []
+  };
+  qRec.note = text;
+  store.byQuestion[q.id] = qRec;
+
+  store.byUnit[uKey] = {
+    subject: q.subject,
+    subCat,
+    note: text,
+    updatedAt: Date.now()
+  };
+  saveMistakeStore(store);
+  if (msg) msg.textContent = text ? "保存しました" : "クリアしました";
+}
+
+// Deterministic weakness score calculation (unit = subject + subCat)
+// Score rules:
+//   wrong / high = +3
+//   fuzzy / mid  = +1
+//   last 2 consecutive wrongs = +2
+//   correct / perfect (low) = -2 (floor 0)
+function computeWeaknessRanking() {
+  const store = loadMistakeStore();
+  const unitMap = new Map();
+
+  function ensureUnit(subject, subCat) {
+    const key = makeUnitKey(subject, subCat);
+    if (!unitMap.has(key)) {
+      unitMap.set(key, {
+        unitKey: key,
+        subject,
+        subjectLabel: (SUBJECT_CONFIG[subject] && SUBJECT_CONFIG[subject].label) || subject,
+        subCat,
+        score: 0,
+        wrongCount: 0,
+        fuzzyCount: 0,
+        perfectCount: 0,
+        consecutiveWrong: false,
+        lastWrongAt: 0,
+        hasNote: false,
+        noteText: "",
+        sampleQuestion: null,
+        lastUserAnswer: "",
+        aiMemo: "",
+        questions: [],
+        events: []
+      });
+    }
+    return unitMap.get(key);
+  }
+
+  Object.keys(DATA_BY_SUBJECT).forEach(subj => {
+    (DATA_BY_SUBJECT[subj] || []).forEach(q => {
+      const subCat = getUnitSubCat(q);
+      const u = ensureUnit(subj, subCat);
+      u.questions.push(q);
+
+      const p = progressMap[q.id];
+      const m = store.byQuestion[q.id];
+
+      if (m && Array.isArray(m.events) && m.events.length > 0) {
+        m.events.forEach(ev => {
+          u.events.push({ ...ev, q });
+          if (ev.outcome === "wrong") {
+            u.score += 3;
+            u.wrongCount += 1;
+            if (ev.at > u.lastWrongAt) {
+              u.lastWrongAt = ev.at;
+              u.sampleQuestion = q;
+              u.lastUserAnswer = ev.userAnswer || m.lastUserAnswer || "";
+            }
+          } else if (ev.outcome === "fuzzy") {
+            u.score += 1;
+            u.fuzzyCount += 1;
+            if (ev.at > u.lastWrongAt) {
+              u.lastWrongAt = ev.at;
+              if (!u.sampleQuestion) u.sampleQuestion = q;
+              u.lastUserAnswer = ev.userAnswer || m.lastUserAnswer || "";
+            }
+          } else if (ev.outcome === "correct" || ev.outcome === "perfect") {
+            u.score -= 2;
+            u.perfectCount += 1;
+          }
+        });
+      } else if (p) {
+        if (p.freq === "high") {
+          u.score += 3;
+          u.wrongCount += 1;
+          const ts = p.updatedAt || 1;
+          if (ts >= u.lastWrongAt) {
+            u.lastWrongAt = ts;
+            u.sampleQuestion = q;
+          }
+        } else if (p.freq === "mid") {
+          u.score += 1;
+          u.fuzzyCount += 1;
+          if (!u.sampleQuestion) u.sampleQuestion = q;
+        } else if (p.freq === "low") {
+          u.score -= 2;
+          u.perfectCount += 1;
+        }
+      }
+
+      if (m && m.note && m.note.trim()) {
+        u.hasNote = true;
+        if (!u.noteText) u.noteText = m.note.trim();
+        if (!u.sampleQuestion) u.sampleQuestion = q;
+      }
+      if (m && m.aiMemo && !u.aiMemo) {
+        u.aiMemo = m.aiMemo;
+      }
+    });
+  });
+
+  // Merge unit-level notes & calculate consecutive mistake bonus (+2) and floor 0
+  const results = [];
+  unitMap.forEach(u => {
+    const uNoteRec = store.byUnit[u.unitKey];
+    if (uNoteRec && uNoteRec.note && uNoteRec.note.trim()) {
+      u.hasNote = true;
+      u.noteText = uNoteRec.note.trim();
+    }
+
+    // Check last 2 events chronologically for consecutive wrongs
+    u.events.sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (u.events.length >= 2) {
+      const last1 = u.events[u.events.length - 1];
+      const last2 = u.events[u.events.length - 2];
+      if (last1.outcome === "wrong" && last2.outcome === "wrong") {
+        u.consecutiveWrong = true;
+        u.score += 2;
+      }
+    }
+
+    u.score = Math.max(0, u.score);
+    if (!u.sampleQuestion && u.questions.length > 0) {
+      u.sampleQuestion = u.questions[0];
+    }
+
+    // Classify status
+    if (u.wrongCount >= 2) {
+      u.status = "priority";
+      u.statusLabel = "要補講";
+    } else if (u.wrongCount === 1) {
+      u.status = "unsettled";
+      u.statusLabel = "未定着";
+    } else if (u.fuzzyCount > 0 || u.hasNote) {
+      u.status = "fuzzy";
+      u.statusLabel = "確認推奨";
+    } else {
+      u.status = "normal";
+      u.statusLabel = "通常";
+    }
+
+    results.push(u);
+  });
+
+  // Sort: 2+ wrongs first -> score desc -> lastWrongAt desc -> hasNote desc
+  results.sort((a, b) => {
+    const aPrio = a.wrongCount >= 2 ? 1 : 0;
+    const bPrio = b.wrongCount >= 2 ? 1 : 0;
+    if (aPrio !== bPrio) return bPrio - aPrio;
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.lastWrongAt !== a.lastWrongAt) return b.lastWrongAt - a.lastWrongAt;
+    if ((b.hasNote ? 1 : 0) !== (a.hasNote ? 1 : 0)) return (b.hasNote ? 1 : 0) - (a.hasNote ? 1 : 0);
+    return 0;
+  });
+
+  return results;
+}
+
+function openWeaknessModal() {
+  stopSpeaking();
+  renderWeaknessPicker();
+  showWeaknessPicker();
+  document.getElementById("weaknessModal").classList.add("show");
+}
+
+function closeWeaknessModal() {
+  document.getElementById("weaknessModal").classList.remove("show");
+}
+
+function showWeaknessPicker() {
+  document.getElementById("wkPickerView").style.display = "block";
+  document.getElementById("wkLessonView").style.display = "none";
+  renderWeaknessPicker();
+}
+
+function renderWeaknessPicker() {
+  const ranking = computeWeaknessRanking();
+  const listEl = document.getElementById("wkRankList");
+  const selectEl = document.getElementById("wkUnitSelect");
+  const lessonsStore = loadLessonsStore();
+
+  // Top 5 candidates (show weak items first; if no mistakes yet, show top 3 units as starting suggestions)
+  const weakItems = ranking.filter(u => u.score > 0 || u.wrongCount > 0 || u.fuzzyCount > 0 || u.hasNote);
+  const topList = (weakItems.length > 0 ? weakItems : ranking).slice(0, 5);
+
+  if (weakItems.length === 0) {
+    listEl.innerHTML = `<div class="wk-rank-item"><div class="wk-rank-info"><div class="wk-rank-title">まだ誤答履歴がありません</div><div class="wk-rank-meta">問題を解いて×・△が付くと自動でここに並びます。下の全単元セレクトからいつでも補講を始められます。</div></div></div>`;
+  } else {
+    listEl.innerHTML = topList.map(u => {
+      const hasSaved = !!lessonsStore.lessons[u.unitKey];
+      const badgeCls = u.status === "priority" ? "priority" : (u.status === "unsettled" ? "unsettled" : "");
+      return `
+        <div class="wk-rank-item ${u.status === "priority" ? "priority" : ""}">
+          <div class="wk-rank-info">
+            <div class="wk-rank-title">
+              <span>${escapeHtml(u.subjectLabel)}：${escapeHtml(u.subCat)}</span>
+              <span class="wk-badge ${badgeCls}">${escapeHtml(u.statusLabel)}</span>
+              ${u.consecutiveWrong ? '<span class="wk-badge unsettled">2連続ミス</span>' : ""}
+              ${u.hasNote ? '<span class="wk-badge">メモあり</span>' : ""}
+            </div>
+            <div class="wk-rank-meta">スコア ${u.score} ／ ミス ${u.wrongCount}回 ／ 曖昧 ${u.fuzzyCount}回${hasSaved ? " ／ 保存済み補講あり" : ""}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${hasSaved ? `<button type="button" class="tool-btn" onclick="openSavedWeaknessLesson('${escapeHtml(u.unitKey)}')">続きから</button>` : ""}
+            <button type="button" class="btn-hdr btn-finish" onclick="startWeaknessLesson('${escapeHtml(u.unitKey)}')">補講開始</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  selectEl.innerHTML = ranking.map(u => {
+    const scoreTxt = u.score > 0 ? `（スコア${u.score}）` : "";
+    return `<option value="${escapeHtml(u.unitKey)}">[${escapeHtml(u.subjectLabel)}] ${escapeHtml(u.subCat)}${scoreTxt}</option>`;
+  }).join("");
+}
+
+function startWeaknessLessonFromSelect() {
+  const sel = document.getElementById("wkUnitSelect");
+  if (!sel || !sel.value) return;
+  startWeaknessLesson(sel.value);
+}
+
+function openSavedWeaknessLesson(unitKey) {
+  const store = loadLessonsStore();
+  if (store.lessons[unitKey]) {
+    activeWeaknessLesson = store.lessons[unitKey];
+    showWeaknessLessonView();
+  } else {
+    startWeaknessLesson(unitKey);
+  }
+}
+
+function getHookHintForUnit(subject, subCat, sampleQ) {
+  const hay = `${subject} ${subCat} ${(sampleQ && sampleQ.title) || ""} ${(sampleQ && sampleQ.body) || ""}`;
+  if (/てこ|支点|力点|作用点/.test(hay)) return "アルキメデスの「地球を動かす棒」／距離を払う等価交換";
+  if (/ニュートン/.test(hay)) return "湧く水と抜ける水の差額レース";
+  if (/旅人|通過/.test(hay)) return "速さの合体・引き算で「片方ストップ」に変換";
+  if (/江戸|元禄|化政|文化/.test(hay)) return "元禄（上方・商人）vs 化政（江戸・庶民）＋同時代の海外比較";
+  if (/部首|へん|つくり|かんむり|にょう/.test(hay)) return "見た目の枠ではなく「意味の核」を探す探偵ごっこ";
+  return "暗記より「なぜそうなるか」と「何と違うか（対比）」の1点突破";
+}
+
+function resolveQuizChoices(qz, fallbackTrap = "", fallbackIron = "") {
+  if (!qz) return [];
+  const correctIdx = Math.max(0, Number(qz.correctIndex) || 0);
+  const trapShort = (fallbackTrap || "似た言葉や条件の読み飛ばしで選びやすい選択肢").replace(/\s+/g, " ").slice(0, 72);
+  const ironShort = (fallbackIron || "問題文の条件と意味の核を先に確認する").replace(/\s+/g, " ").slice(0, 56);
+
+  if (Array.isArray(qz.choices) && qz.choices.length >= 2) {
+    return qz.choices.slice(0, 4).map((c, i) => {
+      const text = String((c && c.text) || (qz.options && qz.options[i]) || `選択肢${i + 1}`);
+      const isOk = i === correctIdx;
+      const defaultFb = isOk
+        ? String(qz.feedbackCorrect || "バッチリ正解！この判断の型が本番の武器になる。")
+        : `「${text}」を選んでしまうのは、${trapShort}という罠に引っかかりやすいから。`;
+      const defaultNext = isOk
+        ? `次に見るべき1ポイント：${ironShort}`
+        : `次に見るべき1ポイント：${ironShort}`;
+      return {
+        text,
+        feedback: String((c && c.feedback) || defaultFb),
+        nextPoint: String((c && c.nextPoint) || defaultNext)
+      };
+    });
+  }
+
+  const opts = Array.isArray(qz.options) ? qz.options.slice(0, 4).map(String) : [];
+  return opts.map((text, i) => {
+    const isOk = i === correctIdx;
+    return {
+      text,
+      feedback: isOk
+        ? String(qz.feedbackCorrect || "バッチリ正解！この判断基準がそのまま本番で使える。")
+        : `「${text}」を選んでしまうと、${trapShort}という定番の罠に落ちやすい。正解の決め手は見た目や印象ではなく条件との一致だよ。`,
+      nextPoint: `次に見るべき1ポイント：${ironShort}`
+    };
+  });
+}
+
+function findUnitSavedNote(unitKey, targetQuestionId, mStore) {
+  const store = mStore || loadMistakeStore();
+  const uRec = store.byUnit && store.byUnit[unitKey];
+  if (uRec && uRec.note && uRec.note.trim()) return uRec.note.trim();
+  const qRec = targetQuestionId && store.byQuestion && store.byQuestion[targetQuestionId];
+  if (qRec && qRec.note && qRec.note.trim()) return qRec.note.trim();
+  if (store.byQuestion) {
+    const [subj, ...rest] = String(unitKey || "").split("::");
+    const subCat = rest.join("::");
+    for (const k of Object.keys(store.byQuestion)) {
+      const rec = store.byQuestion[k];
+      if (rec && rec.subject === subj && rec.subCat === subCat && rec.note && rec.note.trim()) {
+        return rec.note.trim();
+      }
+    }
+  }
+  return "";
+}
+
+function buildFallbackStep1Body(unit, q, exp, hook) {
+  const qLabel = q ? (q.title ? `「${q.title}」（${q.id}）` : `問題 ${q.id}`) : `【${unit.subjectLabel}：${unit.subCat}】`;
+  const userAns = (unit.lastUserAnswer || "").trim();
+  const noteText = (unit.noteText || "").trim();
+  const aiMemo = (unit.aiMemo || "").trim();
+  const trap = (exp.trap || "").trim().replace(/\s+/g, " ");
+  const principle = (exp.principle || "").trim().replace(/\s+/g, " ");
+  const ironRule = (exp.ironRule || "").trim().replace(/\s+/g, " ");
+
+  const hasRecord = !!(userAns || noteText || aiMemo);
+
+  // 1. 事実
+  let fact = "";
+  if (hasRecord) {
+    const parts = [`直近で取り組んだのは${qLabel}。`];
+    if (userAns) parts.push(`そのとき匠造は「${userAns}」と答えたね。`);
+    if (noteText) parts.push(`メモには「${noteText}」と残っていたよ。`);
+    if (aiMemo) parts.push(`AIの振り返りでも「${aiMemo}」という点が出ていたよ。`);
+    fact = parts.join("");
+  } else {
+    fact = `今回は${qLabel}を題材にするよ。まだ記録が少ないから、この単元で一番ハマりやすい思考のクセからいくよ。`;
+  }
+
+  // 2. 真因の推察（単なる不注意で終わらせない）
+  let rootCause = "";
+  if (noteText) {
+    rootCause = `おそらく「${noteText}」の裏には、問題の前提や基準点を決める前に、パッと目についた情報で答えを決めにいってしまうクセがありそう。`;
+    if (trap) {
+      rootCause += `この単元でも、${trap}`;
+    }
+  } else if (trap) {
+    rootCause = `この手の問題でつまずくときは、単なるうっかりではないよ。${trap} つまり、何を基準に見比べるかのステップを飛ばしてしまいやすいんだ。`;
+  } else {
+    rootCause = `この単元でつまずくときは、単なるうっかりではないよ。似た言葉や見た目の印象に引っぱられて、「そもそも何を基準に判断するか」の前提がズレてしまいやすいんだ。`;
+  }
+
+  // 3. 原理原則（これからこの補講で身につける核）
+  let core = "";
+  if (ironRule) {
+    core = `だから、この補講で身につける考え方はシンプル。${ironRule}`;
+    if (principle && principle !== ironRule) {
+      core += ` 根っこのしくみ（${principle.slice(0, 90)}${principle.length > 90 ? "…" : ""}）とセットでつかめば、初見の問題でも迷わなくなるよ。`;
+    }
+  } else if (principle) {
+    core = `だから、この補講ではまずこの考え方を自分のものにしよう。${principle}`;
+  } else {
+    core = `だから、この補講では「${hook}」という見方を身につけて、根拠から答えを選べるようにしよう。`;
+  }
+
+  return `${fact}\n\n${rootCause}\n\n${core}`;
+}
+
+function buildFallbackLesson(unit) {
+  const q = unit.sampleQuestion || (unit.questions && unit.questions[0]) || null;
+  const exp = (q && q.explanation) || {};
+  const sq = (q && q.subQuestions && q.subQuestions[0]) || null;
+  const trap = (exp.trap || "似た言葉・条件の見落としが失点の定番ポイントです。").trim();
+  const principle = (exp.principle || "まずは条件を図や対比に整理して、「なぜそうなるか」を1行で言い換えよう。").trim();
+  const ironRule = (exp.ironRule || "問題文のキーワードに丸を付けてから選ぶ。").trim();
+  const related = (exp.related || "").trim();
+  const hook = getHookHintForUnit(unit.subject, unit.subCat, q);
+
+  const step1Body = buildFallbackStep1Body(unit, q, exp, hook);
+
+  const trapShort = trap.replace(/\s+/g, " ").replace(/。$/, "");
+  const ironShort = ironRule.replace(/\s+/g, " ").slice(0, 56);
+
+  const quizChoices = [
+    {
+      text: ironShort || "条件と意味の核を確認してから決める",
+      feedback: `正解！その見方ができれば、${unit.subCat}の本番問題で同じ罠に落ちない。`,
+      nextPoint: `次に見るべき1ポイント：この鉄則を自分の言葉で1行にしてからSTEP 3へ進もう。`
+    },
+    {
+      text: "なんとなく見た目が似ている方・よく聞く言葉を選ぶ",
+      feedback: `この選択肢は「見た目の印象に引っぱられる罠」だよ。本番ではまさにそこが狙われていて、${trapShort}。正解とは「根拠（条件・意味の核）を見るかどうか」で決定的に違う。`,
+      nextPoint: `次に見るべき1ポイント：${ironShort}`
+    },
+    {
+      text: "問題文の条件や設問の最後を読み飛ばしてすぐ決める",
+      feedback: `この選択肢は「条件の読み落としの罠」だよ。知識を知っていても、何を聞かれているか・どの条件かを外すと丸ごと失点する。ゆっくり1秒だけ指差し確認するだけで防げるミスだよ。`,
+      nextPoint: `次に見るべき1ポイント：問題文の条件と設問の末尾（「〜でないもの」等）に丸を付ける。`
+    }
+  ];
+
+  return {
+    unitKey: unit.unitKey,
+    subject: unit.subject,
+    subCat: unit.subCat,
+    targetQuestionId: q ? q.id : "",
+    savedTrap: trap,
+    savedIronRule: ironRule,
+    createdAt: Date.now(),
+    isFallback: true,
+    currentStep: 1,
+    quizAnswered: false,
+    quizChoice: -1,
+    chatByStep: { 1: [], 2: [], 3: [], 4: [] },
+    steps: [
+      {
+        step: 1,
+        title: `STEP 1：${unit.subCat}でズレた理由をほぐす`,
+        body: step1Body,
+        contrast: `今回の切り口：${hook}`
+      },
+      {
+        step: 2,
+        title: "STEP 2：なぜ？＋ミニクイズ",
+        body: principle,
+        contrast: related ? `対比・関連セット：${related}` : `対比ポイント：${hook}`,
+        quiz: {
+          question: "この単元で最初に確認するべき行動はどれ？",
+          options: quizChoices.map(c => c.text),
+          choices: quizChoices,
+          correctIndex: 0,
+          feedbackCorrect: quizChoices[0].feedback,
+          feedbackWrong: quizChoices[1].feedback
+        }
+      },
+      {
+        step: 3,
+        title: "STEP 3：ひっかけ解体",
+        body: `本番でねらわれる罠：\n${trap}`,
+        contrast: `鉄則：\n${ironRule}`
+      },
+      {
+        step: 4,
+        title: "STEP 4：仕上げの1問",
+        body: q && sq
+          ? `次の1問でもう一度ためしてみよう。\n${(q.body || "").slice(0, 160)}\n設問：${(sq.prompt || "").slice(0, 120)}`
+          : `この単元（${unit.subCat}）の問題を1問だけ開いて、今の鉄則を声に出してから解いてみよう。`,
+        contrast: sq && sq.answerDisplay ? `答えの目安（解いた後に確認）：${sq.answerDisplay}` : ironRule
+      }
+    ]
+  };
+}
+
+function parseAiLessonJson(rawText) {
+  let cleaned = String(rawText || "").trim();
+  const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch) cleaned = fenceMatch[1].trim();
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  }
+  const obj = JSON.parse(cleaned);
+  if (!obj || !Array.isArray(obj.steps) || obj.steps.length < 4) {
+    throw new Error("Invalid steps structure");
+  }
+  return obj;
+}
+
+async function startWeaknessLesson(unitKey) {
+  if (isWeaknessGenerating) return;
+  const ranking = computeWeaknessRanking();
+  const unit = ranking.find(u => u.unitKey === unitKey);
+  if (!unit) return;
+
+  const hasKey = !!(localStorage.getItem("gemini_api_key") || "").trim();
+  if (!hasKey || !navigator.onLine) {
+    const lesson = buildFallbackLesson(unit);
+    persistWeaknessLesson(lesson);
+    activeWeaknessLesson = lesson;
+    showWeaknessLessonView();
+    return;
+  }
+
+  isWeaknessGenerating = true;
+  document.getElementById("wkPickerView").style.display = "none";
+  document.getElementById("wkLessonView").style.display = "block";
+  document.getElementById("wkActiveUnitBadge").textContent = `${unit.subjectLabel}：${unit.subCat}`;
+  document.getElementById("wkSourceBadge").textContent = "AI生成中...";
+  document.getElementById("wkStage").innerHTML = `<div class="wk-stage-title">4ステップ紙芝居を作成中...</div><div class="wk-stage-body">直近のミスとメモをもとに、短くて面白い補講を作っています。</div>`;
+
+  const q = unit.sampleQuestion || (unit.questions && unit.questions[0]) || null;
+  const exp = (q && q.explanation) || {};
+  const hook = getHookHintForUnit(unit.subject, unit.subCat, q);
+
+  const mistakePayload = {
+    questionId: q ? q.id : "履歴なし",
+    questionBody: q && q.body ? (q.body || "").slice(0, 360) : "履歴なし",
+    userAnswer: unit.lastUserAnswer || "履歴なし",
+    mistakeNote: unit.noteText || "履歴なし",
+    aiGradeMemo: unit.aiMemo || "履歴なし"
+  };
+
+  const prompt = `あなたは小学6年生「匠造」の弱点をつぶす専属コーチです。
+以下の弱点単元について、4ステップ紙芝居の補講を JSONのみ で出力してください。
+
+【絶対ルール】
+・教科書口調、長い前置き、挨拶、説教は禁止。
+・1画面は短く区切り、暗記より「なぜ」「何と違うか（対比）」を優先する。
+・Markdown記号（** や ##）は使わない。
+・「ここ重要だよ」「こんなこと間違ったね」「ここを完璧にしよう」「ここで大事なのはこの考え方だ」などのテンプレ文言の直訳・コピペは禁止。
+・STEP 1 は必ず次の「3段構成」で、小学生にもスッと入る平易で噛み砕いた日本語（250〜450字目安・1文短め・改行で3段落に分ける）で書くこと：
+  1段目【事実】：直近ミスの問題名/ID・匠造の回答・誤答メモ・AI採点メモを自然な言葉で伝える（履歴やメモが空の場合は勝手に断定せず「まだ記録が少ないから、この単元で一番ハマりやすい思考のクセからいくよ」と自然に接続する）。
+  2段目【真因の推察】：単なる「不注意」で終わらせず、なぜその選択に至ったか（思考のクセ・前提の取り違え・基準点のズレ）を仮説として言語化する。
+  3段目【原理原則】：その真因を潰すための核となる考え方（「これからこの補講で何を身につけるか」）を提示する。
+・STEP 2 のミニクイズは choices[] に各選択肢ごとの feedback と nextPoint を必ず入れること。特に誤答選択肢には「なぜその罠に落ちるか」「正解とどう見分けるか」を踏み込んで書くこと（「惜しい〜」のような汎用文は禁止）。
+・次のJSON構造だけを返すこと：
+{
+  "steps": [
+    { "step": 1, "title": "STEP 1：...", "body": "1段目（事実）\\n\\n2段目（真因の推察）\\n\\n3段目（原理原則）", "contrast": "今回の切り口1行" },
+    {
+      "step": 2,
+      "title": "STEP 2：...",
+      "body": "ストーリー（なぜ？・身近な例え）",
+      "contrast": "対比（時代・他国・別単元など）",
+      "quiz": {
+        "question": "短い3択ミニクイズ",
+        "choices": [
+          { "text": "選択肢1", "feedback": "この選択肢専用の踏み込んだ解説（正解理由 or 罠の理由＋見分け方）", "nextPoint": "次に見るべき1ポイント：..." },
+          { "text": "選択肢2", "feedback": "この選択肢専用の踏み込んだ解説", "nextPoint": "次に見るべき1ポイント：..." },
+          { "text": "選択肢3", "feedback": "この選択肢専用の踏み込んだ解説", "nextPoint": "次に見るべき1ポイント：..." }
+        ],
+        "correctIndex": 0
+      }
+    },
+    { "step": 3, "title": "STEP 3：...", "body": "クイズの短い反応＋本番で出る罠の解体", "contrast": "鉄則の対比1〜2行" },
+    { "step": 4, "title": "STEP 4：...", "body": "仕上げの1問チャレンジ（短く）", "contrast": "答え・確認ポイント" }
+  ]
+}
+
+【対象弱点】${unit.subjectLabel} / ${unit.subCat}（スコア ${unit.score}、ミス ${unit.wrongCount}回）
+【鉄板フック指針】${hook}
+【直近ミス ペイロード】
+・直近ミスの問題ID：${mistakePayload.questionId}
+・直近ミスの問題名：${q && q.title ? q.title : "履歴なし"}
+・直近ミスの問題文：${mistakePayload.questionBody}
+・匠造の回答：${mistakePayload.userAnswer}
+・誤答メモ：${mistakePayload.mistakeNote}
+・AI採点メモ：${mistakePayload.aiGradeMemo}
+【既存解説 trap】${exp.trap || "履歴なし"}
+【既存解説 principle】${exp.principle || "履歴なし"}
+【既存解説 ironRule】${exp.ironRule || "履歴なし"}`;
+
+  try {
+    const raw = await callGemini([{ text: prompt }]);
+    const parsed = parseAiLessonJson(raw);
+    const lesson = {
+      unitKey: unit.unitKey,
+      subject: unit.subject,
+      subCat: unit.subCat,
+      targetQuestionId: q ? q.id : "",
+      savedTrap: exp.trap || "",
+      savedIronRule: exp.ironRule || "",
+      createdAt: Date.now(),
+      isFallback: false,
+      currentStep: 1,
+      quizAnswered: false,
+      quizChoice: -1,
+      chatByStep: { 1: [], 2: [], 3: [], 4: [] },
+      steps: parsed.steps.slice(0, 4).map((st, idx) => {
+        let quizObj = null;
+        if (idx === 1 && st.quiz) {
+          const normalizedChoices = resolveQuizChoices(st.quiz, exp.trap || "", exp.ironRule || "");
+          if (normalizedChoices.length >= 2) {
+            quizObj = {
+              question: String(st.quiz.question || "ミニクイズ"),
+              options: normalizedChoices.map(c => c.text),
+              choices: normalizedChoices,
+              correctIndex: Math.max(0, Math.min(normalizedChoices.length - 1, Number(st.quiz.correctIndex) || 0)),
+              feedbackCorrect: String(st.quiz.feedbackCorrect || ""),
+              feedbackWrong: String(st.quiz.feedbackWrong || "")
+            };
+          }
+        }
+        return {
+          step: idx + 1,
+          title: String(st.title || `STEP ${idx + 1}`),
+          body: String(st.body || ""),
+          contrast: String(st.contrast || ""),
+          quiz: quizObj
+        };
+      })
+    };
+    persistWeaknessLesson(lesson);
+    activeWeaknessLesson = lesson;
+  } catch (e) {
+    const fallback = buildFallbackLesson(unit);
+    persistWeaknessLesson(fallback);
+    activeWeaknessLesson = fallback;
+  } finally {
+    isWeaknessGenerating = false;
+    showWeaknessLessonView();
+  }
+}
+
+function regenerateCurrentWeaknessLesson() {
+  if (!activeWeaknessLesson) return;
+  startWeaknessLesson(activeWeaknessLesson.unitKey);
+}
+
+function persistWeaknessLesson(lesson) {
+  const store = loadLessonsStore();
+  store.lessons[lesson.unitKey] = lesson;
+  store.history.unshift({
+    unitKey: lesson.unitKey,
+    subject: lesson.subject,
+    subCat: lesson.subCat,
+    createdAt: lesson.createdAt,
+    isFallback: !!lesson.isFallback
+  });
+  store.history = store.history.slice(0, 30);
+  saveLessonsStore(store);
+}
+
+function showWeaknessLessonView() {
+  if (!activeWeaknessLesson) return;
+  document.getElementById("wkPickerView").style.display = "none";
+  document.getElementById("wkLessonView").style.display = "block";
+
+  const subjLabel = (SUBJECT_CONFIG[activeWeaknessLesson.subject] && SUBJECT_CONFIG[activeWeaknessLesson.subject].label) || activeWeaknessLesson.subject;
+  document.getElementById("wkActiveUnitBadge").textContent = `${subjLabel}：${activeWeaknessLesson.subCat}`;
+  document.getElementById("wkSourceBadge").textContent = activeWeaknessLesson.isFallback ? "簡易4ステップ（オフライン/フォールバック）" : "AI生成";
+
+  const mStore = loadMistakeStore();
+  const initialNote = findUnitSavedNote(activeWeaknessLesson.unitKey, activeWeaknessLesson.targetQuestionId, mStore);
+  document.getElementById("wkNoteTextarea").value = initialNote;
+  document.getElementById("wkNoteSavedMsg").textContent = "";
+
+  renderWeaknessStep();
+}
+
+function renderWeaknessStep() {
+  const lesson = activeWeaknessLesson;
+  if (!lesson) return;
+  const cur = lesson.currentStep || 1;
+  const stepObj = lesson.steps[cur - 1] || lesson.steps[0];
+
+  document.querySelectorAll("#wkStepBar .wk-step-pill").forEach(btn => {
+    const s = Number(btn.dataset.step);
+    btn.classList.toggle("active", s === cur);
+    btn.classList.toggle("done", s < cur);
+  });
+
+  let html = `<h4 class="wk-stage-title">${escapeHtml(stepObj.title)}</h4>`;
+  html += `<div class="wk-stage-body">${escapeHtml(stepObj.body)}</div>`;
+  if (stepObj.contrast) {
+    html += `<div class="wk-contrast-box">${escapeHtml(stepObj.contrast)}</div>`;
+  }
+
+  if (cur === 2 && stepObj.quiz) {
+    const qz = stepObj.quiz;
+    const choices = resolveQuizChoices(qz, lesson.savedTrap || "", lesson.savedIronRule || "");
+    const correctIdx = Math.max(0, Math.min(choices.length - 1, Number(qz.correctIndex) || 0));
+    html += `<div class="wk-quiz-box"><div class="wk-quiz-q">ミニクイズ：${escapeHtml(qz.question)}</div><div class="wk-quiz-opts">`;
+    choices.forEach((ch, i) => {
+      let cls = "wk-quiz-btn";
+      if (lesson.quizAnswered) {
+        if (i === correctIdx) cls += " is-correct";
+        else if (i === lesson.quizChoice) cls += " is-wrong";
+      }
+      html += `<button type="button" class="${cls}" onclick="answerWeaknessQuiz(${i})">${escapeHtml(ch.text)}</button>`;
+    });
+    html += `</div>`;
+    if (lesson.quizAnswered) {
+      const pickedIdx = Math.max(0, Math.min(choices.length - 1, Number(lesson.quizChoice) || 0));
+      const picked = choices[pickedIdx];
+      const ok = pickedIdx === correctIdx;
+      const fbText = picked
+        ? `${picked.feedback}\n${picked.nextPoint || ""}`.trim()
+        : (ok ? qz.feedbackCorrect : qz.feedbackWrong);
+      html += `<div class="wk-quiz-fb ${ok ? "ok" : "ng"}">${escapeHtml(fbText)}</div>`;
+    }
+    html += `</div>`;
+  }
+
+  if (cur === 4 && lesson.targetQuestionId) {
+    html += `<div style="margin-top:12px;"><button type="button" class="btn-hdr btn-finish" onclick="openWeaknessTargetQuestion()">この単元の問題を開く</button></div>`;
+  }
+
+  document.getElementById("wkStage").innerHTML = html;
+
+  // Navigation buttons (soft-lock STEP 2 -> STEP 3 until quiz answered)
+  const prevBtn = document.getElementById("wkPrevBtn");
+  const nextBtn = document.getElementById("wkNextBtn");
+  const hintEl = document.getElementById("wkNavHint");
+  prevBtn.disabled = cur <= 1;
+  prevBtn.style.opacity = cur <= 1 ? "0.45" : "1";
+
+  const needsQuiz = cur === 2 && stepObj.quiz && !lesson.quizAnswered;
+  if (cur >= 4) {
+    nextBtn.textContent = "一覧に戻る";
+    hintEl.textContent = "STEP 4 / 4 完了";
+  } else {
+    nextBtn.textContent = "次のステップ ▶";
+    hintEl.textContent = needsQuiz ? "ミニクイズに答えると進めます" : `STEP ${cur} / 4`;
+  }
+  nextBtn.disabled = false;
+  nextBtn.style.opacity = needsQuiz ? "0.55" : "1";
+
+  renderWeaknessChatLog();
+}
+
+function answerWeaknessQuiz(idx) {
+  if (!activeWeaknessLesson) return;
+  activeWeaknessLesson.quizAnswered = true;
+  activeWeaknessLesson.quizChoice = idx;
+  persistWeaknessLesson(activeWeaknessLesson);
+  renderWeaknessStep();
+}
+
+function goWeaknessStep(stepNum) {
+  if (!activeWeaknessLesson) return;
+  const target = Math.max(1, Math.min(4, Number(stepNum) || 1));
+  const cur = activeWeaknessLesson.currentStep || 1;
+  const step2 = activeWeaknessLesson.steps[1];
+  if (target > 2 && cur <= 2 && step2 && step2.quiz && !activeWeaknessLesson.quizAnswered) {
+    document.getElementById("wkNavHint").textContent = "先にミニクイズをタップして回答しよう";
+    return;
+  }
+  activeWeaknessLesson.currentStep = target;
+  persistWeaknessLesson(activeWeaknessLesson);
+  renderWeaknessStep();
+}
+
+function prevWeaknessStep() {
+  if (!activeWeaknessLesson) return;
+  if (activeWeaknessLesson.currentStep > 1) {
+    activeWeaknessLesson.currentStep -= 1;
+    persistWeaknessLesson(activeWeaknessLesson);
+    renderWeaknessStep();
+  }
+}
+
+function nextWeaknessStep() {
+  if (!activeWeaknessLesson) return;
+  const cur = activeWeaknessLesson.currentStep || 1;
+  if (cur >= 4) {
+    showWeaknessPicker();
+    return;
+  }
+  goWeaknessStep(cur + 1);
+}
+
+function openWeaknessTargetQuestion() {
+  if (!activeWeaknessLesson || !activeWeaknessLesson.targetQuestionId) return;
+  const qid = activeWeaknessLesson.targetQuestionId;
+  closeWeaknessModal();
+  jumpToQuestionById(qid);
+}
+
+function renderWeaknessChatLog() {
+  const logEl = document.getElementById("wkChatLog");
+  if (!activeWeaknessLesson || !logEl) return;
+  const cur = activeWeaknessLesson.currentStep || 1;
+  const logs = (activeWeaknessLesson.chatByStep && activeWeaknessLesson.chatByStep[cur]) || [];
+  if (logs.length === 0) {
+    logEl.innerHTML = `<div style="font-size:0.78rem; color:var(--ui-muted);">わからない所があれば、短い質問をそのまま送れます。</div>`;
+    return;
+  }
+  logEl.innerHTML = logs.map(m =>
+    `<div class="wk-chat-msg ${m.role === "user" ? "wk-chat-user" : "wk-chat-bot"}">${escapeHtml(m.text)}</div>`
+  ).join("");
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function handleWeaknessChatKey(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendWeaknessFollowup();
+  }
+}
+
+async function sendWeaknessFollowup() {
+  if (isWeaknessChatSending || !activeWeaknessLesson) return;
+  const input = document.getElementById("wkChatInput");
+  const qText = (input.value || "").trim();
+  if (!qText) return;
+
+  const lesson = activeWeaknessLesson;
+  const cur = lesson.currentStep || 1;
+  const stepObj = lesson.steps[cur - 1] || lesson.steps[0];
+  if (!lesson.chatByStep) lesson.chatByStep = { 1: [], 2: [], 3: [], 4: [] };
+  if (!Array.isArray(lesson.chatByStep[cur])) lesson.chatByStep[cur] = [];
+
+  lesson.chatByStep[cur].push({ role: "user", text: qText });
+  input.value = "";
+  persistWeaknessLesson(lesson);
+  renderWeaknessChatLog();
+
+  const hasKey = !!(localStorage.getItem("gemini_api_key") || "").trim();
+  if (!hasKey || !navigator.onLine) {
+    const localReply = `いい質問！まずはこの1点に戻ろう：「${(stepObj.contrast || stepObj.body).slice(0, 70)}」。\n確認：この単元で最初に丸を付けるキーワードは何かな？`;
+    lesson.chatByStep[cur].push({ role: "bot", text: localReply });
+    persistWeaknessLesson(lesson);
+    renderWeaknessChatLog();
+    return;
+  }
+
+  isWeaknessChatSending = true;
+  const sendBtn = document.getElementById("wkChatSendBtn");
+  if (sendBtn) sendBtn.disabled = true;
+
+  try {
+    const prompt = `あなたは小学6年生「匠造」の弱点補講コーチです。
+・前置き・挨拶・説教は禁止。
+・返答は短め（2〜4文）にし、最後に「次の確認を1つだけ」添えてください。
+・Markdown記号（** や ##）は使わない。
+
+【単元】${lesson.subCat}
+【現在のSTEP】${stepObj.title}
+${stepObj.body}
+${stepObj.contrast || ""}
+
+【匠造の質問】${qText}`;
+    const reply = await callGemini([{ text: prompt }]);
+    lesson.chatByStep[cur].push({ role: "bot", text: reply.trim() });
+  } catch (e) {
+    const fallbackReply = `いまAI通信ができないみたい。まずはこのポイントを1行で言い換えてみよう：「${(stepObj.contrast || stepObj.body).slice(0, 70)}」。\n確認：さっき間違えた理由とどう違うかな？`;
+    lesson.chatByStep[cur].push({ role: "bot", text: fallbackReply });
+  } finally {
+    isWeaknessChatSending = false;
+    if (sendBtn) sendBtn.disabled = false;
+    persistWeaknessLesson(lesson);
+    renderWeaknessChatLog();
+  }
+}
+
+function saveWeaknessNote() {
+  if (!activeWeaknessLesson) return;
+  const ta = document.getElementById("wkNoteTextarea");
+  const msg = document.getElementById("wkNoteSavedMsg");
+  if (!ta) return;
+  const text = ta.value.trim();
+  const store = loadMistakeStore();
+  store.byUnit[activeWeaknessLesson.unitKey] = {
+    subject: activeWeaknessLesson.subject,
+    subCat: activeWeaknessLesson.subCat,
+    note: text,
+    updatedAt: Date.now()
+  };
+  if (activeWeaknessLesson.targetQuestionId) {
+    const qRec = store.byQuestion[activeWeaknessLesson.targetQuestionId] || {
+      subject: activeWeaknessLesson.subject,
+      subCat: activeWeaknessLesson.subCat,
+      lastWrongAt: 0,
+      lastUserAnswer: "",
+      note: "",
+      aiMemo: "",
+      events: []
+    };
+    qRec.note = text;
+    store.byQuestion[activeWeaknessLesson.targetQuestionId] = qRec;
+  }
+  saveMistakeStore(store);
+  if (msg) msg.textContent = text ? "保存しました" : "クリアしました";
+}
 </script>
 </body>
 </html>
