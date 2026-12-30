@@ -1575,6 +1575,17 @@
       align-items: stretch;
     }
   }
+  .sub-memo-card { margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; overflow: hidden; }
+  .sub-memo-summary { cursor: pointer; padding: 7px 10px; font-size: 0.8rem; font-weight: 800; color: #1e3a8a; display: flex; align-items: center; justify-content: space-between; list-style: none; user-select: none; }
+  .sub-memo-summary::-webkit-details-marker { display: none; }
+  .sub-memo-badge { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #475569; font-weight: 700; }
+  .sub-memo-badge.has-ink { background: #dbeafe; color: #1d4ed8; }
+  .sub-memo-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-top: 1px solid #e2e8f0; background: #f1f5f9; }
+  .sub-memo-wrap { background: #ffffff; border-top: 1px solid #e2e8f0; background-image: linear-gradient(to right, rgba(148,163,184,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.18) 1px, transparent 1px); background-size: 20px 20px; }
+  .sub-memo-canvas { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
+  .sub-ink-pill { display: inline-block; font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-weight: 700; }
+  .sub-ink-pill.on { background: #dbeafe; color: #1d4ed8; }
+  .sub-ink-pill.off { background: #f1f5f9; color: #64748b; }
 </style>
 <meta name="theme-color" content="#F7F6F2">
 <link rel="manifest" href="manifest.json">
@@ -2333,6 +2344,8 @@ let filteredList = [];
 let currentIdx = 0;
 let userSelections = {};
 let kanjiPadControllers = {};
+let subMemoControllers = {};
+let lastCollectedSketches = [];
 let chatHistory = [];
 let questionStartTime = Date.now();
 let currentGradedCorrect = false;
@@ -2591,6 +2604,8 @@ async function renderQuestion() {
   chatHistory = [];
   userSelections = {};
   kanjiPadControllers = {};
+  subMemoControllers = {};
+  lastCollectedSketches = [];
   lastAiGradeText = "";
   questionStartTime = Date.now();
   currentGradedCorrect = false;
@@ -2679,10 +2694,38 @@ async function renderQuestion() {
       `;
     }
 
+    const showSubMemo = isSubQuestionDrawable(q, sq);
+    const subKey = getSubSketchKey(q, sq, sIdx);
+    const subMemoHtml = showSubMemo ? `
+      <details class="sub-memo-card" id="submemo_wrap_${sIdx}" data-subkey="${escapeHtml(subKey)}">
+        <summary class="sub-memo-summary">
+          <span>✏️ ${escapeHtml(sq.label || `(${sIdx + 1})`)} 手書きメモ・作図欄（クリックで開閉）</span>
+          <span class="sub-memo-badge" id="submemo_badge_${sIdx}">手書きなし</span>
+        </summary>
+        <div class="sub-memo-toolbar">
+          <div class="tool-group">
+            <div class="color-dot active" style="background:#0f172a;" onclick="setSubMemoColor(${sIdx}, '#0f172a', this)"></div>
+            <div class="color-dot" style="background:#dc2626;" onclick="setSubMemoColor(${sIdx}, '#dc2626', this)"></div>
+            <div class="color-dot" style="background:#1d4ed8;" onclick="setSubMemoColor(${sIdx}, '#1d4ed8', this)"></div>
+            <button type="button" class="tool-btn" id="submemo_eraser_${sIdx}" onclick="toggleSubMemoEraser(${sIdx})">消しゴム</button>
+            ${hasProbImg ? `<button type="button" class="tool-btn" onclick="copyDiagramToSubMemo(${sIdx})">📋 図を転写</button>` : ""}
+          </div>
+          <div class="tool-group">
+            <button type="button" class="tool-btn" onclick="undoSubMemo(${sIdx})">1手戻す</button>
+            <button type="button" class="tool-btn" onclick="clearSubMemo(${sIdx})">クリア</button>
+          </div>
+        </div>
+        <div class="sub-memo-wrap">
+          <canvas class="sub-memo-canvas" id="submemo_canvas_${sIdx}" width="840" height="220"></canvas>
+        </div>
+      </details>
+    ` : "";
+
     subHtml += `
       <div class="sub-q" id="subq_${sIdx}">
         <div class="sub-prompt">${sq.label ? escapeHtml(sq.label) + " " : ""}${escapeHtml(sq.prompt)}<span class="type-hint">${hintLabel}</span></div>
         ${inputHtml}
+        ${subMemoHtml}
       </div>
     `;
   });
@@ -2708,6 +2751,9 @@ async function renderQuestion() {
       const chars = sq.targetChars || Array.from(sq.answer || "");
       kanjiPadControllers[sIdx] = chars.map((ch, cIdx) => initKanjiPad(sIdx, cIdx, ch));
     }
+    if (isSubQuestionDrawable(q, sq)) {
+      subMemoControllers[sIdx] = initSubMemoPad(q, sq, sIdx, token);
+    }
   });
 
   resetCanvasState(280, null);   // 前の問題のメモを先に消す
@@ -2718,6 +2764,288 @@ async function renderQuestion() {
 
 // ==========================================
 // 5. Kanji Stylus Pad Controller
+// ==========================================
+function getSubSketchKey(q, sq, sIdx) {
+  const qId = (q && q.id) ? q.id : "q_unknown";
+  const subId = (sq && sq.id) ? sq.id : `sub_${sIdx}`;
+  return `${qId}::${subId}`;
+}
+
+function isSubQuestionDrawable(q, sq) {
+  if (!sq || sq.type === "kanji_write") return false;
+  if (sq.type === "text") return true;
+  const p = String(sq.prompt || "");
+  return /作図|描|引|印|プロット|記入|図に|図を|線を|メモ/.test(p);
+}
+
+function initSubMemoPad(q, sq, sIdx, expectedToken) {
+  const c = document.getElementById(`submemo_canvas_${sIdx}`);
+  const badge = document.getElementById(`submemo_badge_${sIdx}`);
+  const wrap = document.getElementById(`submemo_wrap_${sIdx}`);
+  if (!c) return null;
+  const cctx = c.getContext("2d");
+  const storageKey = getSubSketchKey(q, sq, sIdx);
+  const ctrl = {
+    sIdx,
+    subId: (sq && sq.id) ? sq.id : `sub_${sIdx}`,
+    label: (sq && sq.label) ? sq.label : `(${sIdx + 1})`,
+    storageKey,
+    canvas: c,
+    ctx: cctx,
+    penColor: "#0f172a",
+    isEraser: false,
+    isDrawing: false,
+    strokes: [],
+    currentStroke: null,
+    undoStack: [],
+    hasSavedRaster: false,
+    hasActualInk() {
+      if (this.strokes.length > 0) return true;
+      if (!this.hasSavedRaster) return false;
+      const d = cctx.getImageData(0, 0, c.width, c.height).data;
+      for (let i = 3; i < d.length; i += 4) {
+        if (d[i] > 20) return true;
+      }
+      return false;
+    },
+    updateBadge() {
+      if (!badge) return;
+      const inked = this.hasActualInk();
+      const cnt = this.strokes.length;
+      if (inked) {
+        badge.textContent = cnt > 0 ? `手書きあり（${cnt}画）` : "手書きあり";
+        badge.classList.add("has-ink");
+      } else {
+        badge.textContent = "手書きなし";
+        badge.classList.remove("has-ink");
+      }
+    },
+    getDataUrl() {
+      return c.toDataURL("image/png");
+    },
+    getWhiteBgBase64() {
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(c.width, c.height));
+      const tmp = document.createElement("canvas");
+      tmp.width = Math.max(1, Math.round(c.width * scale));
+      tmp.height = Math.max(1, Math.round(c.height * scale));
+      const tctx = tmp.getContext("2d");
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, tmp.width, tmp.height);
+      tctx.drawImage(c, 0, 0, tmp.width, tmp.height);
+      return tmp.toDataURL("image/jpeg", 0.72).split(",")[1];
+    },
+    pushUndo() {
+      if (this.undoStack.length > 15) this.undoStack.shift();
+      this.undoStack.push({
+        url: c.toDataURL("image/png"),
+        strokes: JSON.parse(JSON.stringify(this.strokes)),
+        hasSavedRaster: this.hasSavedRaster
+      });
+    },
+    save() {
+      if (this.hasActualInk()) {
+        saveSketch(this.storageKey, c.toDataURL("image/png"), c.height);
+      } else {
+        saveSketch(this.storageKey, null, c.height);
+      }
+      this.updateBadge();
+    },
+    clear() {
+      this.pushUndo();
+      cctx.clearRect(0, 0, c.width, c.height);
+      this.strokes = [];
+      this.hasSavedRaster = false;
+      this.save();
+    },
+    undo() {
+      if (this.undoStack.length === 0) return;
+      const prev = this.undoStack.pop();
+      const img = new Image();
+      img.onload = () => {
+        cctx.clearRect(0, 0, c.width, c.height);
+        cctx.drawImage(img, 0, 0);
+        this.strokes = prev.strokes || [];
+        this.hasSavedRaster = !!prev.hasSavedRaster;
+        this.save();
+      };
+      img.src = prev.url;
+    }
+  };
+
+  function getPt(e) {
+    const rect = c.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (c.width / (rect.width || 1)),
+      y: (e.clientY - rect.top) * (c.height / (rect.height || 1))
+    };
+  }
+
+  c.addEventListener("pointerdown", (e) => {
+    if (penOnlyMode && e.pointerType === "touch") return;
+    e.preventDefault();
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    ctrl.pushUndo();
+    ctrl.isDrawing = true;
+    const pt = getPt(e);
+    ctrl.currentStroke = { color: ctrl.penColor, eraser: ctrl.isEraser, points: [pt] };
+    cctx.beginPath();
+    cctx.moveTo(pt.x, pt.y);
+  });
+
+  c.addEventListener("pointermove", (e) => {
+    if (!ctrl.isDrawing) return;
+    if (penOnlyMode && e.pointerType === "touch") return;
+    e.preventDefault();
+    const pt = getPt(e);
+    if (ctrl.currentStroke) ctrl.currentStroke.points.push(pt);
+    if (ctrl.isEraser) {
+      cctx.globalCompositeOperation = "destination-out";
+      cctx.lineWidth = 20;
+    } else {
+      cctx.globalCompositeOperation = "source-over";
+      cctx.strokeStyle = ctrl.penColor;
+      const pressure = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
+      cctx.lineWidth = 1.8 + pressure * 2.0;
+    }
+    cctx.lineCap = "round";
+    cctx.lineJoin = "round";
+    cctx.lineTo(pt.x, pt.y);
+    cctx.stroke();
+  });
+
+  function finishStroke() {
+    if (!ctrl.isDrawing) return;
+    ctrl.isDrawing = false;
+    cctx.globalCompositeOperation = "source-over";
+    if (ctrl.currentStroke) {
+      ctrl.strokes.push(ctrl.currentStroke);
+      ctrl.currentStroke = null;
+    }
+    ctrl.hasSavedRaster = true;
+    ctrl.save();
+  }
+  c.addEventListener("pointerup", finishStroke);
+  c.addEventListener("pointercancel", finishStroke);
+
+  // Restore saved sketch by `${questionId}::${subId}`
+  loadSketch(storageKey).then((saved) => {
+    if (expectedToken !== renderToken || !saved || !saved.dataUrl) return;
+    const img = new Image();
+    img.onload = () => {
+      if (expectedToken !== renderToken) return;
+      cctx.clearRect(0, 0, c.width, c.height);
+      cctx.drawImage(img, 0, 0);
+      ctrl.hasSavedRaster = true;
+      ctrl.updateBadge();
+      if (wrap) wrap.open = true;
+    };
+    img.src = saved.dataUrl;
+  }).catch(() => {});
+
+  ctrl.updateBadge();
+  return ctrl;
+}
+
+function setSubMemoColor(sIdx, col, el) {
+  const ctrl = subMemoControllers[sIdx];
+  if (!ctrl) return;
+  ctrl.isEraser = false;
+  ctrl.penColor = col;
+  const erBtn = document.getElementById(`submemo_eraser_${sIdx}`);
+  if (erBtn) erBtn.classList.remove("active");
+  const toolbar = el.closest(".sub-memo-toolbar");
+  if (toolbar) toolbar.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function toggleSubMemoEraser(sIdx) {
+  const ctrl = subMemoControllers[sIdx];
+  if (!ctrl) return;
+  ctrl.isEraser = !ctrl.isEraser;
+  const erBtn = document.getElementById(`submemo_eraser_${sIdx}`);
+  if (erBtn) erBtn.classList.toggle("active", ctrl.isEraser);
+}
+
+function undoSubMemo(sIdx) {
+  const ctrl = subMemoControllers[sIdx];
+  if (ctrl) ctrl.undo();
+}
+
+function clearSubMemo(sIdx) {
+  const ctrl = subMemoControllers[sIdx];
+  if (ctrl) ctrl.clear();
+}
+
+function copyDiagramToSubMemo(sIdx) {
+  const ctrl = subMemoControllers[sIdx];
+  const diagImg = document.getElementById("currentDiagramImg");
+  if (!ctrl || !diagImg || !diagImg.naturalWidth || !diagImg.naturalHeight) return;
+  ctrl.pushUndo();
+  const scale = Math.min(420 / diagImg.naturalWidth, 190 / diagImg.naturalHeight, 1.0);
+  const dw = diagImg.naturalWidth * scale;
+  const dh = diagImg.naturalHeight * scale;
+  ctrl.ctx.globalAlpha = 0.85;
+  ctrl.ctx.drawImage(diagImg, 16, 12, dw, dh);
+  ctrl.ctx.globalAlpha = 1.0;
+  ctrl.hasSavedRaster = true;
+  ctrl.save();
+}
+
+function collectAllSubQuestionSketches(q) {
+  const sqs = (q && Array.isArray(q.subQuestions)) ? q.subQuestions : [];
+  return sqs.map((sq, sIdx) => {
+    const subId = (sq && sq.id) ? sq.id : `sub_${sIdx}`;
+    const label = (sq && sq.label) ? sq.label : `(${sIdx + 1})`;
+    const storageKey = getSubSketchKey(q, sq, sIdx);
+    const memoCtrl = subMemoControllers[sIdx];
+    if (memoCtrl) {
+      const inked = memoCtrl.hasActualInk();
+      return {
+        subIndex: sIdx,
+        subId,
+        label,
+        storageKey,
+        hasInk: inked,
+        strokeCount: memoCtrl.strokes.length,
+        strokes: memoCtrl.strokes.slice(),
+        imageBase64: inked ? memoCtrl.getWhiteBgBase64() : null,
+        dataUrl: inked ? memoCtrl.getDataUrl() : null,
+        source: "sub_memo"
+      };
+    }
+    const kanjiCtrls = kanjiPadControllers[sIdx] || [];
+    if (kanjiCtrls.length > 0) {
+      const activePads = kanjiCtrls.filter(c => c.strokes && c.strokes.length > 0);
+      const totalStrokes = activePads.reduce((acc, c) => acc + c.strokes.length, 0);
+      const firstUrl = activePads.length > 0 ? activePads[0].getDataUrl() : null;
+      return {
+        subIndex: sIdx,
+        subId,
+        label,
+        storageKey,
+        hasInk: activePads.length > 0,
+        strokeCount: totalStrokes,
+        strokes: activePads.flatMap(c => c.strokes),
+        imageBase64: firstUrl ? firstUrl.split(",")[1] : null,
+        dataUrl: firstUrl,
+        source: "kanji_pad"
+      };
+    }
+    return {
+      subIndex: sIdx,
+      subId,
+      label,
+      storageKey,
+      hasInk: false,
+      strokeCount: 0,
+      strokes: [],
+      imageBase64: null,
+      dataUrl: null,
+      source: "none"
+    };
+  });
+}
 // ==========================================
 function initKanjiPad(sIdx, cIdx, targetChar) {
   const pad = document.getElementById(`kpad_${sIdx}_${cIdx}`);
@@ -3078,6 +3406,7 @@ function setSelfGrade(isOk) {
 function gradeAnswer() {
   if (filteredList.length === 0) return;
   const q = filteredList[currentIdx];
+  lastCollectedSketches = collectAllSubQuestionSketches(q);
   let autoTotal = 0;
   let autoCorrect = 0;
   let hasFreeText = false;
@@ -3166,10 +3495,28 @@ function gradeAnswer() {
         `</div>`
       : "";
 
+    const skInfo = lastCollectedSketches[sIdx];
+    const inkBadge = skInfo
+      ? (skInfo.hasInk
+          ? `<span class="sub-ink-pill on">✏️ 手書きあり${skInfo.strokeCount > 0 ? `（${skInfo.strokeCount}画）` : ""}</span>`
+          : `<span class="sub-ink-pill off">手書きなし</span>`)
+      : "";
+    const sqTrap = sq.trap || (q.explanation && q.explanation.trap) || "";
+    const sqPrin = sq.principle || (q.explanation && q.explanation.principle) || "";
+    const sqIron = sq.ironRule || (q.explanation && q.explanation.ironRule) || "";
+    const sqRuleHtml = (sq.trap || sq.principle || sq.ironRule)
+      ? `<div style="margin-top:6px;font-size:0.78rem;color:#334155;line-height:1.45;">
+          ${sqTrap ? `<div><strong>罠：</strong>${escapeHtml(sqTrap)}</div>` : ""}
+          ${sqPrin ? `<div><strong>原理：</strong>${escapeHtml(sqPrin)}</div>` : ""}
+          ${sqIron ? `<div><strong>鉄則：</strong>${escapeHtml(sqIron)}</div>` : ""}
+        </div>`
+      : "";
+
     modelHtml += `
       <div class="ans-box">
-        <div><strong>${escapeHtml(sq.label)} 模範解答：</strong> <span style="font-size:1.05rem;font-weight:800;color:#1e3a8a;">${escapeHtml(sq.answerDisplay)}</span> &nbsp; ${statusBadge}</div>
+        <div><strong>${escapeHtml(sq.label)} 模範解答：</strong> <span style="font-size:1.05rem;font-weight:800;color:#1e3a8a;">${escapeHtml(sq.answerDisplay)}</span> &nbsp; ${statusBadge}${inkBadge}</div>
         ${rubricHtml}
+        ${sqRuleHtml}
       </div>
     `;
   });
@@ -3879,10 +4226,16 @@ function saveSettings() {
   closeSettings();
 }
 
-function buildQuestionContextPrompt(q, hasMemoImg = false) {
+function buildQuestionContextPrompt(q, hasMemoImg = false, collectedSketches = null) {
   const tName = SUBJECT_CONFIG[q.subject]?.teacher || "先生";
+  const sketches = Array.isArray(collectedSketches) ? collectedSketches : collectAllSubQuestionSketches(q);
+  const expFallback = q.explanation || {};
   const subSummary = q.subQuestions.map((sq, idx) => {
     const u = userSelections[idx];
+    const sk = sketches[idx];
+    const handStr = sk && sk.hasInk
+      ? `手書きあり（${sk.strokeCount > 0 ? `${sk.strokeCount}画・` : ""}添付画像あり / key=${sk.storageKey}）`
+      : "手書きなし";
     let uStr;
     if (sq.type === "kanji_write") {
       const ctrls = kanjiPadControllers[idx] || [];
@@ -3891,16 +4244,19 @@ function buildQuestionContextPrompt(q, hasMemoImg = false) {
         ? `（手書き漢字マス目に${writtenCount}/${ctrls.length}文字入力済み）`
         : "未入力（手書き漢字マス目は空欄）";
     } else if (Array.isArray(u)) {
-      uStr = u.length > 0 ? u.join(", ") : (hasMemoImg ? "未選択（メモ欄の手書き画像を参照）" : "未選択");
+      uStr = u.length > 0 ? u.join(", ") : ((hasMemoImg || (sk && sk.hasInk)) ? "未選択（手書き画像を参照）" : "未選択");
     } else {
-      uStr = u || (hasMemoImg ? "未入力（メモ欄の手書き画像を参照）" : "未入力");
+      uStr = u || ((hasMemoImg || (sk && sk.hasInk)) ? "未入力（手書き画像を参照）" : "未入力");
     }
-    const modelAns = sq.modelAnswer || sq.answerDisplay || "";
+    const modelAns = sq.modelAnswer || sq.answerDisplay || (Array.isArray(sq.answer) ? sq.answer.join("、") : (sq.answer || ""));
+    const trapVal = sq.trap || expFallback.trap || "";
+    const prinVal = sq.principle || expFallback.principle || "";
+    const ironVal = sq.ironRule || expFallback.ironRule || "";
     const sqExtras = [];
-    if (sq.trap) sqExtras.push(`   罠: ${sq.trap}`);
-    if (sq.principle) sqExtras.push(`   原理: ${sq.principle}`);
-    if (sq.ironRule) sqExtras.push(`   鉄則: ${sq.ironRule}`);
-    return `${sq.label} 設問: ${sq.prompt}\n   模範解答（最優先の規範）: ${modelAns}\n   採点基準: ${(sq.rubric || []).join(" / ")}${sqExtras.length ? "\n" + sqExtras.join("\n") : ""}\n   生徒のテキスト/選択解答: ${uStr}`;
+    if (trapVal) sqExtras.push(`   罠: ${trapVal}`);
+    if (prinVal) sqExtras.push(`   原理: ${prinVal}`);
+    if (ironVal) sqExtras.push(`   鉄則: ${ironVal}`);
+    return `${sq.label} 設問: ${sq.prompt}\n   模範解答（最優先の規範）: ${modelAns}\n   採点基準: ${(sq.rubric || []).join(" / ")}${sqExtras.length ? "\n" + sqExtras.join("\n") : ""}\n   生徒のテキスト/選択解答: ${uStr}\n   手書き状態: ${handStr}`;
   }).join("\n");
 
   return `あなたは小学6年生を指導する${tName}です。
@@ -3909,6 +4265,7 @@ function buildQuestionContextPrompt(q, hasMemoImg = false) {
 ・1文字目からいきなり本題（正誤の結論や質問への直接の答え）に入ること。
 ・説教やダメ出しは禁止。小6の匠造くんが「なるほど、そこに罠があったか！」とニヤッとできる、テンポの良い励まし調で話すこと（ただし必須用語・数値・条件は妥協なくチェック）。
 ・勝手に別解や曖昧な一般論を創作せず、各小問の「模範解答（最優先の規範）」「採点基準」「罠」「原理」「鉄則」を最優先ソースとして採点・解説すること。
+・必ず「模範解答の方向付け」を基準に生徒の回答を評価すること。方向性がズレている場合や必須の視点が抜けている場合は、まず「なぜその方向で考える必要があるのか」を噛み砕いて説明してから、3点フィードバック（良かった点・もう1歩の点・1行の原理原則）を返すこと。
 ・解説は「理解の絵（水位ポンプの段差・水車・タンク容量など）」と「本番の言葉（模範解答の入試用語）」の二段構えで着地させること。
 ・生徒の答案が「水位」「水車」「懐中電灯」「時計盤」「色見本」「ろ過の交通整理」「回転イス」「映画館」などの比喩語のみで「電圧」「電流」「直列／並列」「公転」「自転」「南中」「視線（方向）」「年周運動」「日周運動」「北極星」「等級」「表面温度」「中和」「飽和水溶液」「溶解度」「蒸発残渣」「気門」「気管」「完全変態」「不完全変態」「変温動物」「休眠」「卵のう」「ガス交換」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。
 ・音声読み上げでも聞きやすいよう、簡潔でテンポよく、マークダウン記号（**や##）は使わず自然な日本語で答えること。
@@ -4057,10 +4414,13 @@ async function askAiGrade() {
   const reqQId = q.id;
   const reqToken = renderToken;
   try {
+    const collectedSketches = collectAllSubQuestionSketches(q);
+    lastCollectedSketches = collectedSketches;
+    const hasSubMemoImg = collectedSketches.some(sk => sk.source === "sub_memo" && sk.hasInk);
     const hasMemoImg = hasActualInk();
     const hasKanjiImg = Object.values(kanjiPadControllers).some(list => list.some(c => c.strokes.length > 0));
-    const hasAnyImg = hasMemoImg || hasKanjiImg;
-    const context = buildQuestionContextPrompt(q, hasMemoImg);
+    const hasAnyImg = hasMemoImg || hasSubMemoImg || hasKanjiImg;
+    const context = buildQuestionContextPrompt(q, hasMemoImg, collectedSketches);
     const prompt = `${context}
 
 【先生への重要な依頼】
@@ -4090,7 +4450,16 @@ ${q.aiFeedback3Points
         }
       });
     });
+    collectedSketches.forEach(sk => {
+      if (sk.source === "sub_memo" && sk.hasInk && sk.imageBase64) {
+        parts.push({ text: `以下は小問 ${sk.label}（${sk.subId} / key=${sk.storageKey}）の手書きメモ・作図答案です。` });
+        parts.push({
+          inlineData: { mimeType: "image/jpeg", data: sk.imageBase64 }
+        });
+      }
+    });
     if (hasMemoImg) {
+      parts.push({ text: "以下は共通の計算・作図メモ欄の手書き画像です。" });
       parts.push({
         inlineData: { mimeType: "image/jpeg", data: getWhiteBgCanvasBase64() }
       });
