@@ -2881,9 +2881,13 @@ function initSubMemoPad(q, sq, sIdx, expectedToken) {
     };
   }
 
+  const palmGuard = attachPalmRejection(c, () => ctrl.isDrawing);
+  ctrl.palmGuard = palmGuard;
+
   c.addEventListener("pointerdown", (e) => {
-    if (penOnlyMode && e.pointerType === "touch") return;
+    if (palmGuard.shouldRejectPointerDown(e)) return;
     e.preventDefault();
+    palmGuard.beginStroke(e);
     try { c.setPointerCapture(e.pointerId); } catch (err) {}
     ctrl.pushUndo();
     ctrl.isDrawing = true;
@@ -2894,8 +2898,9 @@ function initSubMemoPad(q, sq, sIdx, expectedToken) {
   });
 
   c.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "pen") palmGuard.activate();
     if (!ctrl.isDrawing) return;
-    if (penOnlyMode && e.pointerType === "touch") return;
+    if (palmGuard.shouldRejectPointerMove(e)) return;
     e.preventDefault();
     const pt = getPt(e);
     if (ctrl.currentStroke) ctrl.currentStroke.points.push(pt);
@@ -2914,8 +2919,11 @@ function initSubMemoPad(q, sq, sIdx, expectedToken) {
     cctx.stroke();
   });
 
-  function finishStroke() {
+  function finishStroke(e) {
+    if (e && e.pointerType === "pen") palmGuard.activate();
     if (!ctrl.isDrawing) return;
+    if (e && palmGuard.activePointerId !== null && e.pointerId !== palmGuard.activePointerId) return;
+    palmGuard.endStroke(e);
     ctrl.isDrawing = false;
     cctx.globalCompositeOperation = "source-over";
     if (ctrl.currentStroke) {
@@ -3718,55 +3726,97 @@ function getCanvasCoords(e) {
   };
 }
 
-// Dynamic S-Pen Palm Rejection + Finger Scroll
+// Shared Dynamic S-Pen Palm Rejection + Finger Scroll helper
 let penActiveUntil = 0;
 let penCooldownTimer = null;
 
-function activatePenLock() {
-  penActiveUntil = Date.now() + 600;
-  canvas.style.touchAction = "none";
-  if (penCooldownTimer) clearTimeout(penCooldownTimer);
-  penCooldownTimer = setTimeout(() => {
-    if (!isDrawing && penOnlyMode) {
-      canvas.style.touchAction = "pan-y";
-    }
-    penCooldownTimer = null;
-  }, 600);
+function isWidePalmContact(e) {
+  if (!e || e.pointerType === "pen" || e.pointerType === "mouse") return false;
+  return (e.width && e.width >= 20) || (e.height && e.height >= 20);
 }
 
-// Detect S-Pen hover BEFORE the pen tip or palm touches the screen
-canvas.addEventListener("pointerenter", (e) => {
-  if (e.pointerType === "pen") activatePenLock();
-});
+function attachPalmRejection(targetCanvas, getIsDrawing) {
+  const guard = {
+    activePointerId: null,
+    activate() {
+      penActiveUntil = Date.now() + 600;
+      targetCanvas.style.touchAction = "none";
+      if (penCooldownTimer) clearTimeout(penCooldownTimer);
+      penCooldownTimer = setTimeout(() => {
+        if (!getIsDrawing() && penOnlyMode) {
+          targetCanvas.style.touchAction = "pan-y";
+        }
+        penCooldownTimer = null;
+      }, 600);
+    },
+    shouldRejectPointerDown(e) {
+      if (e.pointerType === "pen") {
+        this.activate();
+        if (this.activePointerId !== null && this.activePointerId !== e.pointerId) return true;
+        return false;
+      }
+      if (penOnlyMode && e.pointerType === "touch") return true;
+      if (isWidePalmContact(e)) return true;
+      if (Date.now() < penActiveUntil && e.pointerType !== "mouse") return true;
+      if (this.activePointerId !== null && this.activePointerId !== e.pointerId) return true;
+      return false;
+    },
+    shouldRejectPointerMove(e) {
+      if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return true;
+      if (penOnlyMode && e.pointerType === "touch") return true;
+      if (isWidePalmContact(e)) return true;
+      return false;
+    },
+    beginStroke(e) {
+      this.activePointerId = e ? e.pointerId : null;
+      if (e && e.pointerType === "pen") this.activate();
+    },
+    endStroke(e) {
+      if (!e || this.activePointerId === e.pointerId) this.activePointerId = null;
+    }
+  };
 
-// Block palm touch-scrolling while pen is hovering, drawing, or within cooldown
-canvas.addEventListener("touchstart", (e) => {
-  if (!penOnlyMode) {
-    e.preventDefault();
-    return;
-  }
-  if (isDrawing || Date.now() < penActiveUntil) {
-    e.preventDefault();
-  }
-}, { passive: false });
+  targetCanvas.style.touchAction = penOnlyMode ? "pan-y" : "none";
 
-canvas.addEventListener("touchmove", (e) => {
-  if (!penOnlyMode) {
-    e.preventDefault();
-    return;
-  }
-  if (isDrawing || Date.now() < penActiveUntil) {
-    e.preventDefault();
-  }
-}, { passive: false });
+  // Detect S-Pen hover BEFORE the pen tip or palm touches the screen
+  targetCanvas.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "pen") guard.activate();
+  });
+
+  // Block palm touch-scrolling while pen is hovering, drawing, or within cooldown
+  targetCanvas.addEventListener("touchstart", (e) => {
+    if (!penOnlyMode) {
+      e.preventDefault();
+      return;
+    }
+    if (getIsDrawing() || Date.now() < penActiveUntil) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  targetCanvas.addEventListener("touchmove", (e) => {
+    if (!penOnlyMode) {
+      e.preventDefault();
+      return;
+    }
+    if (getIsDrawing() || Date.now() < penActiveUntil) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  return guard;
+}
+
+const mainPalmGuard = attachPalmRejection(canvas, () => isDrawing);
+
+function activatePenLock() {
+  mainPalmGuard.activate();
+}
 
 canvas.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "pen") {
-    activatePenLock();
-  } else if (penOnlyMode && e.pointerType === "touch") {
-    return;
-  }
+  if (mainPalmGuard.shouldRejectPointerDown(e)) return;
   e.preventDefault();
+  mainPalmGuard.beginStroke(e);
   try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   pushUndo();
   isDrawing = true;
@@ -3778,10 +3828,10 @@ canvas.addEventListener("pointerdown", (e) => {
 
 canvas.addEventListener("pointermove", (e) => {
   if (e.pointerType === "pen") {
-    activatePenLock();
+    mainPalmGuard.activate();
   }
   if (!isDrawing) return;
-  if (penOnlyMode && e.pointerType === "touch") return;
+  if (mainPalmGuard.shouldRejectPointerMove(e)) return;
   e.preventDefault();
   const pt = getCanvasCoords(e);
   if (isEraser) {
@@ -3800,8 +3850,10 @@ canvas.addEventListener("pointermove", (e) => {
 });
 
 function endStroke(e) {
-  if (e && e.pointerType === "pen") activatePenLock();
+  if (e && e.pointerType === "pen") mainPalmGuard.activate();
   if (!isDrawing) return;
+  if (e && mainPalmGuard.activePointerId !== null && e.pointerId !== mainPalmGuard.activePointerId) return;
+  mainPalmGuard.endStroke(e);
   isDrawing = false;
   ctx.globalCompositeOperation = "source-over";
   if (filteredList[currentIdx]) {
@@ -3818,12 +3870,12 @@ function togglePenLock() {
     btn.textContent = "🖊️ ペン専用ON (指スクロール)";
     btn.classList.add("pen-lock-on");
     canvas.style.touchAction = "pan-y";
-    document.querySelectorAll("canvas.kanji-pad").forEach(p => { p.style.touchAction = "pan-y"; });
+    document.querySelectorAll("canvas.kanji-pad, canvas.sub-memo-canvas").forEach(p => { p.style.touchAction = "pan-y"; });
   } else {
     btn.textContent = "👆 指・ペン両方描画ON";
     btn.classList.remove("pen-lock-on");
     canvas.style.touchAction = "none";
-    document.querySelectorAll("canvas.kanji-pad").forEach(p => { p.style.touchAction = "none"; });
+    document.querySelectorAll("canvas.kanji-pad, canvas.sub-memo-canvas").forEach(p => { p.style.touchAction = "none"; });
   }
 }
 canvas.style.touchAction = "pan-y";
