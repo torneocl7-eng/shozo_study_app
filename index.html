@@ -623,6 +623,29 @@
     margin-top: 4px;
     font-weight: 600;
   }
+  .voice-toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    max-width: min(92vw, 480px);
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+    display: none;
+    pointer-events: none;
+  }
+  .voice-toast.error {
+    background: #b91c1c;
+  }
+  .voice-toast.show {
+    display: block;
+  }
   @keyframes pulseMic {
     0% { transform: scale(1); }
     50% { transform: scale(1.04); }
@@ -3198,17 +3221,43 @@ function clearKanjiPad(sIdx, cIdx) {
 // ==========================================
 let activeRecognition = null;
 let activeMicBtnId = null;
+let voiceToastTimer = null;
 
-function setMicMessage(msgElId, text) {
-  if (!msgElId) return;
-  const el = document.getElementById(msgElId);
-  if (el) el.textContent = text || "";
+function showVoiceToast(text, isError = false) {
+  if (!text) return;
+  let toast = document.getElementById("voiceToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "voiceToast";
+    toast.className = "voice-toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.classList.toggle("error", !!isError);
+  toast.classList.add("show");
+  if (voiceToastTimer) clearTimeout(voiceToastTimer);
+  voiceToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+    voiceToastTimer = null;
+  }, 4000);
+}
+
+function setMicMessage(msgElId, text, isError = false, useToast = false) {
+  if (msgElId) {
+    const el = document.getElementById(msgElId);
+    if (el) el.textContent = text || "";
+  }
+  if (useToast && text) {
+    showVoiceToast(text, isError);
+  }
 }
 
 function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx = null, msgElId = "chatMicMsg") {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    setMicMessage(msgElId, "このブラウザは音声入力APIに非対応です。キーボードのマイク機能か文字入力を使ってください。");
+    const msg = "このブラウザは音声入力APIに非対応です。キーボードのマイク機能か文字入力を使ってください。";
+    console.warn("[voice] SpeechRecognition API unavailable", { protocol: location.protocol, isSecureContext: window.isSecureContext });
+    setMicMessage(msgElId, msg, true, true);
     return;
   }
 
@@ -3226,9 +3275,10 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
 
   const btn = document.getElementById(micBtnId);
   const inputEl = document.getElementById(targetInputId);
-  if (!inputEl || !btn) return;
-
-  setMicMessage(msgElId, "");
+  if (!inputEl || !btn) {
+    console.warn("[voice] Target element missing", { targetInputId, micBtnId });
+    return;
+  }
 
   const rec = new SpeechRec();
   rec.lang = "ja-JP";
@@ -3237,15 +3287,23 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
   rec.maxAlternatives = 1;
 
   const baseText = isAppendMode ? (inputEl.value ? inputEl.value + " " : "") : "";
+  let gotResult = false;
+  let hadError = false;
+
+  // Set active state BEFORE rec.start() to prevent double-start races
+  activeRecognition = rec;
+  activeMicBtnId = micBtnId;
+  btn.classList.add("listening");
+  setMicMessage(msgElId, "🎤 マイク起動中...", false, true);
 
   rec.onstart = () => {
-    activeRecognition = rec;
-    activeMicBtnId = micBtnId;
+    if (activeRecognition !== rec) return;
     btn.classList.add("listening");
-    setMicMessage(msgElId, "🎤 聞き取り中... 話してください");
+    setMicMessage(msgElId, "🎤 聞き取り中... 話してください", false, true);
   };
 
   rec.onresult = (event) => {
+    gotResult = true;
     if (!inputEl.isConnected) return;
     let finalTranscript = "";
     for (let i = 0; i < event.results.length; i++) {
@@ -3262,6 +3320,7 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
   };
 
   rec.onerror = (ev) => {
+    hadError = true;
     btn.classList.remove("listening");
     if (activeRecognition === rec) {
       activeRecognition = null;
@@ -3273,7 +3332,9 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
       "no-speech": "音声が聞き取れませんでした。もう一度お試しください。",
       "network": "通信エラーで音声認識できませんでした。"
     };
-    setMicMessage(msgElId, reasonMap[ev.error] || `音声入力エラー(${ev.error})。文字入力をご利用ください。`);
+    const errMsg = reasonMap[ev.error] || `音声入力エラー(${ev.error})。文字入力をご利用ください。`;
+    console.warn("[voice] onerror:", ev.error, ev);
+    setMicMessage(msgElId, errMsg, true, true);
   };
 
   rec.onend = () => {
@@ -3282,12 +3343,22 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
       activeRecognition = null;
       activeMicBtnId = null;
     }
+    if (!gotResult && !hadError) {
+      setMicMessage(msgElId, "音声を認識できませんでした。もう一度お試しください。", true, true);
+    }
   };
 
   try {
     rec.start();
   } catch (err) {
-    setMicMessage(msgElId, "音声入力を開始できませんでした。文字入力をご利用ください。");
+    hadError = true;
+    btn.classList.remove("listening");
+    if (activeRecognition === rec) {
+      activeRecognition = null;
+      activeMicBtnId = null;
+    }
+    console.warn("[voice] start() failed:", err);
+    setMicMessage(msgElId, `音声入力を開始できませんでした（${err && err.name ? err.name : "エラー"}）。文字入力をご利用ください。`, true, true);
   }
 }
 
