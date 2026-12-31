@@ -612,6 +612,26 @@
   .btn-mic:active {
     transform: translateY(1px);
   }
+  .btn-clear-input {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--ui-border-strong);
+    border-radius: 10px;
+    background: var(--ui-card);
+    color: var(--ui-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0 10px;
+    height: 42px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .btn-clear-input:hover {
+    background: #f1f5f9;
+    color: var(--ui-text);
+  }
   .btn-mic.listening {
     background: var(--ui-ng-bg);
     border-color: var(--ui-ng);
@@ -1745,7 +1765,8 @@
       <div class="chat-log" id="chatLog"></div>
       <div class="chat-input-row">
         <textarea id="chatInput" class="chat-textarea" rows="1" placeholder="わからない所を文字で入力（Shift+Enterで改行）" oninput="autoResizeTextarea(this)" onkeydown="handleChatKey(event)"></textarea>
-        <button type="button" class="btn-mic" id="chatMicBtn" title="音声で質問入力（補助）" onclick="toggleVoiceInput('chatInput', 'chatMicBtn', true)">🎤</button>
+        <button type="button" class="btn-mic" id="chatMicBtn" title="音声で質問入力（補助・追記）" onclick="toggleVoiceInput('chatInput', 'chatMicBtn', true)">🎤</button>
+        <button type="button" class="btn-clear-input" title="入力と音声状態をクリア" onclick="clearVoiceInput('chatInput', 'chatMicBtn', null, 'chatMicMsg')">クリア</button>
         <button class="btn-hdr" style="background:#0f766e; padding:10px 14px; height:42px;" onclick="sendChat()">送信</button>
       </div>
       <div id="chatMicMsg" class="mic-status-msg"></div>
@@ -2711,7 +2732,8 @@ async function renderQuestion() {
       inputHtml = `
         <div class="input-with-mic">
           <input type="text" class="text-input" id="txt_${sIdx}" placeholder="ここに文字で入力（下のメモ欄の手書きでもOK）" oninput="userSelections[${sIdx}] = this.value">
-          <button type="button" class="btn-mic" id="mic_${sIdx}" title="音声入力（補助）" onclick="toggleVoiceInput('txt_${sIdx}', 'mic_${sIdx}', false, ${sIdx}, 'mic_msg_${sIdx}')">🎤</button>
+          <button type="button" class="btn-mic" id="mic_${sIdx}" title="音声入力（補助・追記）" onclick="toggleVoiceInput('txt_${sIdx}', 'mic_${sIdx}', true, ${sIdx}, 'mic_msg_${sIdx}')">🎤</button>
+          <button type="button" class="btn-clear-input" title="入力と音声状態をクリア" onclick="clearVoiceInput('txt_${sIdx}', 'mic_${sIdx}', ${sIdx}, 'mic_msg_${sIdx}')">クリア</button>
         </div>
         <div id="mic_msg_${sIdx}" class="mic-status-msg"></div>
       `;
@@ -3252,7 +3274,37 @@ function setMicMessage(msgElId, text, isError = false, useToast = false) {
   }
 }
 
-function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx = null, msgElId = "chatMicMsg") {
+function clearVoiceInput(targetInputId, micBtnId, subIdx = null, msgElId = "chatMicMsg") {
+  if (activeRecognition && (!micBtnId || activeMicBtnId === micBtnId)) {
+    const prevBtn = activeMicBtnId ? document.getElementById(activeMicBtnId) : null;
+    if (prevBtn) prevBtn.classList.remove("listening");
+    try { activeRecognition.abort(); } catch (e) {}
+    activeRecognition = null;
+    activeMicBtnId = null;
+  } else if (micBtnId) {
+    const btn = document.getElementById(micBtnId);
+    if (btn) btn.classList.remove("listening");
+  }
+  const inputEl = document.getElementById(targetInputId);
+  if (inputEl) {
+    inputEl.value = "";
+    if (inputEl.tagName === "TEXTAREA") {
+      autoResizeTextarea(inputEl);
+    }
+  }
+  if (subIdx !== null) {
+    userSelections[subIdx] = "";
+  }
+  setMicMessage(msgElId, "");
+  const toast = document.getElementById("voiceToast");
+  if (toast) toast.classList.remove("show");
+  if (voiceToastTimer) {
+    clearTimeout(voiceToastTimer);
+    voiceToastTimer = null;
+  }
+}
+
+function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = true, subIdx = null, msgElId = "chatMicMsg") {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
     const msg = "このブラウザは音声入力APIに非対応です。キーボードのマイク機能か文字入力を使ってください。";
@@ -3286,7 +3338,7 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = false, subIdx 
   rec.continuous = false;
   rec.maxAlternatives = 1;
 
-  const baseText = isAppendMode ? (inputEl.value ? inputEl.value + " " : "") : "";
+  const baseText = isAppendMode ? inputEl.value : "";
   let gotResult = false;
   let hadError = false;
 
@@ -4382,15 +4434,27 @@ function buildQuestionContextPrompt(q, hasMemoImg = false, collectedSketches = n
     return `${sq.label} 設問: ${sq.prompt}\n   模範解答（最優先の規範）: ${modelAns}\n   採点基準: ${(sq.rubric || []).join(" / ")}${sqExtras.length ? "\n" + sqExtras.join("\n") : ""}\n   生徒のテキスト/選択解答: ${uStr}\n   手書き状態: ${handStr}`;
   }).join("\n");
 
+  const metaphorRulesBySubCat = {
+    "電気回路": "生徒の答案が「水位」「水車」「懐中電灯」などの比喩語のみで「電圧」「電流」「直列／並列」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。",
+    "太陽と月": "生徒の答案が「時計盤」「懐中電灯」などの比喩語のみで「公転」「自転」「南中」「視線（方向）」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。",
+    "星座・星": "生徒の答案が「回転イス」「映画館」などの比喩語のみで「公転」「自転」「南中」「年周運動」「日周運動」「北極星」「等級」「表面温度」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。",
+    "水溶液・実験器具": "生徒の答案が「色見本」「ろ過の交通整理」などの比喩語のみで「中和」「飽和水溶液」「溶解度」「蒸発残渣」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。",
+    "昆虫・変態・冬眠": "生徒の答案が比喩語のみで「気門」「気管」「完全変態」「不完全変態」「変温動物」「休眠」「卵のう」「ガス交換」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。"
+  };
+  const unitMetaphorRule = metaphorRulesBySubCat[q.subCat]
+    || "生徒の答案が比喩語のみで模範解答にある本番の入試用語を使っていない場合は、減点観点として指摘し、本番用語への言い換えを促すこと（既出語や同義表現がある場合は不足扱いしないこと）。";
+
   return `あなたは小学6年生を指導する${tName}です。
 【絶対ルール】
 ・「こんにちは」「今日も合格を目指して頑張ろう」「よく頑張ったね」などの挨拶・前置き・決まり文句は一切書かないこと。
 ・1文字目からいきなり本題（正誤の結論や質問への直接の答え）に入ること。
 ・説教やダメ出しは禁止。小6の匠造くんが「なるほど、そこに罠があったか！」とニヤッとできる、テンポの良い励まし調で話すこと（ただし必須用語・数値・条件は妥協なくチェック）。
+・【最重要：誤指摘の防止】採点前に、生徒の「テキスト/選択解答」および添付画像に実際に書かれている用語・意味を必ず照合すること。すでに書かれている語句（および模範解答と同義・同じ意味の表現）を「書いていない」「抜けている」と指摘してはならない。
+・テキスト欄に書かれている語句は、手書き画像の判読結果より優先して確実に存在認定すること。
 ・勝手に別解や曖昧な一般論を創作せず、各小問の「模範解答（最優先の規範）」「採点基準」「罠」「原理」「鉄則」を最優先ソースとして採点・解説すること。
 ・必ず「模範解答の方向付け」を基準に生徒の回答を評価すること。方向性がズレている場合や必須の視点が抜けている場合は、まず「なぜその方向で考える必要があるのか」を噛み砕いて説明してから、3点フィードバック（良かった点・もう1歩の点・1行の原理原則）を返すこと。
-・解説は「理解の絵（水位ポンプの段差・水車・タンク容量など）」と「本番の言葉（模範解答の入試用語）」の二段構えで着地させること。
-・生徒の答案が「水位」「水車」「懐中電灯」「時計盤」「色見本」「ろ過の交通整理」「回転イス」「映画館」などの比喩語のみで「電圧」「電流」「直列／並列」「公転」「自転」「南中」「視線（方向）」「年周運動」「日周運動」「北極星」「等級」「表面温度」「中和」「飽和水溶液」「溶解度」「蒸発残渣」「気門」「気管」「完全変態」「不完全変態」「変温動物」「休眠」「卵のう」「ガス交換」などの本番用語を書いていない場合は、減点観点として指摘し、模範解答の本番用語への言い換えを促すこと。
+・解説は「理解の絵（身近なイメージ）」と「本番の言葉（模範解答の入試用語）」の二段構えで着地させること。
+・${unitMetaphorRule}
 ・音声読み上げでも聞きやすいよう、簡潔でテンポよく、マークダウン記号（**や##）は使わず自然な日本語で答えること。
 
 【教科・単元】${SUBJECT_CONFIG[q.subject]?.label} / ${q.subCat} / ${q.title}${q.source ? `（出典: ${q.source}）` : ""}
@@ -4552,7 +4616,7 @@ async function askAiGrade() {
 2. テキスト/選択解答も画像も空欄なら、誤答として決めつけず「未回答のため基本の考え方だけ説明する」と伝えること。
 3. 簡潔でテンポよく、次の内容を含めて説明してください：
 ${q.aiFeedback3Points
-  ? `   - 【良かった点】生徒の答えの中で合っている要素や着眼点（未回答なら「まだ未回答なので基本から確認」と記載）\n   - 【もう1歩の点】模範解答・採点基準（必須用語・数値・条件・減点ポイント）と照らして足りない点やズレ\n   - 【1行の原理原則】鉄則・初見問題でもそのまま使える核心の1行\n   - 【楽しく納得する一言】「なるほど、そこに罠があったか！」とニヤッとできる前向きな短いひと言`
+  ? `   - 【良かった点】生徒の答え（テキスト欄を最優先）に実際に書かれている正しい用語・意味・着眼点を具体的に認める（未回答なら「まだ未回答なので基本から確認」と記載）\n   - 【もう1歩の点】模範解答・採点基準と照らして本当に足りない点やズレだけを指摘する。既出語や同義表現を「書いていない」と誤指摘してはならず、必須要素が満たされている場合は無理に減点せず「必須要素は揃っている」と明記した上でさらに定着するひと言を添える\n   - 【1行の原理原則】鉄則・初見問題でもそのまま使える核心の1行\n   - 【楽しく納得する一言】「なるほど、そこに罠があったか！」とニヤッとできる前向きな短いひと言`
   : `   - 最初に結論（合っている点・惜しい点・未回答の場合は考え方）\n   - 罠のネタばらし（なぜ間違えやすいか）\n   - なるほど原理（考え方・解き方）\n   - 関連知識・類題突破の鉄則`}
 4. 回答の一番最後の行に、システム判定用のタグを1つだけ必ず付けてください：
    - 正解または十分合格レベルなら：[AI_JUDGE:CORRECT]
