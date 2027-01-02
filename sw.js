@@ -1,5 +1,5 @@
 // 宇大附中 4教科ドリル Service Worker（オフライン演習対応・ネット接続時は最新化）
-const CACHE_NAME = "udai-drill-v26";
+const CACHE_NAME = "udai-drill-v27";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS_TO_CACHE = [
   "./data_japanese_vocab_ext.js",
   "./data_japanese_bushu.js",
   "./data_math.js",
+  "./data_math_jan1.js",
   "./data_science.js",
   "./data_science_plant.js",
   "./data_science_circuit.js",
@@ -24,6 +25,7 @@ const ASSETS_TO_CACHE = [
   "./data_social_history2.js",
   "./img_japanese.js",
   "./img_math.js",
+  "./img_math_jan1.js",
   "./img_science.js",
   "./img_science_plant.js",
   "./img_science_circuit.js",
@@ -163,7 +165,25 @@ const ASSETS_TO_CACHE = [
   "./img/insects/in_butterfly_stages.png",
   "./img/insects/in_hemimetabolous_stages.png",
   "./img/insects/in_non_insects_compare.png",
-  "./img/insects/in_overwinter_forms.png"
+  "./img/insects/in_overwinter_forms.png",
+  "./img/math_jan1/mj1_r07_2_2.svg",
+  "./img/math_jan1/mj1_r07_7.svg",
+  "./img/math_jan1/mj1_r07_8_2.svg",
+  "./img/math_jan1/mj1_r08_2_2.svg",
+  "./img/math_jan1/mj1_r08_6_1.svg",
+  "./img/math_jan1/mj1_r08_7_1.svg",
+  "./img/math_jan1/mj1_r09_3_5.svg",
+  "./img/math_jan1/mj1_r09_4_1.svg",
+  "./img/math_jan1/mj1_r10_3_1.svg",
+  "./img/math_jan1/mj1_r10_3_6.svg",
+  "./img/math_jan1/mj1_r11_3_2.svg",
+  "./img/math_jan1/mj1_r11_3_3.svg",
+  "./img/math_jan1/mj1_r11_3_4.svg",
+  "./img/math_jan1/mj1_r11_5.svg",
+  "./img/math_jan1/mj1_r11_6.svg",
+  "./img/math_jan1/mj1_r11_7.svg",
+  "./img/math_jan1/mj1_r12_2_4.svg",
+  "./img/math_jan1/mj1_r12_8.svg"
 ];
 
 self.addEventListener("install", (event) => {

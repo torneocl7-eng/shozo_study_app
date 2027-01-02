@@ -1,0 +1,11 @@
+<svg viewBox="0 0 264 128" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="264" height="128" fill="#fff"/>
+  <line x1="16" y1="96.0" x2="250" y2="96.0" stroke="#1F2328" stroke-width="1.6"/>
+  <polygon points="32.0,96.0 82.0,96.0 57.0,52.7" fill="none" stroke="#1F2328" stroke-width="1.5"/><polygon points="82.0,96.0 132.0,96.0 107.0,52.7" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="132.0,96.0 182.0,96.0 157.0,52.7" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="182.0,96.0 232.0,96.0 207.0,52.7" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="57" y="45.7" text-anchor="middle" font-size="10.5" font-weight="700">A</text>
+  <text x="29" y="110.0" text-anchor="middle" font-size="10.5" font-weight="700">B</text>
+  <text x="82" y="110.0" text-anchor="middle" font-size="10.5" font-weight="700">C</text>
+  <text x="57" y="83.0" text-anchor="middle" font-size="10">㋐</text>
+  <text x="207" y="83.0" text-anchor="middle" font-size="10">㋑</text>
+  <text x="22" y="74.3" font-size="9.5">3cm</text>
+</svg>

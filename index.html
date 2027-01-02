@@ -2012,6 +2012,7 @@
 <script src="kanji_strokes.js" onerror="console.log('Optional kanji strokes')"></script>
 <script src="img_japanese.js"></script>
 <script src="img_math.js"></script>
+<script src="img_math_jan1.js" onerror="console.log('Optional math jan1 images')"></script>
 <script src="img_science.js"></script>
 <script src="img_science_plant.js" onerror="console.log('Optional science plant images')"></script>
 <script src="img_science_circuit.js" onerror="console.log('Optional science circuit images')"></script>
@@ -2030,6 +2031,7 @@
 <script src="data_japanese_vocab_ext.js" onerror="console.log('Optional vocab ext')"></script>
 <script src="data_japanese_bushu.js" onerror="console.log('Optional bushu ext')"></script>
 <script src="data_math.js"></script>
+<script src="data_math_jan1.js" onerror="console.log('Optional math jan1')"></script>
 <script src="data_science.js"></script>
 <script src="data_science_plant.js" onerror="console.log('Optional science plant')"></script>
 <script src="data_science_circuit.js" onerror="console.log('Optional science circuit')"></script>
@@ -2071,7 +2073,8 @@ const SUBJECT_CONFIG = {
       { key: "立体・水量", label: "立体・水量" },
       { key: "速さ・文章題", label: "速さ・文章題" },
       { key: "割合・比", label: "割合・比" },
-      { key: "整数・資料", label: "整数・資料" }
+      { key: "整数・資料", label: "整数・資料" },
+      { key: "1月特訓①", label: "1月特訓①" }
     ]
   },
   science: {
@@ -2212,7 +2215,10 @@ const DATA_BY_SUBJECT = {
     ...(window.JAPANESE_VOCAB_EXT_QUESTIONS || []),
     ...(window.JAPANESE_BUSHU_QUESTIONS || [])
   ].map(q => normalizeQuestion(q, "japanese")),
-  math: (window.MATH_QUESTIONS || []).map(q => normalizeQuestion(q, "math")),
+  math: [
+    ...(window.MATH_QUESTIONS || []),
+    ...(window.MATH_JAN1_QUESTIONS || [])
+  ].map(q => normalizeQuestion(q, "math")),
   science: [
     ...(window.SCIENCE_QUESTIONS || []),
     ...(window.SCIENCE_EXTRA || []),
@@ -2235,6 +2241,7 @@ const DATA_BY_SUBJECT = {
 const ALL_IMAGES = {
   ...(window.JAPANESE_IMAGES || {}),
   ...(window.MATH_IMAGES || {}),
+  ...(window.MATH_JAN1_IMAGES || {}),
   ...(window.SCIENCE_IMAGES || {}),
   ...(window.SCIENCE_PLANT_IMAGES || {}),
   ...(window.SCIENCE_CIRCUIT_IMAGES || {}),
