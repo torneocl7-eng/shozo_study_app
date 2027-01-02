@@ -70,8 +70,8 @@ window.MATH_QUESTIONS = [
     "source": "第70回 テスト p.31【3】",
     "title": "差が8cm・面積が345cm²の長方形の横の長さ",
     "body": "横の長さがたての長さより8cm長い長方形があります。この長方形の面積が345cm²であるとき、次の問いに答えなさい。",
-    "problemImgId": "pimg_math_02",
-    "problemImgCaption": "面積345cm²の長方形",
+    "problemImgId": null,
+    "problemImgCaption": "",
     "imgId": "img_math_02",
     "imgCaption": "たてと横の差が8cm・面積345cm²の長方形",
     "subQuestions": [
@@ -103,8 +103,8 @@ window.MATH_QUESTIONS = [
     "source": "類題アタック（算数②）",
     "title": "【類題】横がたてより6cm長い長方形の面積",
     "body": "横の長さがたての長さより6cm長い長方形があります。この長方形の面積が187cm²であるとき、次の問いに答えなさい。",
-    "problemImgId": "pimg_math_02_sim",
-    "problemImgCaption": "面積187cm²の長方形",
+    "problemImgId": null,
+    "problemImgCaption": "",
     "imgId": "img_math_02",
     "imgCaption": "差が6cm・面積187cm²の長方形",
     "subQuestions": [
@@ -214,7 +214,7 @@ window.MATH_QUESTIONS = [
     "subQuestions": [
       {
         "label": "(1)",
-        "prompt": "2枚の正方形が重なり合っている部分（緑色の長方形）の面積は何cm²ですか。",
+        "prompt": "2枚の正方形が重なり合っている部分（灰色の長方形）の面積は何cm²ですか。",
         "type": "text",
         "answer": "24cm²",
         "answerDisplay": "24cm²（たて6cm × 横4cm ＝ 24cm²）",
@@ -227,7 +227,7 @@ window.MATH_QUESTIONS = [
     ],
     "explanation": {
       "trap": "図に書かれている「4cm」と「2cm」をそのままかけて 4 × 2 ＝ 8cm² としてしまうのが定番のミス！4cmと2cmは「重なっていない飛び出した部分」の長さなので、1辺8cmから引き算して重なり部分の辺を出します。",
-      "principle": "重なり部分の緑色の長方形のたてと横を、1辺8cmから逆算します。\n・重なり部分の横の長さ：正方形の1辺 8cm − 左の飛び出し 4cm ＝ **4cm**\n・重なり部分のたての長さ：正方形の1辺 8cm − 上の飛び出し 2cm ＝ **6cm**\n・重なり部分の面積：6cm × 4cm ＝ **24cm²** です！",
+      "principle": "重なり部分の灰色の長方形のたてと横を、1辺8cmから逆算します。\n・重なり部分の横の長さ：正方形の1辺 8cm − 左の飛び出し 4cm ＝ **4cm**\n・重なり部分のたての長さ：正方形の1辺 8cm − 上の飛び出し 2cm ＝ **6cm**\n・重なり部分の面積：6cm × 4cm ＝ **24cm²** です！",
       "ironRule": "図形の重なり問題は「全体の1辺 − 飛び出した長さ ＝ 重なり部分の辺」でたて・横を確定させる！",
       "related": "【重なり図形の面積の2大公式】\n・全体の面積（外周で囲まれた面積）＝ 図形A ＋ 図形B − 重なり部分\n・重なっていない部分の合計 ＝（図形A ＋ 図形B）− 重なり部分 × 2"
     }
@@ -334,7 +334,7 @@ window.MATH_QUESTIONS = [
     "title": "動く台形と正方形の重なり（重なり始めと重なり終わりの時間）",
     "body": "図のように、上底9cm、下底18cm、高さ18cmの直角台形が、12cm離れた1辺18cmの正方形に向かって毎秒2cmの速さでまっすぐ動きます。",
     "problemImgId": "pimg_math_06",
-    "problemImgCaption": "毎秒2cmで動く直角台形と正方形",
+    "problemImgCaption": "直角台形と正方形の移動",
     "imgId": "img_math_03",
     "imgCaption": "動く台形と正方形の位置関係",
     "subQuestions": [
@@ -579,8 +579,8 @@ window.MATH_QUESTIONS = [
     "source": "第13回 宇大附模試 p.38【5】",
     "title": "四隅を正方形に切り取って作る容器の容積",
     "body": "1辺が24cmの正方形の厚紙の4つのかどから、1辺が6cmの正方形を切り取って折り曲げ、ふたのない直方体の容器を作ります。",
-    "problemImgId": "pimg_math_10",
-    "problemImgCaption": "1辺24cmの正方形から四隅6cm角を切り取る",
+    "problemImgId": null,
+    "problemImgCaption": "",
     "imgId": "img_math_04",
     "imgCaption": "四隅切り取り展開図と容器の寸法",
     "subQuestions": [
@@ -1021,7 +1021,7 @@ window.MATH_QUESTIONS = [
     "title": "上底10cm・下底15cm・高さ4.8cmの台形の面積",
     "body": "図のように、上底が10cm、下底が15cm、高さが4.8cmの台形があります。",
     "problemImgId": "pimg_math_17",
-    "problemImgCaption": "台形の面積計算",
+    "problemImgCaption": "上底10cm・下底15cm・高さ4.8cmの台形",
     "imgId": "img_math_09",
     "imgCaption": "台形ABCDの面積計算",
     "subQuestions": [
@@ -1265,7 +1265,7 @@ window.MATH_QUESTIONS = [
     "title": "正三角形と正方形を組み合わせた図形のまわりの長さ",
     "body": "図のように、1辺が12cmの正方形の上に、1辺が12cmの正三角形をぴったり重ねて組み合わせた五角形があります。",
     "problemImgId": "pimg_math_21",
-    "problemImgCaption": "1辺12cmの正三角形と正方形の組み合わせ",
+    "problemImgCaption": "1辺12cmの正方形と正三角形の五角形",
     "imgId": "img_math_12",
     "imgCaption": "正三角形と2つの正方形の複合図形",
     "subQuestions": [
@@ -1388,7 +1388,7 @@ window.MATH_QUESTIONS = [
     "title": "半径20cmの円の内側に正方形がある部分の面積",
     "body": "図のように、半径20cmの円の中に、4つの頂点が円周上にある正方形をかきました（円周率は3.14）。",
     "problemImgId": "pimg_math_23",
-    "problemImgCaption": "半径20cmの円と内接する正方形",
+    "problemImgCaption": "半径20cmの円と内接正方形",
     "imgId": "img_math_01",
     "imgCaption": "円と内接正方形の対角線（直径＝40cm）",
     "subQuestions": [
@@ -1739,7 +1739,7 @@ window.MATH_QUESTIONS = [
     ],
     "explanation": {
       "trap": "3050は3100になるため含まれません。3049以下が最大です。",
-      "principle": "十の位を四捨五入するので、**2950以上、3049以下** です。",
+      "principle": "十の位を四捨五入するので、**2950以上、3049以下** です。引っかけ注意：3050は3100になるため含まれません。3049以下が最大です。",
       "ironRule": "「◯50以上、△49以下」のパターンを確実に押さえる！",
       "related": "【切り上げ・切り捨ての範囲】\n・切り捨てて3000（百の位以下切り捨て）：3000以上、3099以下\n・切り上げて3000（百の位以下切り上げ）：2901以上、3000以下"
     }
@@ -1815,7 +1815,7 @@ window.MATH_QUESTIONS = [
     "title": "正三角形を組み合わせた図形の中の正三角形の総数",
     "body": "図のように、1辺1cmの正三角形を4個組み合わせて作った、1辺2cmの大きな正三角形があります。",
     "problemImgId": "pimg_math_30",
-    "problemImgCaption": "1辺1cmの正三角形4個からなる図形",
+    "problemImgCaption": "1辺1cmの正三角形4個からなる正三角形",
     "imgId": "img_math_18",
     "imgCaption": "大きさ別・向き別の正三角形カウント",
     "subQuestions": [

@@ -3311,6 +3311,91 @@ function clearVoiceInput(targetInputId, micBtnId, subIdx = null, msgElId = "chat
   }
 }
 
+const VOICE_CORRECTION_SUBJECTS = new Set(["science", "social"]);
+const voiceVocabPoolCache = new Map();
+
+function getUnitVocabPool(subject, subCat) {
+  if (!subject || !subCat || !VOICE_CORRECTION_SUBJECTS.has(subject)) return [];
+  const key = `${subject}::${subCat}`;
+  if (voiceVocabPoolCache.has(key)) return voiceVocabPoolCache.get(key);
+  const pool = new Set();
+  const list = DATA_BY_SUBJECT[subject] || [];
+  const noiseRe = /^(?:[アイウエオカキクケコ]|ア〜エ|はい|いいえ|○|×|\d+(?:\.\d+)?(?:[%％°度秒分時間日時年月回個本枚g|kg|cm|mm|m|km|mL|L|V|A|W|Ω]*)?)$/i;
+  for (const q of list) {
+    const qSub = (q.subCat || q.subCategory || q.category || "").trim();
+    if (qSub !== subCat) continue;
+    for (const sq of (q.subQuestions || [])) {
+      const rawAns = sq.answer ?? sq.answerDisplay ?? "";
+      const ansText = Array.isArray(rawAns) ? rawAns.join(" ") : String(rawAns);
+      for (const part of ansText.split(/[、・／/\n（）\(\)「」『』：:；;。\s]+/)) {
+        const t = part.trim();
+        if (t.length < 2 || t.length > 16) continue;
+        if (noiseRe.test(t)) continue;
+        if (/^(?:正解|模範解答|要確認|確定|検算|再照合|約分|※)/.test(t)) continue;
+        pool.add(t);
+      }
+    }
+  }
+  const sorted = Array.from(pool).sort((a, b) => a.localeCompare(b, "ja"));
+  voiceVocabPoolCache.set(key, sorted);
+  return sorted;
+}
+
+function showVoiceCorrectionUndo(msgElId, inputEl, baseText, rawTranscript, subIdx) {
+  const el = document.getElementById(msgElId);
+  if (!el) return;
+  el.innerHTML = "";
+  const label = document.createElement("span");
+  label.textContent = `元の認識:「${rawTranscript}」 `;
+  el.appendChild(label);
+  const undoBtn = document.createElement("button");
+  undoBtn.type = "button";
+  undoBtn.className = "tool-btn";
+  undoBtn.style.cssText = "font-size:0.72rem;padding:1px 7px;margin-left:4px;";
+  undoBtn.textContent = "元に戻す";
+  undoBtn.onclick = () => {
+    if (!inputEl.isConnected) return;
+    inputEl.value = baseText + rawTranscript;
+    if (subIdx !== null) userSelections[subIdx] = inputEl.value;
+    if (inputEl.tagName === "TEXTAREA") autoResizeTextarea(inputEl);
+    el.textContent = "";
+  };
+  el.appendChild(undoBtn);
+}
+
+async function correctVoiceTranscriptWithVocab(rawText, subject, subCat) {
+  const trimmed = String(rawText || "").trim();
+  if (!trimmed) return "";
+  const vocabPool = getUnitVocabPool(subject, subCat);
+  if (vocabPool.length === 0) return trimmed;
+  const subjLabel = SUBJECT_CONFIG[subject]?.label || subject;
+  const sysRule = `あなたは小学生向け学習アプリの音声認識テキスト補正係です。
+【絶対ルール】
+・入力はブラウザ音声認識の生テキストです。同音異義語や専門用語の誤変換だけを最小限に直してください。
+・生徒の意味・主張・結論を勝手に変えないこと。分からない語句や正しい表現は絶対に書き換えないこと。
+・答えらしき語へ推測で寄せてはいけない（単元の語彙一覧は単なる変換候補辞書です）。
+・該当する誤変換がなければ、入力テキストを一字一句そのまま返してください。
+・補正後テキストのみを1行で出力し、説明・カギ括弧・前置きは付けないこと。`;
+  const userPrompt = `教科: ${subjLabel} / 単元: ${subCat}
+単元の用語一覧（変換辞書・順不同ではない五十音順）: ${vocabPool.join(" / ")}
+
+音声認識の生テキスト:
+${trimmed}`;
+  const out = await callGemini([{ text: userPrompt }], {
+    systemInstruction: sysRule,
+    temperature: 0,
+    maxOutputTokens: 256,
+    timeoutMs: 8000,
+    maxRetries: 0,
+    silent: true
+  });
+  const cleaned = String(out || "").replace(/[\r\n]+/g, " ").trim();
+  if (!cleaned || cleaned === "応答を取得できませんでした。") return trimmed;
+  // Sanity guard against runaway output
+  if (cleaned.length > Math.max(trimmed.length * 2 + 12, 40)) return trimmed;
+  return cleaned;
+}
+
 function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = true, subIdx = null, msgElId = "chatMicMsg") {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
@@ -3376,6 +3461,37 @@ function toggleVoiceInput(targetInputId, micBtnId, isAppendMode = true, subIdx =
       autoResizeTextarea(inputEl);
     }
     setMicMessage(msgElId, "");
+
+    const activeQ = filteredList[currentIdx];
+    const subj = (activeQ && activeQ.subject) || currentSubject;
+    const subCat = (activeQ && (activeQ.subCat || activeQ.subCategory || activeQ.category)) || "";
+    const apiKey = (localStorage.getItem("gemini_api_key") || "").trim();
+    const rawTrimmed = finalTranscript.trim();
+    if (VOICE_CORRECTION_SUBJECTS.has(subj) && subCat && rawTrimmed && apiKey) {
+      const expectedToken = renderToken;
+      const expectedValue = inputEl.value;
+      setMicMessage(msgElId, "🔄 用語を確認中...");
+      correctVoiceTranscriptWithVocab(rawTrimmed, subj, subCat).then((corrected) => {
+        if (renderToken !== expectedToken || !inputEl.isConnected || inputEl.value !== expectedValue) return;
+        if (corrected && corrected !== rawTrimmed) {
+          const leading = finalTranscript.match(/^\s*/)[0];
+          const trailing = finalTranscript.match(/\s*$/)[0];
+          inputEl.value = baseText + leading + corrected + trailing;
+          if (subIdx !== null) {
+            userSelections[subIdx] = inputEl.value;
+          }
+          if (inputEl.tagName === "TEXTAREA") {
+            autoResizeTextarea(inputEl);
+          }
+          showVoiceCorrectionUndo(msgElId, inputEl, baseText, finalTranscript, subIdx);
+        } else {
+          setMicMessage(msgElId, "");
+        }
+      }).catch(() => {
+        if (renderToken !== expectedToken || !inputEl.isConnected || inputEl.value !== expectedValue) return;
+        setMicMessage(msgElId, "");
+      });
+    }
   };
 
   rec.onerror = (ev) => {
@@ -4481,7 +4597,7 @@ ${subSummary}
 async function callGemini(partsOrContents, options = {}) {
   const apiKey = (localStorage.getItem("gemini_api_key") || "").trim();
   if (!apiKey) {
-    openSettings();
+    if (!options.silent) openSettings();
     throw new Error("APIキーが未設定です。設定画面でGemini APIキーを入力してください。");
   }
   const model = localStorage.getItem("gemini_model") || "gemini-2.5-flash";
@@ -4492,7 +4608,10 @@ async function callGemini(partsOrContents, options = {}) {
     : [{ role: "user", parts: partsOrContents }];
   const bodyPayload = {
     contents,
-    generationConfig: { temperature: 0.4, maxOutputTokens: 4096 }
+    generationConfig: {
+      temperature: typeof options.temperature === "number" ? options.temperature : 0.4,
+      maxOutputTokens: typeof options.maxOutputTokens === "number" ? options.maxOutputTokens : 4096
+    }
   };
   if (options.systemInstruction) {
     bodyPayload.systemInstruction = {
@@ -4500,12 +4619,13 @@ async function callGemini(partsOrContents, options = {}) {
     };
   }
 
-  const maxRetries = 2;
+  const maxRetries = typeof options.maxRetries === "number" ? options.maxRetries : 2;
+  const timeoutMs = typeof options.timeoutMs === "number" ? options.timeoutMs : 35000;
   let lastError = null;
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 35000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetch(url, {
         method: "POST",
