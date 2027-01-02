@@ -8,7 +8,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【1】(1)）",
     "title": "第7回【1】(1)（本問）",
-    "body": "",
+    "body": "分数・小数の四則混合計算：11/12 × 1と1/14 ÷ 2.75。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -18,25 +18,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_01_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "分数・小数の四則混合計算：11/12 × 1と1/14 ÷ 2.75。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "5/14（高解像度再照合・検算確定）",
+        "answerDisplay": "5/14（高解像度再照合・検算確定）",
+        "modelAnswer": "5/14（高解像度再照合・検算確定）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：5/14（高解像度再照合・検算確定）",
+          "解法骨子：11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "帯分数の仮分数化・2.5=5/2の逆数ミス。",
+        "principle": "11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
+        "ironRule": "11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "帯分数の仮分数化・2.5=5/2の逆数ミス。",
+      "principle": "11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
+      "ironRule": "ポイント：11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
       "related": "※ステータス：要確認（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -48,7 +48,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【1】(1)）",
     "title": "【類題】第7回【1】(1)",
-    "body": "",
+    "body": "5/8 × 1と1/5 ÷ 2.5 を計算しなさい（既約分数）。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -58,25 +58,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_01_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "5/8 × 1と1/5 ÷ 2.5 を計算しなさい（既約分数）。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3/10",
+        "answerDisplay": "3/10",
+        "modelAnswer": "3/10",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：3/10",
+          "注意点：帯分数の仮分数化・2.5=5/2の逆数ミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "帯分数の仮分数化・2.5=5/2の逆数ミス。",
+        "principle": "11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
+        "ironRule": "帯分数の仮分数化・2.5=5/2の逆数ミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【1】(1)）と同じ手順で解き切る！",
+      "trap": "帯分数の仮分数化・2.5=5/2の逆数ミス。",
+      "principle": "11/12 × 15/14 × 4/11 で11同士と4・12を約分し、5/14。",
+      "ironRule": "ポイント：帯分数の仮分数化・2.5=5/2の逆数ミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -88,7 +88,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【2】(2)）",
     "title": "第7回【2】(2)（本問）",
-    "body": "",
+    "body": "2辺6cm・8cm、はさむ角30°の三角形ABCの面積。",
     "imgId": null,
     "problemImgId": "mj1_r07_2_2",
     "problemImgIds": [
@@ -100,25 +100,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_02_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2辺6cm・8cm、はさむ角30°の三角形ABCの面積。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "12 cm²",
+        "answerDisplay": "12 cm²",
+        "modelAnswer": "12 cm²",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：12 cm²",
+          "解法骨子：30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
+        "principle": "30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
+        "ironRule": "30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
+      "principle": "30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
+      "ironRule": "ポイント：30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -130,7 +130,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【2】(2)）",
     "title": "【類題】第7回【2】(2)",
-    "body": "",
+    "body": "2辺10cm・12cm、はさむ角30°の三角形の面積を求めなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -140,25 +140,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_02_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2辺10cm・12cm、はさむ角30°の三角形の面積を求めなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "30 cm²",
+        "answerDisplay": "30 cm²",
+        "modelAnswer": "30 cm²",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：30 cm²",
+          "注意点：6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
+        "principle": "30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
+        "ironRule": "6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【2】(2)）と同じ手順で解き切る！",
+      "trap": "6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
+      "principle": "30°・60°・90°の直角三角形の辺の比(1:2)で高さを6÷2=3cmとし、8×3÷2=12。",
+      "ironRule": "ポイント：6cmをそのまま高さと誤認して 8×6÷2 としてしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -170,7 +170,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【2】(5)）",
     "title": "第7回【2】(5)（本問）",
-    "body": "",
+    "body": "3.5mの棒を70cmずつに切る。1回4分、間に3分休む。全部終わる時間は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -180,25 +180,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_03_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "3.5mの棒を70cmずつに切る。1回4分、間に3分休む。全部終わる時間は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "25分",
+        "answerDisplay": "25分",
+        "modelAnswer": "25分",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：25分",
+          "解法骨子：5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
+        "principle": "5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
+        "ironRule": "5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
+      "principle": "5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
+      "ironRule": "ポイント：5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -210,7 +210,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【2】(5)）",
     "title": "【類題】第7回【2】(5)",
-    "body": "",
+    "body": "長さ4.8mの木材を80cmずつに切る。1回5分、間に2分休むとき、全部終わるまで何分かかりますか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -220,25 +220,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_03_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "長さ4.8mの木材を80cmずつに切る。1回5分、間に2分休むとき、全部終わるまで何分かかりますか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "33分（切る5回×5＋休み4回×2）",
+        "answerDisplay": "33分（切る5回×5＋休み4回×2）",
+        "modelAnswer": "33分（切る5回×5＋休み4回×2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：33分（切る5回×5＋休み4回×2）",
+          "注意点：本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
+        "principle": "5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
+        "ironRule": "本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【2】(5)）と同じ手順で解き切る！",
+      "trap": "本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
+      "principle": "5本に切る回数は 5−1=4回、間の休みは 4−1=3回。4×4+3×3=25分。",
+      "ironRule": "ポイント：本数＝切る回数にしたり、最後の切り終わりにも休みを入れてしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -250,7 +250,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【3】(1)(2)）",
     "title": "第7回【3】(1)(2)（本問）",
-    "body": "",
+    "body": "1個80円の利益の商品を10%引きで12個売ると利益240円。(1)値引き額 (2)定価",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -260,25 +260,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_04_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1個80円の利益の商品を10%引きで12個売ると利益240円。(1)値引き額 (2)定価",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 60円 / (2) 600円（高解像度再照合・確定）",
+        "answerDisplay": "(1) 60円 / (2) 600円（高解像度再照合・確定）",
+        "modelAnswer": "(1) 60円 / (2) 600円（高解像度再照合・確定）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：(1) 60円 / (2) 600円（高解像度再照合・確定）",
+          "解法骨子：1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "利益の減少額を原価に対する割合と取り違える罠。",
+        "principle": "1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
+        "ironRule": "1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "利益の減少額を原価に対する割合と取り違える罠。",
+      "principle": "1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
+      "ironRule": "ポイント：1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
       "related": "※ステータス：誤答・要確認（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -290,7 +290,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【3】(1)(2)）",
     "title": "【類題】第7回【3】(1)(2)",
-    "body": "",
+    "body": "1個120円の利益の商品を15%引きで10個売ると利益300円になった。(1)1個の値引き額 (2)定価は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -300,25 +300,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_04_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1個120円の利益の商品を15%引きで10個売ると利益300円になった。(1)1個の値引き額 (2)定価は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 90円 / (2) 600円",
+        "answerDisplay": "(1) 90円 / (2) 600円",
+        "modelAnswer": "(1) 90円 / (2) 600円",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：(1) 90円 / (2) 600円",
+          "注意点：利益の減少額を原価に対する割合と取り違える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "利益の減少額を原価に対する割合と取り違える罠。",
+        "principle": "1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
+        "ironRule": "利益の減少額を原価に対する割合と取り違える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【3】(1)(2)）と同じ手順で解き切る！",
+      "trap": "利益の減少額を原価に対する割合と取り違える罠。",
+      "principle": "1個あたり利益が80→20円と60円減少＝定価の10%が60円。よって定価600円。",
+      "ironRule": "ポイント：利益の減少額を原価に対する割合と取り違える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -330,7 +330,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【1】(4)）",
     "title": "第8回【1】(4)（本問）",
-    "body": "",
+    "body": "分数・小数の四則混合計算：1と5/6 − 2と1/3 × 0.25 − 3/4。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -340,25 +340,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_05_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "分数・小数の四則混合計算：1と5/6 − 2と1/3 × 0.25 − 3/4。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "1/2（高解像度再照合・検算確定）",
+        "answerDisplay": "1/2（高解像度再照合・検算確定）",
+        "modelAnswer": "1/2（高解像度再照合・検算確定）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：1/2（高解像度再照合・検算確定）",
+          "解法骨子：11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "引く順と×÷の優先順位を取り違えるミス。",
+        "principle": "11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
+        "ironRule": "11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "引く順と×÷の優先順位を取り違えるミス。",
+      "principle": "11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
+      "ironRule": "ポイント：11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
       "related": "※ステータス：要確認（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -370,7 +370,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【1】(4)）",
     "title": "【類題】第8回【1】(4)",
-    "body": "",
+    "body": "1と1/2 − 2と1/4 × 0.4 − 1/5 を計算しなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -380,25 +380,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_05_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1と1/2 − 2と1/4 × 0.4 − 1/5 を計算しなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "2/5",
+        "answerDisplay": "2/5",
+        "modelAnswer": "2/5",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：2/5",
+          "注意点：引く順と×÷の優先順位を取り違えるミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "引く順と×÷の優先順位を取り違えるミス。",
+        "principle": "11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
+        "ironRule": "引く順と×÷の優先順位を取り違えるミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【1】(4)）と同じ手順で解き切る！",
+      "trap": "引く順と×÷の優先順位を取り違えるミス。",
+      "principle": "11/6 − (7/3 × 1/4) − 3/4 = 22/12 − 7/12 − 9/12 = 6/12 = 1/2。",
+      "ironRule": "ポイント：引く順と×÷の優先順位を取り違えるミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -410,7 +410,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【2】(4)）",
     "title": "第8回【2】(4)（本問）",
-    "body": "",
+    "body": "A8秒ごと・B6秒ごと。3時にA、4秒後にB。次に同時点灯してから20回目の時刻。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -420,25 +420,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_06_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "A8秒ごと・B6秒ごと。3時にA、4秒後にB。次に同時点灯してから20回目の時刻。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3時7分52秒（高解像度再照合・検算確定）",
+        "answerDisplay": "3時7分52秒（高解像度再照合・検算確定）",
+        "modelAnswer": "3時7分52秒（高解像度再照合・検算確定）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：3時7分52秒（高解像度再照合・検算確定）",
+          "解法骨子：Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
+        "principle": "Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
+        "ironRule": "Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
+      "principle": "Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
+      "ironRule": "ポイント：Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
       "related": "※ステータス：要確認（答案11時）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -450,7 +450,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【2】(4)）",
     "title": "【類題】第8回【2】(4)",
-    "body": "",
+    "body": "電球Aは6秒ごと、Bは4秒ごとに光る。12時にA、2秒後にBが光った。2回目に同時点灯するのは12時何秒後ですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -460,25 +460,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_06_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "電球Aは6秒ごと、Bは4秒ごとに光る。12時にA、2秒後にBが光った。2回目に同時点灯するのは12時何秒後ですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "18秒後（初回6秒＋LCM12秒）",
+        "answerDisplay": "18秒後（初回6秒＋LCM12秒）",
+        "modelAnswer": "18秒後（初回6秒＋LCM12秒）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：18秒後（初回6秒＋LCM12秒）",
+          "注意点：初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
+        "principle": "Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
+        "ironRule": "初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【2】(4)）と同じ手順で解き切る！",
+      "trap": "初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
+      "principle": "Aは0,8,16…秒、Bは4,10,16…秒で初回同時は16秒後。20回目は 16＋24×19＝472秒＝7分52秒後。",
+      "ironRule": "ポイント：初回同時点灯の1回目を数え漏らす／20回分足してしまう植木算ミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -490,7 +490,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【7】(1)）",
     "title": "第8回【7】(1)（本問）",
-    "body": "",
+    "body": "4つのおもりA,B,C,D。つり合い図（127g・95g）からA+Dを求める。",
     "imgId": null,
     "problemImgId": "mj1_r08_7_1",
     "problemImgIds": [
@@ -502,25 +502,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_07_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "4つのおもりA,B,C,D。つり合い図（127g・95g）からA+Dを求める。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "24g（※原紙確認推奨）",
+        "answerDisplay": "24g（※原紙確認推奨）",
+        "modelAnswer": "24g（※原紙確認推奨）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：24g（※原紙確認推奨）",
+          "解法骨子：A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
+        "principle": "A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
+        "ironRule": "A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
+      "principle": "A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
+      "ironRule": "ポイント：A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
       "related": "※ステータス：要確認（赤訂正）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -532,7 +532,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【7】(1)）",
     "title": "【類題】第8回【7】(1)",
-    "body": "",
+    "body": "A+B+C=120g、B+C+D=90g、A+D=B+C のとき、(1)A−D (2)A+D を求めなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -542,25 +542,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_07_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "A+B+C=120g、B+C+D=90g、A+D=B+C のとき、(1)A−D (2)A+D を求めなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 30g / (2) 要条件確認（和が等しい式で整理）",
+        "answerDisplay": "(1) 30g / (2) 要条件確認（和が等しい式で整理）",
+        "modelAnswer": "(1) 30g / (2) 要条件確認（和が等しい式で整理）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：(1) 30g / (2) 要条件確認（和が等しい式で整理）",
+          "注意点：3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
+        "principle": "A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
+        "ironRule": "3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【7】(1)）と同じ手順で解き切る！",
+      "trap": "3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
+      "principle": "A+D=B+C の関係を使い、2本のてんびん式から消去算で求める。",
+      "ironRule": "ポイント：3つ目のつり合い式を代入する前に個別値を決めつけようとする罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -572,7 +572,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【8】(1)〜(3)）",
     "title": "第8回【8】(1)〜(3)（本問）",
-    "body": "",
+    "body": "池のまわり。反対方向15分、同方向60分で追いつく。(1)速さの比 (2)りょうの1周 (3)出発点再会時の周回数",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -582,25 +582,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_08_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "池のまわり。反対方向15分、同方向60分で追いつく。(1)速さの比 (2)りょうの1周 (3)出発点再会時の周回数",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 5:3 / (2) 24分 / (3) 5周",
+        "answerDisplay": "(1) 5:3 / (2) 24分 / (3) 5周",
+        "modelAnswer": "(1) 5:3 / (2) 24分 / (3) 5周",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：(1) 5:3 / (2) 24分 / (3) 5周",
+          "解法骨子：1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "和と差の比をそのまま2人の速さの比と答えてしまう罠。",
+        "principle": "1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
+        "ironRule": "1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "和と差の比をそのまま2人の速さの比と答えてしまう罠。",
+      "principle": "1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
+      "ironRule": "ポイント：1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -612,7 +612,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【8】(1)〜(3)）",
     "title": "【類題】第8回【8】(1)〜(3)",
-    "body": "",
+    "body": "池のまわり。反対方向10分、同方向50分で追いつくとき、2人の速さの比を求めなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -622,25 +622,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_08_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "池のまわり。反対方向10分、同方向50分で追いつくとき、2人の速さの比を求めなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3:2（和:差=5:1 → 6:4=3:2）",
+        "answerDisplay": "3:2（和:差=5:1 → 6:4=3:2）",
+        "modelAnswer": "3:2（和:差=5:1 → 6:4=3:2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：3:2（和:差=5:1 → 6:4=3:2）",
+          "注意点：和と差の比をそのまま2人の速さの比と答えてしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "和と差の比をそのまま2人の速さの比と答えてしまう罠。",
+        "principle": "1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
+        "ironRule": "和と差の比をそのまま2人の速さの比と答えてしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【8】(1)〜(3)）と同じ手順で解き切る！",
+      "trap": "和と差の比をそのまま2人の速さの比と答えてしまう罠。",
+      "principle": "1周÷15=和、1周÷60=差。和:差=4:1より速さの比=(4+1):(4-1)=5:3。",
+      "ironRule": "ポイント：和と差の比をそのまま2人の速さの比と答えてしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -652,7 +652,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第9回【3】(5)）",
     "title": "第9回【3】(5)（本問）",
-    "body": "",
+    "body": "A,B,Cの3本のくいが池に立つ。水上部分はAの1/3、Bの1/2、Cの5/9。合計6.9mのとき池の深さは？",
     "imgId": null,
     "problemImgId": "mj1_r09_3_5",
     "problemImgIds": [
@@ -664,26 +664,26 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_09_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "A,B,Cの3本のくいが池に立つ。水上部分はAの1/3、Bの1/2、Cの5/9。合計6.9mのとき池の深さは？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "原紙で再検算推奨",
+        "answerDisplay": "原紙で再検算推奨",
+        "modelAnswer": "原紙で再検算推奨",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：原紙で再検算推奨",
+          "解法骨子：水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
+        "principle": "水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
+        "ironRule": "水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
-      "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
+      "trap": "水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
+      "principle": "水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
+      "ironRule": "ポイント：水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
+      "related": "※ステータス：誤答（答案3m・バツ）（原紙・解説冊子での最終確認推奨）。"
     }
   },
   {
@@ -694,7 +694,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第9回【3】(5)）",
     "title": "【類題】第9回【3】(5)",
-    "body": "",
+    "body": "2本のくいA,Bが池に立つ。水上はAの1/4、Bの2/5。合計4.2mのとき、池の深さは何mですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -704,25 +704,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_09_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2本のくいA,Bが池に立つ。水上はAの1/4、Bの2/5。合計4.2mのとき、池の深さは何mですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "1.8 m（水面下3/4=3/5 → A:B=4:5）",
+        "answerDisplay": "1.8 m（水面下3/4=3/5 → A:B=4:5）",
+        "modelAnswer": "1.8 m（水面下3/4=3/5 → A:B=4:5）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：1.8 m（水面下3/4=3/5 → A:B=4:5）",
+          "注意点：水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
+        "principle": "水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
+        "ironRule": "水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第9回【3】(5)）と同じ手順で解き切る！",
+      "trap": "水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
+      "principle": "水面下の長さ（A×2/3＝B×1/2＝C×4/9）が等しいことから比を揃えて合計6.9mで割る。",
+      "ironRule": "ポイント：水上部分の割合で比を揃えてしまう（等しいのは水面下！）罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -734,7 +734,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第9回【4】(1)）",
     "title": "第9回【4】(1)（本問）",
-    "body": "",
+    "body": "1辺1cmの積み木27個を重ねた立体の表面積。",
     "imgId": null,
     "problemImgId": "mj1_r09_4_1",
     "problemImgIds": [
@@ -746,25 +746,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_10_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1辺1cmの積み木27個を重ねた立体の表面積。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "70 cm²",
+        "answerDisplay": "70 cm²",
+        "modelAnswer": "70 cm²",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：70 cm²",
+          "解法骨子：上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
+        "principle": "上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
+        "ironRule": "上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
+      "principle": "上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
+      "ironRule": "ポイント：上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
       "related": "※必要条件（総数27・表面積70）に矛盾なし。手前から見えない奥内部の別配置可能性は未確定。"
     }
   },
@@ -776,7 +776,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第9回【4】(1)）",
     "title": "【類題】第9回【4】(1)",
-    "body": "",
+    "body": "1辺1cmの積み木を並べて2段にした立体（下段3×3、上段中央に1個）の表面積は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -786,25 +786,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_10_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1辺1cmの積み木を並べて2段にした立体（下段3×3、上段中央に1個）の表面積は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "34 cm²（下段30＋上段側面4）",
+        "answerDisplay": "34 cm²（下段30＋上段側面4）",
+        "modelAnswer": "34 cm²（下段30＋上段側面4）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：34 cm²（下段30＋上段側面4）",
+          "注意点：見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
+        "principle": "上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
+        "ironRule": "見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第9回【4】(1)）と同じ手順で解き切る！",
+      "trap": "見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
+      "principle": "上下・前後・左右の6方向からの投影図の面積を合計し、くぼみ面を足す。",
+      "ironRule": "ポイント：見えている段だけ数えて底面・裏側・くぼみ面を数え落とす罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -816,7 +816,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【1】(2)）",
     "title": "第10回【1】(2)（本問）",
-    "body": "",
+    "body": "計算問題（答案 9/45 にマルが付いている）。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -826,25 +826,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_11_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "計算問題（答案 9/45 にマルが付いている）。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "1/5（既約分数に約分）",
+        "answerDisplay": "1/5（既約分数に約分）",
+        "modelAnswer": "1/5（既約分数に約分）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：1/5（既約分数に約分）",
+          "解法骨子：計算後は必ず最大公約数で約分しきる。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
+        "principle": "計算後は必ず最大公約数で約分しきる。",
+        "ironRule": "計算後は必ず最大公約数で約分しきる。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
+      "principle": "計算後は必ず最大公約数で約分しきる。",
+      "ironRule": "ポイント：計算後は必ず最大公約数で約分しきる。",
       "related": "※ステータス：要確認（未約分）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -856,7 +856,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【1】(2)）",
     "title": "【類題】第10回【1】(2)",
-    "body": "",
+    "body": "(2.4 − 1.2 × 0.5) ÷ 0.9 を既約分数で答えなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -866,25 +866,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_11_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "(2.4 − 1.2 × 0.5) ÷ 0.9 を既約分数で答えなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "2",
+        "answerDisplay": "2",
+        "modelAnswer": "2",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：2",
+          "注意点：約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
+        "principle": "計算後は必ず最大公約数で約分しきる。",
+        "ironRule": "約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【1】(2)）と同じ手順で解き切る！",
+      "trap": "約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
+      "principle": "計算後は必ず最大公約数で約分しきる。",
+      "ironRule": "ポイント：約分できる分数（9/45等）のまま解答欄に書いてしまう減点ミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -896,7 +896,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【2】(3)）",
     "title": "第10回【2】(3)（本問）",
-    "body": "",
+    "body": "7時23分の長針と短針の間の小さい方の角。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -906,25 +906,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_12_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "7時23分の長針と短針の間の小さい方の角。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "83.5°",
+        "answerDisplay": "83.5°",
+        "modelAnswer": "83.5°",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：83.5°",
+          "解法骨子：7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
+        "principle": "7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
+        "ironRule": "7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
+      "principle": "7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
+      "ironRule": "ポイント：7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -936,7 +936,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【2】(3)）",
     "title": "【類題】第10回【2】(3)",
-    "body": "",
+    "body": "4時16分の長針と短針の間の小さい方の角は何度ですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -946,25 +946,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_12_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "4時16分の長針と短針の間の小さい方の角は何度ですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "32°（120° − 5.5°×16）",
+        "answerDisplay": "32°（120° − 5.5°×16）",
+        "modelAnswer": "32°（120° − 5.5°×16）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：32°（120° − 5.5°×16）",
+          "注意点：360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
+        "principle": "7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
+        "ironRule": "360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【2】(3)）と同じ手順で解き切る！",
+      "trap": "360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
+      "principle": "7時ちょうどは210°。23分で差が (6−0.5)×23=126.5°縮まるので 210−126.5=83.5°。",
+      "ironRule": "ポイント：360°から引いて大きい方の角（335°等）を答えてしまう／短針の進みを忘れる罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -976,7 +976,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【3】(1)）",
     "title": "第10回【3】(1)（本問）",
-    "body": "",
+    "body": "30人の算数・国語のヒストグラムの特徴を選ぶ記号問題。",
     "imgId": null,
     "problemImgId": "mj1_r10_3_1",
     "problemImgIds": [
@@ -988,25 +988,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_13_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "30人の算数・国語のヒストグラムの特徴を選ぶ記号問題。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "ウ（原紙確認推奨）",
+        "answerDisplay": "ウ（原紙確認推奨）",
+        "modelAnswer": "ウ（原紙確認推奨）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：ウ（原紙確認推奨）",
+          "解法骨子：各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "上位の階級の人数が0人であることを見落とす読み取りミス。",
+        "principle": "各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
+        "ironRule": "各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "上位の階級の人数が0人であることを見落とす読み取りミス。",
+      "principle": "各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
+      "ironRule": "ポイント：各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
       "related": "※ステータス：要確認（書き直し跡）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -1018,7 +1018,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【3】(1)）",
     "title": "【類題】第10回【3】(1)",
-    "body": "",
+    "body": "ヒストグラムで「80点以上90点未満」に2人、「90点以上100点未満」が0人のとき、最高点の階級は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1028,25 +1028,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_13_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "ヒストグラムで「80点以上90点未満」に2人、「90点以上100点未満」が0人のとき、最高点の階級は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "80点台（80点以上90点未満）",
+        "answerDisplay": "80点台（80点以上90点未満）",
+        "modelAnswer": "80点台（80点以上90点未満）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：80点台（80点以上90点未満）",
+          "注意点：上位の階級の人数が0人であることを見落とす読み取りミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "上位の階級の人数が0人であることを見落とす読み取りミス。",
+        "principle": "各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
+        "ironRule": "上位の階級の人数が0人であることを見落とす読み取りミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【3】(1)）と同じ手順で解き切る！",
+      "trap": "上位の階級の人数が0人であることを見落とす読み取りミス。",
+      "principle": "各階級の人数と「○○点以上△△点未満」の最高階級を読み取る。",
+      "ironRule": "ポイント：上位の階級の人数が0人であることを見落とす読み取りミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1058,7 +1058,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【3】(5)）",
     "title": "第10回【3】(5)（本問）",
-    "body": "",
+    "body": "Aだけ12日、Bだけ20日、Cだけ30日の仕事。3人同時なら何日？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1068,25 +1068,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_14_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "Aだけ12日、Bだけ20日、Cだけ30日の仕事。3人同時なら何日？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "6日",
+        "answerDisplay": "6日",
+        "modelAnswer": "6日",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：6日",
+          "解法骨子：全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
+        "principle": "全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
+        "ironRule": "全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
+      "principle": "全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
+      "ironRule": "ポイント：全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1098,7 +1098,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【3】(5)）",
     "title": "【類題】第10回【3】(5)",
-    "body": "",
+    "body": "Aだけ10日、Bだけ15日、Cだけ30日かかる仕事を3人同時で始めると何日で終わりますか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1108,25 +1108,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_14_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "Aだけ10日、Bだけ15日、Cだけ30日かかる仕事を3人同時で始めると何日で終わりますか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "5日（6+4+2=12、60÷12=5）",
+        "answerDisplay": "5日（6+4+2=12、60÷12=5）",
+        "modelAnswer": "5日（6+4+2=12、60÷12=5）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：5日（6+4+2=12、60÷12=5）",
+          "注意点：日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
+        "principle": "全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
+        "ironRule": "日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【3】(5)）と同じ手順で解き切る！",
+      "trap": "日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
+      "principle": "全体の仕事をLCM=60とすると1日あたり 5+3+2=10。60÷10=6日。",
+      "ironRule": "ポイント：日数を平均して答えてしまう（仕事算は1日分の速さで足す！）罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1138,7 +1138,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【6】）",
     "title": "第10回【6】（本問）",
-    "body": "",
+    "body": "上り3km/h、下り6km/h。行き1時間54分、帰り1時間42分。BC間は何kmか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1148,25 +1148,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_15_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "上り3km/h、下り6km/h。行き1時間54分、帰り1時間42分。BC間は何kmか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "5.7 km（答案欄の小数点確認済み・BC間条件は解説冊子で最終照合推奨）",
+        "answerDisplay": "5.7 km（答案欄の小数点確認済み・BC間条件は解説冊子で最終照合推奨）",
+        "modelAnswer": "5.7 km（答案欄の小数点確認済み・BC間条件は解説冊子で最終照合推奨）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：5.7 km（答案欄の小数点確認済み・BC間条件は解説冊子で最終照合推奨）",
+          "解法骨子：行き帰りの時間差12分が上り・下りの距離差にあたる。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
+        "principle": "行き帰りの時間差12分が上り・下りの距離差にあたる。",
+        "ironRule": "行き帰りの時間差12分が上り・下りの距離差にあたる。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
+      "principle": "行き帰りの時間差12分が上り・下りの距離差にあたる。",
+      "ironRule": "ポイント：行き帰りの時間差12分が上り・下りの距離差にあたる。",
       "related": "※ステータス：要確認（57 vs 5.7）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -1178,7 +1178,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【6】）",
     "title": "【類題】第10回【6】",
-    "body": "",
+    "body": "上り4km/h、下り6km/h。行きは帰りより15分長くかかったとき、上りと下りの距離の差は何kmか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1188,25 +1188,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_15_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "上り4km/h、下り6km/h。行きは帰りより15分長くかかったとき、上りと下りの距離の差は何kmか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3 km（15分=1/4h、1kmあたり差1/12h）",
+        "answerDisplay": "3 km（15分=1/4h、1kmあたり差1/12h）",
+        "modelAnswer": "3 km（15分=1/4h、1kmあたり差1/12h）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：3 km（15分=1/4h、1kmあたり差1/12h）",
+          "注意点：単位変換（分→時間）ミスや小数点抜け（5.7→57）。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
+        "principle": "行き帰りの時間差12分が上り・下りの距離差にあたる。",
+        "ironRule": "単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【6】）と同じ手順で解き切る！",
+      "trap": "単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
+      "principle": "行き帰りの時間差12分が上り・下りの距離差にあたる。",
+      "ironRule": "ポイント：単位変換（分→時間）ミスや小数点抜け（5.7→57）。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1218,7 +1218,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【2】(5)）",
     "title": "第11回【2】(5)（本問）",
-    "body": "",
+    "body": "5で割ると3余り、7で割ると4余る数のうち200に最も近い数。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1228,25 +1228,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_16_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "5で割ると3余り、7で割ると4余る数のうち200に最も近い数。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "193（高解像度再照合・検算確定）",
+        "answerDisplay": "193（高解像度再照合・検算確定）",
+        "modelAnswer": "193（高解像度再照合・検算確定）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：193（高解像度再照合・検算確定）",
+          "解法骨子：最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
+        "principle": "最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
+        "ironRule": "最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
+      "principle": "最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
+      "ironRule": "ポイント：最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1258,7 +1258,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【2】(5)）",
     "title": "【類題】第11回【2】(5)",
-    "body": "",
+    "body": "5で割ると3余り、7で割ると5余る数のうち、200に最も近い数はいくつですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1268,25 +1268,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_16_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "5で割ると3余り、7で割ると5余る数のうち、200に最も近い数はいくつですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "208（35の倍数−2：173と208）",
+        "answerDisplay": "208（35の倍数−2：173と208）",
+        "modelAnswer": "208（35の倍数−2：173と208）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：208（35の倍数−2：173と208）",
+          "注意点：候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
+        "principle": "最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
+        "ironRule": "候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【2】(5)）と同じ手順で解き切る！",
+      "trap": "候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
+      "principle": "最小の共通数は18。周期35（LCM）で 35×5＋18＝193（次候補228より近い）。",
+      "ironRule": "ポイント：候補が173と208の両側にあるとき、200との差（27 vs 8）を比較し忘れる罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1298,7 +1298,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【3】(2)）",
     "title": "第11回【3】(2)（本問）",
-    "body": "",
+    "body": "一定割合で温度を上げ下げする装置。グラフの点Aの温度。",
     "imgId": null,
     "problemImgId": "mj1_r11_3_2",
     "problemImgIds": [
@@ -1310,25 +1310,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_17_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "一定割合で温度を上げ下げする装置。グラフの点Aの温度。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "23度",
+        "answerDisplay": "23度",
+        "modelAnswer": "23度",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：23度",
+          "解法骨子：上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
+        "principle": "上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
+        "ironRule": "上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
+      "principle": "上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
+      "ironRule": "ポイント：上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
       "related": "※直線途中の目盛り点(36, 29)では折れず、点Aは40分より少し右の(42, 23)。"
     }
   },
@@ -1340,7 +1340,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【3】(2)）",
     "title": "【類題】第11回【3】(2)",
-    "body": "",
+    "body": "20分で15°→45°に上がり、同じ割合で下がるとき、ピークから10分後の温度は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1350,25 +1350,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_17_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "20分で15°→45°に上がり、同じ割合で下がるとき、ピークから10分後の温度は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "30度（1.5°/分 × 10分下がる）",
+        "answerDisplay": "30度（1.5°/分 × 10分下がる）",
+        "modelAnswer": "30度（1.5°/分 × 10分下がる）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：30度（1.5°/分 × 10分下がる）",
+          "注意点：グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
+        "principle": "上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
+        "ironRule": "グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【3】(2)）と同じ手順で解き切る！",
+      "trap": "グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
+      "principle": "上昇・下降それぞれの1分あたり変化量（傾き）を出して点Aまでの変化を引く。",
+      "ironRule": "ポイント：グラフの目盛り（20分・36分・40分）の間隔を等間隔と勘違いする罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1380,7 +1380,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【3】(3)）",
     "title": "第11回【3】(3)（本問）",
-    "body": "",
+    "body": "1辺3cmの正三角形ABCを転がしたときの点Aが動いた長さ。",
     "imgId": null,
     "problemImgId": "mj1_r11_3_3",
     "problemImgIds": [
@@ -1392,25 +1392,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_18_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1辺3cmの正三角形ABCを転がしたときの点Aが動いた長さ。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "12.56 cm",
+        "answerDisplay": "12.56 cm",
+        "modelAnswer": "12.56 cm",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：12.56 cm",
+          "解法骨子：点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
+        "principle": "点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
+        "ironRule": "点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
+      "principle": "点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
+      "ironRule": "ポイント：点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1422,7 +1422,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【3】(3)）",
     "title": "【類題】第11回【3】(3)",
-    "body": "",
+    "body": "1辺6cmの正三角形を同じ向きに2回転がすとき、頂点Aが動く長さは？（Aが動くのは2回・各120°）",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1432,25 +1432,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_18_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1辺6cmの正三角形を同じ向きに2回転がすとき、頂点Aが動く長さは？（Aが動くのは2回・各120°）",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "25.12 cm（12×3.14×2/3）",
+        "answerDisplay": "25.12 cm（12×3.14×2/3）",
+        "modelAnswer": "25.12 cm（12×3.14×2/3）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：25.12 cm（12×3.14×2/3）",
+          "注意点：回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
+        "principle": "点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
+        "ironRule": "回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【3】(3)）と同じ手順で解き切る！",
+      "trap": "回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
+      "principle": "点Aが中心になるときは動かず、動く2回分とも半径3cm・中心角120°の弧。2×3×3.14×(2/3)=12.56。",
+      "ironRule": "ポイント：回転角を60°と誤認する、または動かない回転回数まで足してしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1462,7 +1462,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【3】(4)）",
     "title": "第11回【3】(4)（本問）",
-    "body": "",
+    "body": "110人投票。A26, B19, C13, D20。Cが確実に当選するための最低必要票。",
     "imgId": null,
     "problemImgId": "mj1_r11_3_4",
     "problemImgIds": [
@@ -1474,25 +1474,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_19_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "110人投票。A26, B19, C13, D20。Cが確実に当選するための最低必要票。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "要原紙確認",
+        "answerDisplay": "要原紙確認",
+        "modelAnswer": "要原紙確認",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：要原紙確認",
+          "解法骨子：残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
+        "principle": "残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
+        "ironRule": "残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
+      "principle": "残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
+      "ironRule": "ポイント：残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
       "related": "※ステータス：要確認（赤訂正重なり）（原紙・解説冊子での最終確認推奨）。"
     }
   },
@@ -1504,7 +1504,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【3】(4)）",
     "title": "【類題】第11回【3】(4)",
-    "body": "",
+    "body": "100人投票で1人当選。A22, B18, C12（残り48票）。Cが確実に当選するにはあと最低何票？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1514,25 +1514,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_19_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "100人投票で1人当選。A22, B18, C12（残り48票）。Cが確実に当選するにはあと最低何票？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "30票（Cが42票、Aが40票ならA残りでも届かない）",
+        "answerDisplay": "30票（Cが42票、Aが40票ならA残りでも届かない）",
+        "modelAnswer": "30票（Cが42票、Aが40票ならA残りでも届かない）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：30票（Cが42票、Aが40票ならA残りでも届かない）",
+          "注意点：残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
+        "principle": "残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
+        "ironRule": "残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【3】(4)）と同じ手順で解き切る！",
+      "trap": "残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
+      "principle": "残り32票を上位候補（Cと最大のライバルA）で分ける最悪ケースを考える。",
+      "ironRule": "ポイント：残り票数を全員で均等に割ってしまう（最悪の2人争いを想定しない）罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1544,7 +1544,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【4】(1)(2)）",
     "title": "第11回【4】(1)(2)（本問）",
-    "body": "",
+    "body": "560L湧き出る井戸。ポンプ1台56分、2台16分。(1)ポンプ1台/分 (2)湧出/分",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1554,25 +1554,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_20_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "560L湧き出る井戸。ポンプ1台56分、2台16分。(1)ポンプ1台/分 (2)湧出/分",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 25 L / (2) 15 L",
+        "answerDisplay": "(1) 25 L / (2) 15 L",
+        "modelAnswer": "(1) 25 L / (2) 15 L",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：(1) 25 L / (2) 15 L",
+          "解法骨子：560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
+        "principle": "560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
+        "ironRule": "560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
+      "principle": "560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
+      "ironRule": "ポイント：560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1584,7 +1584,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【4】(1)(2)）",
     "title": "【類題】第11回【4】(1)(2)",
-    "body": "",
+    "body": "480Lの井戸。1台48分、2台16分。(1)ポンプ1台毎分 (2)湧出毎分は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1594,25 +1594,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_20_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "480Lの井戸。1台48分、2台16分。(1)ポンプ1台毎分 (2)湧出毎分は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 20 L / (2) 10 L",
+        "answerDisplay": "(1) 20 L / (2) 10 L",
+        "modelAnswer": "(1) 20 L / (2) 10 L",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：(1) 20 L / (2) 10 L",
+          "注意点：「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
+        "principle": "560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
+        "ironRule": "「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【4】(1)(2)）と同じ手順で解き切る！",
+      "trap": "「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
+      "principle": "560÷56=10(1台-湧)、560÷16=35(2台-湧)。差25がポンプ1台、湧出は25-10=15。",
+      "ironRule": "ポイント：「560÷時間＝ポンプの力」と湧き出る水を無視してしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1624,7 +1624,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【5】）",
     "title": "第11回【5】（本問）",
-    "body": "",
+    "body": "10×10×20の容器に水10cm。4×5×20の直方体を真っ直ぐ入れた時の水深。",
     "imgId": null,
     "problemImgId": "mj1_r11_5",
     "problemImgIds": [
@@ -1636,25 +1636,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_21_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "10×10×20の容器に水10cm。4×5×20の直方体を真っ直ぐ入れた時の水深。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "12.5 cm",
+        "answerDisplay": "12.5 cm",
+        "modelAnswer": "12.5 cm",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：12.5 cm",
+          "解法骨子：水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
+        "principle": "水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
+        "ironRule": "水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
+      "principle": "水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
+      "ironRule": "ポイント：水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1666,7 +1666,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【5】）",
     "title": "【類題】第11回【5】",
-    "body": "",
+    "body": "10×10×20の容器に水12cm。4×10×20の柱を入れると水深は何cmになりますか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1676,25 +1676,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_21_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "10×10×20の容器に水12cm。4×10×20の柱を入れると水深は何cmになりますか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "20 cm（1200 ÷ 60 = 20）",
+        "answerDisplay": "20 cm（1200 ÷ 60 = 20）",
+        "modelAnswer": "20 cm（1200 ÷ 60 = 20）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：20 cm（1200 ÷ 60 = 20）",
+          "注意点：沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
+        "principle": "水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
+        "ironRule": "沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【5】）と同じ手順で解き切る！",
+      "trap": "沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
+      "principle": "水の体積1000cm³ ÷ 空き底面積(100−20=80) = 12.5cm。",
+      "ironRule": "ポイント：沈めた柱の高さ分だけ増えると思い、底面積が減る計算をしない罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1706,7 +1706,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【6】）",
     "title": "第11回【6】（本問）",
-    "body": "",
+    "body": "横12cm（上3+9、下6+6）・縦5cmの長方形内の斜線面積。",
     "imgId": null,
     "problemImgId": "mj1_r11_6",
     "problemImgIds": [
@@ -1718,25 +1718,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_22_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "横12cm（上3+9、下6+6）・縦5cmの長方形内の斜線面積。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "14 cm²",
+        "answerDisplay": "14 cm²",
+        "modelAnswer": "14 cm²",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：14 cm²",
+          "解法骨子：周囲の白三角形や相似な砂時計の比を使って差し引く。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "対角線の交点を中点と早合点する罠。",
+        "principle": "周囲の白三角形や相似な砂時計の比を使って差し引く。",
+        "ironRule": "周囲の白三角形や相似な砂時計の比を使って差し引く。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "対角線の交点を中点と早合点する罠。",
+      "principle": "周囲の白三角形や相似な砂時計の比を使って差し引く。",
+      "ironRule": "ポイント：周囲の白三角形や相似な砂時計の比を使って差し引く。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1748,7 +1748,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【6】）",
     "title": "【類題】第11回【6】",
-    "body": "",
+    "body": "横10cm・縦6cmの長方形で、上辺を4:6・下辺を5:5に分けて結んだ斜線部の面積を確認しよう。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1758,25 +1758,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_22_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "横10cm・縦6cmの長方形で、上辺を4:6・下辺を5:5に分けて結んだ斜線部の面積を確認しよう。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "（作図確認で周囲の白三角形を引く）",
+        "answerDisplay": "（作図確認で周囲の白三角形を引く）",
+        "modelAnswer": "（作図確認で周囲の白三角形を引く）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：（作図確認で周囲の白三角形を引く）",
+          "注意点：対角線の交点を中点と早合点する罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "対角線の交点を中点と早合点する罠。",
+        "principle": "周囲の白三角形や相似な砂時計の比を使って差し引く。",
+        "ironRule": "対角線の交点を中点と早合点する罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【6】）と同じ手順で解き切る！",
+      "trap": "対角線の交点を中点と早合点する罠。",
+      "principle": "周囲の白三角形や相似な砂時計の比を使って差し引く。",
+      "ironRule": "ポイント：対角線の交点を中点と早合点する罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1788,7 +1788,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【7】(1)(2)）",
     "title": "第11回【7】(1)(2)（本問）",
-    "body": "",
+    "body": "○を正六角形に並べる。(1)1辺5個の外周 (2)1辺10個の全部の個数。",
     "imgId": null,
     "problemImgId": "mj1_r11_7",
     "problemImgIds": [
@@ -1800,25 +1800,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_23_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "○を正六角形に並べる。(1)1辺5個の外周 (2)1辺10個の全部の個数。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 24個 / (2) 271個",
+        "answerDisplay": "(1) 24個 / (2) 271個",
+        "modelAnswer": "(1) 24個 / (2) 271個",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：(1) 24個 / (2) 271個",
+          "解法骨子：外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "6×n と数えて角の6個を二重に数える罠。",
+        "principle": "外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
+        "ironRule": "外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "6×n と数えて角の6個を二重に数える罠。",
+      "principle": "外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
+      "ironRule": "ポイント：外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1830,7 +1830,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【7】(1)(2)）",
     "title": "【類題】第11回【7】(1)(2)",
-    "body": "",
+    "body": "○を正六角形に並べるとき、(1)1辺6個の外周 (2)1辺6個の総数は何個ですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1840,25 +1840,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_23_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "○を正六角形に並べるとき、(1)1辺6個の外周 (2)1辺6個の総数は何個ですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "(1) 30個 / (2) 91個",
+        "answerDisplay": "(1) 30個 / (2) 91個",
+        "modelAnswer": "(1) 30個 / (2) 91個",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：(1) 30個 / (2) 91個",
+          "注意点：6×n と数えて角の6個を二重に数える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "6×n と数えて角の6個を二重に数える罠。",
+        "principle": "外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
+        "ironRule": "6×n と数えて角の6個を二重に数える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【7】(1)(2)）と同じ手順で解き切る！",
+      "trap": "6×n と数えて角の6個を二重に数える罠。",
+      "principle": "外周＝6×(n−1)。総数＝中心1＋6×(1+2+…+(n−1))＝1+3n(n−1)。",
+      "ironRule": "ポイント：6×n と数えて角の6個を二重に数える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1870,7 +1870,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【3】(3)）",
     "title": "第12回【3】(3)（本問）",
-    "body": "",
+    "body": "時計Aは正確。A午前5時でB5:03、A11時でB10:58。2つが同じ時刻を指したのは？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1880,25 +1880,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_24_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "時計Aは正確。A午前5時でB5:03、A11時でB10:58。2つが同じ時刻を指したのは？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "午前8時36分",
+        "answerDisplay": "午前8時36分",
+        "modelAnswer": "午前8時36分",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：午前8時36分",
+          "解法骨子：6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
+        "principle": "6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
+        "ironRule": "6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
+      "principle": "6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
+      "ironRule": "ポイント：6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1910,7 +1910,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【3】(3)）",
     "title": "【類題】第12回【3】(3)",
-    "body": "",
+    "body": "A午前6時でB6:04、A10時でB9:58。同じ時刻を指したのは午前何時何分？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -1920,25 +1920,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_24_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "A午前6時でB6:04、A10時でB9:58。同じ時刻を指したのは午前何時何分？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "午前8時40分（4時間で6分遅れ→4分遅れるのに2h40m）",
+        "answerDisplay": "午前8時40分（4時間で6分遅れ→4分遅れるのに2h40m）",
+        "modelAnswer": "午前8時40分（4時間で6分遅れ→4分遅れるのに2h40m）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：午前8時40分（4時間で6分遅れ→4分遅れるのに2h40m）",
+          "注意点：「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
+        "principle": "6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
+        "ironRule": "「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【3】(3)）と同じ手順で解き切る！",
+      "trap": "「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
+      "principle": "6時間で5分遅れる。＋3分が0分になるのは 6×(3/5)=3.6時間＝3時間36分後 → 8時36分。",
+      "ironRule": "ポイント：「進み＋遅れ＝合計差」を見落とし、引き算してしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -1950,7 +1950,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【7】）",
     "title": "第7回【7】（本問）",
-    "body": "",
+    "body": "正九角形と正方形を組み合わせたときの角 x の大きさ。",
     "imgId": null,
     "problemImgId": "mj1_r07_7",
     "problemImgIds": [
@@ -1962,25 +1962,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_25_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正九角形と正方形を組み合わせたときの角 x の大きさ。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "85°",
+        "answerDisplay": "85°",
+        "modelAnswer": "85°",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：85°",
+          "解法骨子：正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
+        "principle": "正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
+        "ironRule": "正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
+      "principle": "正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
+      "ironRule": "ポイント：正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -1992,7 +1992,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【7】）",
     "title": "【類題】第7回【7】",
-    "body": "",
+    "body": "正六角形（1内角120°）と正方形（90°）が1辺を共有して並んだとき、すき間の角は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2002,25 +2002,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_25_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正六角形（1内角120°）と正方形（90°）が1辺を共有して並んだとき、すき間の角は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "150°（360−120−90）",
+        "answerDisplay": "150°（360−120−90）",
+        "modelAnswer": "150°（360−120−90）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：150°（360−120−90）",
+          "注意点：内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
+        "principle": "正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
+        "ironRule": "内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【7】）と同じ手順で解き切る！",
+      "trap": "内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
+      "principle": "正九角形の1内角140°・正方形90°。二等辺三角形の頂角と底角から順に角を求める。",
+      "ironRule": "ポイント：内角の和公式 180×(n−2)÷n で1内角を正しく出せるか。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2032,7 +2032,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第7回【8】(2)）",
     "title": "第7回【8】(2)（本問）",
-    "body": "",
+    "body": "四角形の渦巻き状に並んだ数表で、160は何行何列か。",
     "imgId": null,
     "problemImgId": "mj1_r07_8_2",
     "problemImgIds": [
@@ -2044,25 +2044,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_26_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "四角形の渦巻き状に並んだ数表で、160は何行何列か。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "9行12列",
+        "answerDisplay": "9行12列",
+        "modelAnswer": "9行12列",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：9行12列",
+          "解法骨子：1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
+        "principle": "1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
+        "ironRule": "1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
+      "principle": "1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
+      "ironRule": "ポイント：1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2074,7 +2074,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第7回【8】(2)）",
     "title": "【類題】第7回【8】(2)",
-    "body": "",
+    "body": "同じ規則の数表で、144（12²）を基準に140は何行何列か求めなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2084,25 +2084,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_26_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "同じ規則の数表で、144（12²）を基準に140は何行何列か求めなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "12行4列（※並び向きにより行・列を確認）",
+        "answerDisplay": "12行4列（※並び向きにより行・列を確認）",
+        "modelAnswer": "12行4列（※並び向きにより行・列を確認）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：12行4列（※並び向きにより行・列を確認）",
+          "注意点：奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
+        "principle": "1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
+        "ironRule": "奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第7回【8】(2)）と同じ手順で解き切る！",
+      "trap": "奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
+      "principle": "1行目・1列目の平方数（13²=169）を基準に、逆向きに9手たどる。",
+      "ironRule": "ポイント：奇数²は1行目、偶数²は1列目のどちらに出るか取り違える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2114,7 +2114,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【2】(2)）",
     "title": "第8回【2】(2)（本問）",
-    "body": "",
+    "body": "2つの三角定規を重ねたときの角アの大きさ。",
     "imgId": null,
     "problemImgId": "mj1_r08_2_2",
     "problemImgIds": [
@@ -2126,25 +2126,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_27_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2つの三角定規を重ねたときの角アの大きさ。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "122°",
+        "answerDisplay": "122°",
+        "modelAnswer": "122°",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：122°",
+          "解法骨子：45°・30°・73°から外角定理を使って順に角度を埋める。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "外角はとなり合わない2内角の和であることを忘れる罠。",
+        "principle": "45°・30°・73°から外角定理を使って順に角度を埋める。",
+        "ironRule": "45°・30°・73°から外角定理を使って順に角度を埋める。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "外角はとなり合わない2内角の和であることを忘れる罠。",
+      "principle": "45°・30°・73°から外角定理を使って順に角度を埋める。",
+      "ironRule": "ポイント：45°・30°・73°から外角定理を使って順に角度を埋める。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2156,7 +2156,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【2】(2)）",
     "title": "【類題】第8回【2】(2)",
-    "body": "",
+    "body": "直角二等辺三角形（45°）と60°の定規を重ね、交角が68°のとき反対側の鈍角は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2166,25 +2166,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_27_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "直角二等辺三角形（45°）と60°の定規を重ね、交角が68°のとき反対側の鈍角は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "112°（180−68）",
+        "answerDisplay": "112°（180−68）",
+        "modelAnswer": "112°（180−68）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：112°（180−68）",
+          "注意点：外角はとなり合わない2内角の和であることを忘れる罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "外角はとなり合わない2内角の和であることを忘れる罠。",
+        "principle": "45°・30°・73°から外角定理を使って順に角度を埋める。",
+        "ironRule": "外角はとなり合わない2内角の和であることを忘れる罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【2】(2)）と同じ手順で解き切る！",
+      "trap": "外角はとなり合わない2内角の和であることを忘れる罠。",
+      "principle": "45°・30°・73°から外角定理を使って順に角度を埋める。",
+      "ironRule": "ポイント：外角はとなり合わない2内角の和であることを忘れる罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2196,7 +2196,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【3】(1)）",
     "title": "第8回【3】(1)（本問）",
-    "body": "",
+    "body": "まもる36kgはお父さんの体重の6/13。お父さんの体重は何kgか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2206,25 +2206,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_28_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "まもる36kgはお父さんの体重の6/13。お父さんの体重は何kgか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "78 kg",
+        "answerDisplay": "78 kg",
+        "modelAnswer": "78 kg",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：78 kg",
+          "解法骨子：36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「もとにする量」に6/13をかけてしまう逆算ミス。",
+        "principle": "36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
+        "ironRule": "36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "「もとにする量」に6/13をかけてしまう逆算ミス。",
+      "principle": "36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
+      "ironRule": "ポイント：36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2236,7 +2236,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【3】(1)）",
     "title": "【類題】第8回【3】(1)",
-    "body": "",
+    "body": "妹の体重28kgはお母さんの体重の7/13。お母さんの体重は何kgですか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2246,25 +2246,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_28_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "妹の体重28kgはお母さんの体重の7/13。お母さんの体重は何kgですか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "52 kg",
+        "answerDisplay": "52 kg",
+        "modelAnswer": "52 kg",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：52 kg",
+          "注意点：「もとにする量」に6/13をかけてしまう逆算ミス。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "「もとにする量」に6/13をかけてしまう逆算ミス。",
+        "principle": "36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
+        "ironRule": "「もとにする量」に6/13をかけてしまう逆算ミス。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【3】(1)）と同じ手順で解き切る！",
+      "trap": "「もとにする量」に6/13をかけてしまう逆算ミス。",
+      "principle": "36 ÷ (6/13) ＝ 36 × 13 ÷ 6 ＝ 78kg。",
+      "ironRule": "ポイント：「もとにする量」に6/13をかけてしまう逆算ミス。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2276,7 +2276,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【6】(1)）",
     "title": "第8回【6】(1)（本問）",
-    "body": "",
+    "body": "正方形3つを組み合わせた図形（1辺8cm・全体16×16）の内側を半径2cmの円Oが1周するときの中心の移動長。",
     "imgId": null,
     "problemImgId": "mj1_r08_6_1",
     "problemImgIds": [
@@ -2288,25 +2288,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_29_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正方形3つを組み合わせた図形（1辺8cm・全体16×16）の内側を半径2cmの円Oが1周するときの中心の移動長。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "48 cm",
+        "answerDisplay": "48 cm",
+        "modelAnswer": "48 cm",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：48 cm",
+          "解法骨子：中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
+        "principle": "中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
+        "ironRule": "中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
+      "principle": "中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
+      "ironRule": "ポイント：中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2318,7 +2318,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【6】(1)）",
     "title": "【類題】第8回【6】(1)",
-    "body": "",
+    "body": "縦12cm・横16cmの長方形の内側を半径2cmの円が1周するときの中心の道のりは？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2328,25 +2328,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_29_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "縦12cm・横16cmの長方形の内側を半径2cmの円が1周するときの中心の道のりは？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "40 cm（(8+12)×2）",
+        "answerDisplay": "40 cm（(8+12)×2）",
+        "modelAnswer": "40 cm（(8+12)×2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：40 cm（(8+12)×2）",
+          "注意点：外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
+        "principle": "中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
+        "ironRule": "外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【6】(1)）と同じ手順で解き切る！",
+      "trap": "外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
+      "principle": "中心が動ける各辺の長さを (辺−半径×2) または内角の直角分ずつ差し引いて合計する。",
+      "ironRule": "ポイント：外側を転がるときのおうぎ形の弧を内側にも足してしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2358,7 +2358,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第8回【6】(2)）",
     "title": "第8回【6】(2)（本問）",
-    "body": "",
+    "body": "同じ円Oが動いたあとの図形の面積。",
     "imgId": null,
     "problemImgId": "mj1_r08_6_1",
     "problemImgIds": [
@@ -2370,25 +2370,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_30_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "同じ円Oが動いたあとの図形の面積。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "171.36 cm²",
+        "answerDisplay": "171.36 cm²",
+        "modelAnswer": "171.36 cm²",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：171.36 cm²",
+          "解法骨子：図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
+        "principle": "図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
+        "ironRule": "図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
+      "principle": "図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
+      "ironRule": "ポイント：図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2400,7 +2400,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第8回【6】(2)）",
     "title": "【類題】第8回【6】(2)",
-    "body": "",
+    "body": "半径2cmの円が長方形の内側4隅を転がるとき、4隅で通れない面積の合計は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2410,25 +2410,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_30_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "半径2cmの円が長方形の内側4隅を転がるとき、4隅で通れない面積の合計は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3.44 cm²（(4−3.14)×4）",
+        "answerDisplay": "3.44 cm²（(4−3.14)×4）",
+        "modelAnswer": "3.44 cm²（(4−3.14)×4）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：3.44 cm²（(4−3.14)×4）",
+          "注意点：隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
+        "principle": "図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
+        "ironRule": "隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第8回【6】(2)）と同じ手順で解き切る！",
+      "trap": "隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
+      "principle": "図形全体の面積192cm²から、四隅の通れない領域（角1つ＝r²−πr²/4＝0.86）と中心の空白を引く。",
+      "ironRule": "ポイント：隅の丸み（2×2−2×2×3.14÷4）を引き忘れる罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2440,7 +2440,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第9回【2】(2)）",
     "title": "第9回【2】(2)（本問）",
-    "body": "",
+    "body": "現在発行されている100円玉の重さはどれか（ア3.75g イ4.0g ウ4.5g エ4.8g オ7.0g）。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2450,25 +2450,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_31_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "現在発行されている100円玉の重さはどれか（ア3.75g イ4.0g ウ4.5g エ4.8g オ7.0g）。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "エ（4.8g）",
+        "answerDisplay": "エ（4.8g）",
+        "modelAnswer": "エ（4.8g）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：エ（4.8g）",
+          "解法骨子：1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
+        "principle": "1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
+        "ironRule": "1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
+      "principle": "1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
+      "ironRule": "ポイント：1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2480,7 +2480,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第9回【2】(2)）",
     "title": "【類題】第9回【2】(2)",
-    "body": "",
+    "body": "500円玉の重さに最も近いものはどれか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2490,25 +2490,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_31_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "500円玉の重さに最も近いものはどれか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "約7.0g（1円玉約7枚分）",
+        "answerDisplay": "約7.0g（1円玉約7枚分）",
+        "modelAnswer": "約7.0g（1円玉約7枚分）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：約7.0g（1円玉約7枚分）",
+          "注意点：100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
+        "principle": "1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
+        "ironRule": "100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第9回【2】(2)）と同じ手順で解き切る！",
+      "trap": "100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
+      "principle": "1円＝1g、100円＝4.8g（50円＝4g、500円＝7g）という基準量。",
+      "ironRule": "ポイント：100円玉と50円玉の重さ（4.8gと4.0g）を取り違える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2520,7 +2520,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第9回【2】(5)）",
     "title": "第9回【2】(5)（本問）",
-    "body": "",
+    "body": "500個を180円で仕入れ25個傷み。残り475個を210円と192円で売ったとき大きい方の個数。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2530,25 +2530,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_32_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "500個を180円で仕入れ25個傷み。残り475個を210円と192円で売ったとき大きい方の個数。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "242個",
+        "answerDisplay": "242個",
+        "modelAnswer": "242個",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：242個",
+          "解法骨子：つるかめ算で「全部192円だった場合」との差を18円差で割る。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
+        "principle": "つるかめ算で「全部192円だった場合」との差を18円差で割る。",
+        "ironRule": "つるかめ算で「全部192円だった場合」との差を18円差で割る。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
+      "principle": "つるかめ算で「全部192円だった場合」との差を18円差で割る。",
+      "ironRule": "ポイント：つるかめ算で「全部192円だった場合」との差を18円差で割る。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2560,7 +2560,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第9回【2】(5)）",
     "title": "【類題】第9回【2】(5)",
-    "body": "",
+    "body": "200個を1個100円で仕入れ10個傷んだ。残りを130円と110円で売って総売上22700円なら、130円は何個？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2570,25 +2570,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_32_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "200個を1個100円で仕入れ10個傷んだ。残りを130円と110円で売って総売上22700円なら、130円は何個？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "90個（(22700−20900)÷20）",
+        "answerDisplay": "90個（(22700−20900)÷20）",
+        "modelAnswer": "90個（(22700−20900)÷20）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：90個（(22700−20900)÷20）",
+          "注意点：傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
+        "principle": "つるかめ算で「全部192円だった場合」との差を18円差で割る。",
+        "ironRule": "傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第9回【2】(5)）と同じ手順で解き切る！",
+      "trap": "傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
+      "principle": "つるかめ算で「全部192円だった場合」との差を18円差で割る。",
+      "ironRule": "ポイント：傷んだ個数（売り物にならない分）を売り個数に含めてしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2600,7 +2600,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第10回【3】(6)）",
     "title": "第10回【3】(6)（本問）",
-    "body": "",
+    "body": "正方形ABCDの中の線分が作る角 x の大きさ。",
     "imgId": null,
     "problemImgId": "mj1_r10_3_6",
     "problemImgIds": [
@@ -2612,25 +2612,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_33_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正方形ABCDの中の線分が作る角 x の大きさ。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "66°",
+        "answerDisplay": "66°",
+        "modelAnswer": "66°",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：66°",
+          "解法骨子：正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "45°の対角線の角を見落として式が立たない罠。",
+        "principle": "正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
+        "ironRule": "正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "45°の対角線の角を見落として式が立たない罠。",
+      "principle": "正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
+      "ironRule": "ポイント：正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2642,7 +2642,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第10回【3】(6)）",
     "title": "【類題】第10回【3】(6)",
-    "body": "",
+    "body": "正方形ABCDで、対角線ACと辺BCからの角25°の線が交わるとき、できる鈍角は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2652,25 +2652,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_33_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正方形ABCDで、対角線ACと辺BCからの角25°の線が交わるとき、できる鈍角は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "110°（180−(45+25)）",
+        "answerDisplay": "110°（180−(45+25)）",
+        "modelAnswer": "110°（180−(45+25)）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：110°（180−(45+25)）",
+          "注意点：45°の対角線の角を見落として式が立たない罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "45°の対角線の角を見落として式が立たない罠。",
+        "principle": "正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
+        "ironRule": "45°の対角線の角を見落として式が立たない罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第10回【3】(6)）と同じ手順で解き切る！",
+      "trap": "45°の対角線の角を見落として式が立たない罠。",
+      "principle": "正方形の対角線45°と直角90°、三角形の内角和180°を使って逆算する。",
+      "ironRule": "ポイント：45°の対角線の角を見落として式が立たない罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2682,7 +2682,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第11回【3】(6)）",
     "title": "第11回【3】(6)（本問）",
-    "body": "",
+    "body": "2023年1月1日は日曜日。2024年1月1日は何曜日か。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2692,25 +2692,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_34_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2023年1月1日は日曜日。2024年1月1日は何曜日か。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "月曜日",
+        "answerDisplay": "月曜日",
+        "modelAnswer": "月曜日",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：月曜日",
+          "解法骨子：2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
+        "principle": "2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
+        "ironRule": "2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
+      "principle": "2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
+      "ironRule": "ポイント：2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2722,7 +2722,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第11回【3】(6)）",
     "title": "【類題】第11回【3】(6)",
-    "body": "",
+    "body": "2024年（うるう年）の1月1日が月曜日のとき、2025年1月1日は何曜日？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2732,25 +2732,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_34_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "2024年（うるう年）の1月1日が月曜日のとき、2025年1月1日は何曜日？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "水曜日（366÷7＝52余り2）",
+        "answerDisplay": "水曜日（366÷7＝52余り2）",
+        "modelAnswer": "水曜日（366÷7＝52余り2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：水曜日（366÷7＝52余り2）",
+          "注意点：うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
+        "principle": "2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
+        "ironRule": "うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第11回【3】(6)）と同じ手順で解き切る！",
+      "trap": "うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
+      "principle": "2023年は平年（365日）。365÷7＝52余り1なので、曜日は1つ進む。",
+      "ironRule": "ポイント：うるう年（2月29日あり）で2日進むことと平年の1日進みを混同する罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2762,7 +2762,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【1】(1)）",
     "title": "第12回【1】(1)（本問）",
-    "body": "",
+    "body": "198 ÷ (12 − 9) ÷ 6 − 2 を計算しなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2772,25 +2772,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_35_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "198 ÷ (12 − 9) ÷ 6 − 2 を計算しなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "9（※答案19/7は引き算ミス）",
+        "answerDisplay": "9（※答案19/7は引き算ミス）",
+        "modelAnswer": "9（※答案19/7は引き算ミス）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：9（※答案19/7は引き算ミス）",
+          "解法骨子：12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
+        "principle": "12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
+        "ironRule": "12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
+      "principle": "12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
+      "ironRule": "ポイント：12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2802,7 +2802,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【1】(1)）",
     "title": "【類題】第12回【1】(1)",
-    "body": "",
+    "body": "144 ÷ (11 − 7) ÷ 3 − 5 を計算しなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2812,25 +2812,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_35_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "144 ÷ (11 − 7) ÷ 3 − 5 を計算しなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "7（144÷4÷3−5）",
+        "answerDisplay": "7（144÷4÷3−5）",
+        "modelAnswer": "7（144÷4÷3−5）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：7（144÷4÷3−5）",
+          "注意点：12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
+        "principle": "12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
+        "ironRule": "12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【1】(1)）と同じ手順で解き切る！",
+      "trap": "12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
+      "principle": "12−9=3 → 198÷3=66 → 66÷6=11 → 11−2=9。",
+      "ironRule": "ポイント：12−9を7と書き間違え、最初の括弧内で連鎖ミスする罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2842,7 +2842,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【1】(4)）",
     "title": "第12回【1】(4)（本問）",
-    "body": "",
+    "body": "1.2 − 0.8 ÷ (5/6 + 1.5) × 7/9 を計算しなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2852,25 +2852,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_36_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1.2 − 0.8 ÷ (5/6 + 1.5) × 7/9 を計算しなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "14/15（※検算・約分確認推奨）",
+        "answerDisplay": "14/15（※検算・約分確認推奨）",
+        "modelAnswer": "14/15（※検算・約分確認推奨）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：14/15（※検算・約分確認推奨）",
+          "解法骨子：5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "括弧内の通分とわり算の逆数化で順番を誤る罠。",
+        "principle": "5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
+        "ironRule": "5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "括弧内の通分とわり算の逆数化で順番を誤る罠。",
+      "principle": "5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
+      "ironRule": "ポイント：5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2882,7 +2882,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【1】(4)）",
     "title": "【類題】第12回【1】(4)",
-    "body": "",
+    "body": "1.5 − 0.6 ÷ (1/2 + 1.5) × 5/6 を計算しなさい。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2892,25 +2892,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_36_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "1.5 − 0.6 ÷ (1/2 + 1.5) × 5/6 を計算しなさい。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "5/4（3/2 − 1/4）",
+        "answerDisplay": "5/4（3/2 − 1/4）",
+        "modelAnswer": "5/4（3/2 − 1/4）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：5/4（3/2 − 1/4）",
+          "注意点：括弧内の通分とわり算の逆数化で順番を誤る罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "括弧内の通分とわり算の逆数化で順番を誤る罠。",
+        "principle": "5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
+        "ironRule": "括弧内の通分とわり算の逆数化で順番を誤る罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【1】(4)）と同じ手順で解き切る！",
+      "trap": "括弧内の通分とわり算の逆数化で順番を誤る罠。",
+      "principle": "5/6+3/2=7/3 → 4/5 × 3/7 × 7/9 = 4/15 → 6/5−4/15=14/15。",
+      "ironRule": "ポイント：括弧内の通分とわり算の逆数化で順番を誤る罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -2922,7 +2922,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【2】(2)）",
     "title": "第12回【2】(2)（本問）",
-    "body": "",
+    "body": "千円札の長辺の長さの範囲（ア128〜138mm イ138〜148mm ウ148〜158mm エ158〜168mm）。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2932,25 +2932,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_37_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "千円札の長辺の長さの範囲（ア128〜138mm イ138〜148mm ウ148〜158mm エ158〜168mm）。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "ウ（148〜158mm）",
+        "answerDisplay": "ウ（148〜158mm）",
+        "modelAnswer": "ウ（148〜158mm）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：ウ（148〜158mm）",
+          "解法骨子：千円札はおよそ 76mm × 150mm。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
+        "principle": "千円札はおよそ 76mm × 150mm。",
+        "ironRule": "千円札はおよそ 76mm × 150mm。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
+      "principle": "千円札はおよそ 76mm × 150mm。",
+      "ironRule": "ポイント：千円札はおよそ 76mm × 150mm。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -2962,7 +2962,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【2】(2)）",
     "title": "【類題】第12回【2】(2)",
-    "body": "",
+    "body": "一万円札の長辺（約160mm）の範囲として最も適切なのはどれか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -2972,25 +2972,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_37_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "一万円札の長辺（約160mm）の範囲として最も適切なのはどれか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "158〜168mm",
+        "answerDisplay": "158〜168mm",
+        "modelAnswer": "158〜168mm",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：158〜168mm",
+          "注意点：千円札(約150mm)と一万円札(約160mm)を取り違える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
+        "principle": "千円札はおよそ 76mm × 150mm。",
+        "ironRule": "千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【2】(2)）と同じ手順で解き切る！",
+      "trap": "千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
+      "principle": "千円札はおよそ 76mm × 150mm。",
+      "ironRule": "ポイント：千円札(約150mm)と一万円札(約160mm)を取り違える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -3002,7 +3002,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【2】(4)）",
     "title": "第12回【2】(4)（本問）",
-    "body": "",
+    "body": "正方形を3回二つ折りにして直角三角形を作り、A-Bで切って広げた形を解答欄に描く。",
     "imgId": null,
     "problemImgId": "mj1_r12_2_4",
     "problemImgIds": [
@@ -3014,25 +3014,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_38_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "正方形を3回二つ折りにして直角三角形を作り、A-Bで切って広げた形を解答欄に描く。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "中央にひし形の穴があいた形（確認図参照）",
+        "answerDisplay": "中央にひし形の穴があいた形（確認図参照）",
+        "modelAnswer": "中央にひし形の穴があいた形（確認図参照）",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：中央にひし形の穴があいた形（確認図参照）",
+          "解法骨子：折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
+        "principle": "折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
+        "ironRule": "折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
+      "principle": "折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
+      "ironRule": "ポイント：折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -3044,7 +3044,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【2】(4)）",
     "title": "【類題】第12回【2】(4)",
-    "body": "",
+    "body": "同じように3回折って辺の角を小さく直線で切ると、広げたときに中央は何角形の穴になるか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -3054,25 +3054,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_38_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "同じように3回折って辺の角を小さく直線で切ると、広げたときに中央は何角形の穴になるか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "正方形（またはひし形）の穴",
+        "answerDisplay": "正方形（またはひし形）の穴",
+        "modelAnswer": "正方形（またはひし形）の穴",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：正方形（またはひし形）の穴",
+          "注意点：広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
+        "principle": "折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
+        "ironRule": "広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【2】(4)）と同じ手順で解き切る！",
+      "trap": "広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
+      "principle": "折った中心角（直角側）の切り取りは、広げると対称なひし形の穴になる。",
+      "ironRule": "ポイント：広げたときの対称軸の本数と、切る線の位置（中心側か外側か）を取り違える罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -3084,7 +3084,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【8】(1)）",
     "title": "第12回【8】(1)（本問）",
-    "body": "",
+    "body": "AはP→Q、BはQ→Pで同時出発。6分後に出会い、4分後にAがQ通過、さらに14分後に再会。A:Bの速さの比。",
     "imgId": null,
     "problemImgId": "mj1_r12_8",
     "problemImgIds": [
@@ -3096,25 +3096,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_39_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "AはP→Q、BはQ→Pで同時出発。6分後に出会い、4分後にAがQ通過、さらに14分後に再会。A:Bの速さの比。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "3:2",
+        "answerDisplay": "3:2",
+        "modelAnswer": "3:2",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：3:2",
+          "解法骨子：Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "時間比をそのまま速さの比にして逆転させてしまう罠。",
+        "principle": "Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
+        "ironRule": "Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "時間比をそのまま速さの比にして逆転させてしまう罠。",
+      "principle": "Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
+      "ironRule": "ポイント：Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -3126,7 +3126,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【8】(1)）",
     "title": "【類題】第12回【8】(1)",
-    "body": "",
+    "body": "同時に向かい合って出発し10分後に出会い、その5分後にAが相手の出発点に着いた。A:Bの速さの比は？",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -3136,25 +3136,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_39_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "同時に向かい合って出発し10分後に出会い、その5分後にAが相手の出発点に着いた。A:Bの速さの比は？",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "2:1（時間比 A:B=5:10=1:2）",
+        "answerDisplay": "2:1（時間比 A:B=5:10=1:2）",
+        "modelAnswer": "2:1（時間比 A:B=5:10=1:2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：2:1（時間比 A:B=5:10=1:2）",
+          "注意点：時間比をそのまま速さの比にして逆転させてしまう罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "時間比をそのまま速さの比にして逆転させてしまう罠。",
+        "principle": "Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
+        "ironRule": "時間比をそのまま速さの比にして逆転させてしまう罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【8】(1)）と同じ手順で解き切る！",
+      "trap": "時間比をそのまま速さの比にして逆転させてしまう罠。",
+      "principle": "Bが6分で進んだ距離をAが4分で進んだ → 時間比 B:A=6:4=3:2、よって速さの比 A:B=3:2。",
+      "ironRule": "ポイント：時間比をそのまま速さの比にして逆転させてしまう罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   },
@@ -3166,7 +3166,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓①（正月特訓模試 第12回【8】(2)）",
     "title": "第12回【8】(2)（本問）",
-    "body": "",
+    "body": "BがP地点を通過してから再びAとすれちがうまでに何分かかるか。",
     "imgId": null,
     "problemImgId": "mj1_r12_8",
     "problemImgIds": [
@@ -3178,25 +3178,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_40_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "BがP地点を通過してから再びAとすれちがうまでに何分かかるか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "9分",
+        "answerDisplay": "9分",
+        "modelAnswer": "9分",
         "rubric": [
-          "模範解答：",
-          "解法骨子："
+          "模範解答：9分",
+          "解法骨子：速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
+        "principle": "速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
+        "ironRule": "速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "ポイント：",
+      "trap": "Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
+      "principle": "速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
+      "ironRule": "ポイント：速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
       "related": "同じ狙い・落とし穴の類題にも続けて挑戦しよう。"
     }
   },
@@ -3208,7 +3208,7 @@ window.MATH_JAN1_QUESTIONS = [
     "subCategory": "1月特訓①",
     "source": "1月特訓① 類題アタック（第12回【8】(2)）",
     "title": "【類題】第12回【8】(2)",
-    "body": "",
+    "body": "速さの比3:2で、Aが6分で走る距離をBは何分で走るか。",
     "imgId": null,
     "problemImgId": null,
     "problemImgIds": [],
@@ -3218,25 +3218,25 @@ window.MATH_JAN1_QUESTIONS = [
       {
         "id": "mj1_40_sim_q1",
         "label": "(1)",
-        "prompt": "",
+        "prompt": "速さの比3:2で、Aが6分で走る距離をBは何分で走るか。",
         "type": "text",
-        "answer": "",
-        "answerDisplay": "",
-        "modelAnswer": "",
+        "answer": "9分（6 × 3/2）",
+        "answerDisplay": "9分（6 × 3/2）",
+        "modelAnswer": "9分（6 × 3/2）",
         "rubric": [
-          "模範解答：",
-          "確認観点："
+          "模範解答：9分（6 × 3/2）",
+          "注意点：Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。"
         ],
-        "trap": "",
-        "principle": "",
-        "ironRule": "",
+        "trap": "Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
+        "principle": "速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
+        "ironRule": "Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
         "aiFeedback3Points": true
       }
     ],
     "explanation": {
-      "trap": "",
-      "principle": "",
-      "ironRule": "本問（第12回【8】(2)）と同じ手順で解き切る！",
+      "trap": "Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
+      "principle": "速さの比3:2よりBがP着は出発後6+9=15分後。再会は6+4+14=24分後。よって24−15=9分。",
+      "ironRule": "ポイント：Aの通過時刻とBの通過時刻を同じにして引き忘れる罠。",
       "related": "本問へ戻って同じ解法・注意点を確かめよう。"
     }
   }
